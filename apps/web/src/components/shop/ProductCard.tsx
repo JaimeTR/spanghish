@@ -32,8 +32,8 @@ export function ProductCard({ product, locale, headingLevel = 3 }: { product: Pr
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <article aria-labelledby={titleId} className="group flex w-full flex-col">
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-surface ring-2 ring-ink/10 transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+    <article aria-labelledby={titleId} className="shop-card group flex w-full flex-col">
+      <div className="shop-card__media relative overflow-hidden rounded-[1.75rem] bg-surface ring-2 ring-ink/10 transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         {product.compareAtCents && <SaleBadge label={t("sale")} />}
         <div className="relative aspect-[4/3]">
           {product.image ? (
@@ -49,8 +49,8 @@ export function ProductCard({ product, locale, headingLevel = 3 }: { product: Pr
         </div>
       </div>
 
-      <div className="mt-5 flex flex-1 flex-col">
-        <p className="text-sm font-bold tracking-wide text-brand-purple uppercase">{t("type")}</p>
+      <div className="shop-card__body mt-5 flex flex-1 flex-col">
+        <p className="shop-card__tag w-fit text-sm font-bold tracking-wide text-brand-purple uppercase">{t("type")}</p>
         <Heading id={titleId} className="mt-1 font-display text-[1.75rem] leading-[1.1] text-ink" lang={locale === "es" ? product.nameLang : undefined}>
           {name}
         </Heading>
@@ -61,7 +61,7 @@ export function ProductCard({ product, locale, headingLevel = 3 }: { product: Pr
           className="mt-4 block font-display text-[2rem] leading-none [&_s]:font-sans [&_s]:text-xl [&_s]:font-bold"
         />
 
-        <div className="mt-5">
+        <div className="shop-card__cta mt-5">
           {/* Un único botón (el foco no se pierde al añadir): "Añadir" y, ya en el carrito, "Ver el carrito". */}
           <button
             type="button"

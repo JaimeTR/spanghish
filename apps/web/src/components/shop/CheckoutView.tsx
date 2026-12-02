@@ -36,7 +36,7 @@ export function CheckoutView({ locale }: { locale: Locale }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
-      <section aria-labelledby="checkout-summary" className="rounded-[1.75rem] border-2 border-ink/10 bg-surface p-5 sm:p-6">
+      <section aria-labelledby="checkout-summary" className="checkout-panel rounded-[1.75rem] border-2 border-ink/10 bg-surface p-5 sm:p-6 lg:sticky lg:top-28">
         <h2 id="checkout-summary" className="font-display text-[1.75rem] leading-none text-brand-burgundy">
           {t("summary")}
         </h2>
@@ -71,13 +71,13 @@ export function CheckoutView({ locale }: { locale: Locale }) {
         </p>
         <p className="mt-1 text-sm text-ink-muted">{tc("currencyNote")}</p>
         <ul className="mt-4 flex flex-col gap-1 text-sm text-ink">
-          <li>✓ {t("secure")}</li>
-          <li>✓ {t("instant")}</li>
-          <li>✓ {t("receipt")}</li>
+          <li className="checkout-check">{t("secure")}</li>
+          <li className="checkout-check">{t("instant")}</li>
+          <li className="checkout-check">{t("receipt")}</li>
         </ul>
       </section>
 
-      <section aria-labelledby="checkout-pay" className="rounded-[1.75rem] border-2 border-ink/10 bg-cream p-3 sm:p-5">
+      <section aria-labelledby="checkout-pay" className="checkout-panel checkout-panel--pay rounded-[1.75rem] border-2 border-ink/10 bg-cream p-3 sm:p-5">
         <h2 id="checkout-pay" className="px-2 font-display text-[1.75rem] leading-none text-brand-burgundy">
           {t("pay")}
         </h2>
