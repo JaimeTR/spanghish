@@ -1730,6 +1730,7 @@
     "addLabel": "Añadir {name} al carrito",
     "addedLabel": "{name} está en el carrito. Ábrelo para revisarlo.",
     "viewCart": "Ver el carrito",
+    "detail": {"more": "Ver detalle", "back": "Volver a la tienda", "about": "Sobre este material", "includesTitle": "Qué incluye", "inc1": "Descarga digital: lo recibes al instante tras pagar.", "inc2": "Se guarda en tu cuenta: puedes volver a descargarlo cuando quieras.", "inc3": "Para imprimir o usar en pantalla, en clase o en casa.", "payTitle": "Pago seguro", "payBody": "Pagas con tarjeta en Stripe, sin salir de la web. Con tu correo creamos tu cuenta para que tengas siempre tus compras.", "metaTitle": "{name} · Tienda Spanglish", "otherTitle": "Otros materiales", "goCart": "Ir al carrito", "unit": "Una unidad por compra", "previewTitle": "Vista previa", "previewLead": "Mira la primera página. El resto se desbloquea al comprar.", "page": "Página {n}", "locked": "Bloqueada", "lockedCta": "Compra para ver las {n} páginas restantes", "videoTitle": "Video"},
     "type": "Material descargable",
     "products": {
       "alphabet": {

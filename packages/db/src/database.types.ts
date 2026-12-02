@@ -609,14 +609,14 @@ isOneToOne: false
                   ]
                 },"products": {
                   Row: {
-                    "compare_at_cents": number | null,"cover_height": number | null,"cover_path": string | null,"cover_width": number | null,"created_at": string,"created_by": string | null,"file_name": string | null,"file_path": string | null,"file_size_bytes": number | null,"id": string,"name_en": string,"name_es": string,"price_cents": number,"published_at": string | null,"slug": string,"status": Database["public"]['Enums']["content_status"],"summary_en": string | null,"summary_es": string | null,"updated_at": string
+                    "compare_at_cents": number | null,"cover_height": number | null,"cover_path": string | null,"cover_width": number | null,"created_at": string,"created_by": string | null,"file_name": string | null,"file_path": string | null,"file_size_bytes": number | null,"id": string,"name_en": string,"name_es": string,"price_cents": number,"published_at": string | null,"slug": string,"status": Database["public"]['Enums']["content_status"],"summary_en": string | null,"summary_es": string | null,"updated_at": string,"video_url": string | null,"preview_paths": string[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "compare_at_cents"?: number | null,"cover_height"?: number | null,"cover_path"?: string | null,"cover_width"?: number | null,"created_at"?: string,"created_by"?: string | null,"file_name"?: string | null,"file_path"?: string | null,"file_size_bytes"?: number | null,"id"?: string,"name_en": string,"name_es": string,"price_cents": number,"published_at"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["content_status"],"summary_en"?: string | null,"summary_es"?: string | null,"updated_at"?: string
+                    "compare_at_cents"?: number | null,"cover_height"?: number | null,"cover_path"?: string | null,"cover_width"?: number | null,"created_at"?: string,"created_by"?: string | null,"file_name"?: string | null,"file_path"?: string | null,"file_size_bytes"?: number | null,"id"?: string,"name_en": string,"name_es": string,"price_cents": number,"published_at"?: string | null,"slug": string,"status"?: Database["public"]['Enums']["content_status"],"summary_en"?: string | null,"summary_es"?: string | null,"updated_at"?: string,"video_url"?: string | null,"preview_paths"?: string[]
                   }
                   Update: {
-                    "compare_at_cents"?: number | null,"cover_height"?: number | null,"cover_path"?: string | null,"cover_width"?: number | null,"created_at"?: string,"created_by"?: string | null,"file_name"?: string | null,"file_path"?: string | null,"file_size_bytes"?: number | null,"id"?: string,"name_en"?: string,"name_es"?: string,"price_cents"?: number,"published_at"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["content_status"],"summary_en"?: string | null,"summary_es"?: string | null,"updated_at"?: string
+                    "compare_at_cents"?: number | null,"cover_height"?: number | null,"cover_path"?: string | null,"cover_width"?: number | null,"created_at"?: string,"created_by"?: string | null,"file_name"?: string | null,"file_path"?: string | null,"file_size_bytes"?: number | null,"id"?: string,"name_en"?: string,"name_es"?: string,"price_cents"?: number,"published_at"?: string | null,"slug"?: string,"status"?: Database["public"]['Enums']["content_status"],"summary_en"?: string | null,"summary_es"?: string | null,"updated_at"?: string,"video_url"?: string | null,"preview_paths"?: string[]
                   }
                   Relationships: [
                     {
@@ -1297,7 +1297,7 @@ isOneToOne: false
                            },
 "list_shop_products":
 { Args: Record<PropertyKey, never>; Returns: {
-              "compare_at_cents": number,"cover_height": number,"cover_path": string,"cover_width": number,"has_file": boolean,"name_en": string,"name_es": string,"price_cents": number,"slug": string,"summary_en": string,"summary_es": string
+              "compare_at_cents": number,"cover_height": number,"cover_path": string,"cover_width": number,"has_file": boolean,"name_en": string,"name_es": string,"price_cents": number,"slug": string,"summary_en": string,"summary_es": string,"video_url": string,"preview_paths": string[]
             }[]
                            },
 "move_lesson":

@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
-import type { Product } from "@/lib/shop";
-import { CartCheckIcon, CartPlusIcon } from "../icons";
+import { productPath, type Product } from "@/lib/shop";
+import { ArrowIcon, CartCheckIcon, CartPlusIcon } from "../icons";
 import { PriceLine } from "./CartButton";
 import { useCart } from "./CartProvider";
 
@@ -47,7 +48,7 @@ export function ProductCard({
     >
       <div className="shop-card__media relative overflow-hidden rounded-[1.75rem] bg-surface ring-2 ring-ink/10 transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         {product.compareAtCents && <SaleBadge label={t("sale")} />}
-        <div className="relative aspect-[4/3]">
+        <Link href={productPath(locale, product.id)} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3]">
           {product.image ? (
             <Image
               src={product.image.src}
@@ -60,7 +61,7 @@ export function ProductCard({
               className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           ) : null}
-        </div>
+        </Link>
       </div>
 
       <div className="shop-card__body mt-5 flex flex-1 flex-col">
@@ -72,12 +73,22 @@ export function ProductCard({
           className="mt-1 font-display text-[1.75rem] leading-[1.1] text-ink"
           lang={locale === "es" ? product.nameLang : undefined}
         >
-          {name}
+          <Link href={productPath(locale, product.id)} className="text-ink no-underline hover:text-brand-purple hover:underline">
+            {name}
+          </Link>
         </Heading>
         <p className="mt-2 flex-1 leading-relaxed text-ink">
           {product.summary?.[locale] ??
             t(`products.${product.copyKey}.summary`)}
         </p>
+        <Link
+          href={productPath(locale, product.id)}
+          aria-label={`${t("detail.more")}: ${name}`}
+          className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold tracking-[0.04em] text-brand-purple uppercase no-underline hover:underline"
+        >
+          {t("detail.more")}
+          <ArrowIcon />
+        </Link>
         <div className="shop-card__cta mt-5 flex items-center justify-between gap-3">
           <PriceLine
             priceCents={product.priceCents}

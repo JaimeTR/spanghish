@@ -38,6 +38,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           coverPath={product.cover_path}
           fileName={product.file_name}
           fileSize={product.file_size_bytes}
+          previewPaths={product.preview_paths ?? []}
         />
       </Section>
       <div className="mt-8">

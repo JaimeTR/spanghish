@@ -44,6 +44,7 @@ export async function saveProduct(_prev: ActionState<ProductField>, formData: Fo
     summary_en: d.summaryEn ?? null,
     price_cents: d.price,
     compare_at_cents: d.compareAt ?? null,
+    video_url: d.videoUrl ?? null,
   };
   const fail = (error: Parameters<typeof toDomainError>[0]): ActionState<ProductField> => {
     if (error && "code" in error && error.code === "23505") return { status: "invalid", fieldErrors: { slug: "slugTaken" } };
@@ -99,10 +100,11 @@ export async function deleteProduct(_prev: ActionState, formData: FormData): Pro
 }
 
 // ---------------------------------------------------------------- Subidas
-type UploadKind = "cover" | "file";
+type UploadKind = "cover" | "file" | "preview";
+const MAX_PREVIEWS = 8;
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: DomainError | "type" | "size" };
 
-const BUCKET = { cover: "content-media", file: "product-files" } as const;
+const BUCKET = { cover: "content-media", file: "product-files", preview: "content-media" } as const;
 
 /** Paso 1: ruta y token de subida firmada (solo administración). */
 export async function requestProductUpload(input: {
@@ -113,8 +115,9 @@ export async function requestProductUpload(input: {
 }): Promise<Result<{ path: string; token: string }>> {
   await requireArea("es", "admin");
   if (!UUID.test(input.productId)) return { ok: false, error: "not_found" };
-  const types: readonly string[] = input.kind === "cover" ? PRODUCT_COVER_TYPES : PRODUCT_FILE_TYPES;
-  const max = input.kind === "cover" ? PRODUCT_COVER_MAX_BYTES : PRODUCT_FILE_MAX_BYTES;
+  const image = input.kind !== "file";
+  const types: readonly string[] = image ? PRODUCT_COVER_TYPES : PRODUCT_FILE_TYPES;
+  const max = image ? PRODUCT_COVER_MAX_BYTES : PRODUCT_FILE_MAX_BYTES;
   const extension = FILE_EXTENSIONS[input.mime];
   if (!extension || !types.includes(input.mime)) return { ok: false, error: "type" };
   if (input.size > max) return { ok: false, error: "size" };
@@ -124,7 +127,7 @@ export async function requestProductUpload(input: {
   if (!data) return { ok: false, error: "not_found" };
 
   const path =
-    input.kind === "cover"
+    input.kind !== "file"
       ? `products/${crypto.randomUUID()}.${extension}`
       : `products/${input.productId}/${crypto.randomUUID()}.${extension}`;
   const signed = await db.storage.from(BUCKET[input.kind]).createSignedUploadUrl(path);
@@ -146,7 +149,7 @@ export async function attachProductUpload(input: {
   await requireArea("es", "admin");
   if (!UUID.test(input.productId)) return { ok: false, error: "not_found" };
   const pattern =
-    input.kind === "cover"
+    input.kind !== "file"
       ? /^products\/[0-9a-f-]{36}\.(png|jpg|webp)$/
       : new RegExp(`^products/${input.productId}/[0-9a-f-]{36}\\.[a-z0-9]{2,5}$`);
   if (!pattern.test(input.path)) return { ok: false, error: "forbidden" };
@@ -159,8 +162,17 @@ export async function attachProductUpload(input: {
   if (found.error) return { ok: false, error: "unknown" };
   if (!found.data.some((entry) => entry.name === file)) return { ok: false, error: "not_found" };
 
-  const { data: before } = await db.from("products").select("cover_path, file_path").eq("id", input.productId).maybeSingle();
+  const { data: before } = await db.from("products").select("cover_path, file_path, preview_paths").eq("id", input.productId).maybeSingle();
   if (!before) return { ok: false, error: "not_found" };
+
+  if (input.kind === "preview") {
+    const current = before.preview_paths ?? [];
+    if (current.length >= MAX_PREVIEWS) return { ok: false, error: "conflict" };
+    const { error } = await db.from("products").update({ preview_paths: [...current, input.path] }).eq("id", input.productId);
+    if (error) return { ok: false, error: toDomainError(error) };
+    await refresh(input.locale === "en" ? "en" : "es", input.productId);
+    return { ok: true };
+  }
 
   const update =
     input.kind === "cover"
@@ -177,10 +189,19 @@ export async function attachProductUpload(input: {
 }
 
 /** Quita la portada o el archivo del producto. */
-export async function removeProductUpload(input: { productId: string; kind: UploadKind; locale?: string }): Promise<Result> {
+export async function removeProductUpload(input: { productId: string; kind: UploadKind; locale?: string; path?: string }): Promise<Result> {
   await requireArea("es", "admin");
   if (!UUID.test(input.productId)) return { ok: false, error: "not_found" };
   const db = await createClient();
+  if (input.kind === "preview") {
+    const { data: row } = await db.from("products").select("preview_paths").eq("id", input.productId).maybeSingle();
+    if (!row || !input.path || !(row.preview_paths ?? []).includes(input.path)) return { ok: false, error: "not_found" };
+    const { error } = await db.from("products").update({ preview_paths: row.preview_paths.filter((p: string) => p !== input.path) }).eq("id", input.productId);
+    if (error) return { ok: false, error: toDomainError(error) };
+    await db.storage.from("content-media").remove([input.path]);
+    await refresh(input.locale === "en" ? "en" : "es", input.productId);
+    return { ok: true };
+  }
   const { data: before } = await db.from("products").select("cover_path, file_path").eq("id", input.productId).maybeSingle();
   if (!before) return { ok: false, error: "not_found" };
   const update =
