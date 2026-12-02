@@ -107,7 +107,7 @@ export function SiteHeader({
           <LocaleSwitch locale={locale} />
           <CartButton locale={locale} />
           <span className="hidden sm:block">
-            <Link href={bookingPath(locale)} className={`${btnPrimary} !min-h-11 !px-5 !text-base whitespace-nowrap lg:!px-3 xl:!px-5`}>
+            <Link href={bookingPath(locale)} className={`${btnPrimary} !min-h-11 !px-5 !text-sm uppercase tracking-[0.04em] whitespace-nowrap lg:!px-3 xl:!px-5`}>
               {t("cta")}
             </Link>
           </span>
@@ -124,7 +124,7 @@ export function SiteHeader({
           <a
             href={appLoginUrl(locale)}
             title={t("portalDesc")}
-            className="hidden min-h-11 shrink-0 items-center rounded-md border-2 border-brand-purple bg-brand-purple px-4 font-semibold text-[#fff] no-underline transition-colors duration-200 hover:bg-brand-burgundy hover:border-brand-burgundy lg:inline-flex"
+            className="hidden min-h-11 shrink-0 items-center rounded-md border-2 border-brand-purple bg-brand-purple px-4 text-sm font-bold tracking-[0.04em] text-[#fff] uppercase no-underline transition-colors duration-200 hover:bg-brand-burgundy hover:border-brand-burgundy lg:inline-flex"
           >
             {t("portal")}
             <span className="sr-only"> ({t("portalDesc")})</span>
@@ -158,14 +158,14 @@ export function SiteHeader({
               </ul>
             </nav>
             <div className="mt-auto flex flex-col gap-3 pt-8">
-            <Link href={bookingPath(locale)} className={`${btnOnDark} w-full`}>
+            <Link href={bookingPath(locale)} className={`${btnOnDark} w-full uppercase tracking-[0.04em]`}>
               {t("cta")}
             </Link>
-            <Link href={localePath(locale, "myPurchases")} className={`${btnOnDarkOutline} w-full`}>
+            <Link href={localePath(locale, "myPurchases")} className={`${btnOnDarkOutline} w-full uppercase tracking-[0.04em]`}>
               <UserIcon className="size-[1.125rem]" />
               {t("profile")}
             </Link>
-            <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} w-full !border-[#fff] !bg-[#fff] !text-brand-purple`}>
+            <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} w-full uppercase tracking-[0.04em] !border-[#fff] !bg-[#fff] !text-brand-purple`}>
               {t("portal")}
               <span className="sr-only"> ({t("portalDesc")})</span>
             </a>

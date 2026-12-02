@@ -47,7 +47,7 @@ export function MobileMenu({ label, closeLabel, logo, children }: { label: strin
         aria-controls={id}
         aria-label={label}
         onClick={() => setOpen(true)}
-        className="inline-flex size-11 items-center justify-center rounded-lg bg-brand-purple text-white transition-colors hover:bg-brand-burgundy lg:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-lg bg-brand-purple text-[#fff]! transition-colors hover:bg-brand-burgundy lg:hidden"
       >
         <svg aria-hidden="true" viewBox="0 0 20 20" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           <path d="M3 6h14M3 10h14M3 14h9" />
@@ -75,7 +75,7 @@ export function MobileMenu({ label, closeLabel, logo, children }: { label: strin
                   setOpen(false);
                   buttonRef.current?.focus();
                 }}
-                className="inline-flex size-11 items-center justify-center rounded-lg border border-white/35 bg-white/10 text-white transition-colors hover:bg-white/20"
+                className="inline-flex size-11 items-center justify-center rounded-lg border border-white/35 bg-white/10 text-[#fff]! transition-colors hover:bg-white/20"
               >
                 <svg aria-hidden="true" viewBox="0 0 20 20" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                   <path d="M5 5l10 10M15 5L5 15" />
