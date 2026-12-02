@@ -752,3 +752,18 @@ html[data-theme="adult"] .page-hero:has(> .hero-bg) p.lettering {
   color: #fff;
   opacity: 0.92;
 }
+
+/* Auditoría: correo sin cortes feos, tarjetas neutras con borde, campos con esquina suave */
+html[data-theme="adult"] a[href^="mailto:"] > span.font-display {
+  font-size: clamp(1.1rem, 3.4vw, 1.7rem);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+html[data-theme="adult"] .bg-brand-yellow:not(button):not(a):not(section) {
+  border: 1px solid var(--line);
+}
+html[data-theme="adult"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="adult"] textarea,
+html[data-theme="adult"] select {
+  border-radius: 6px;
+}
