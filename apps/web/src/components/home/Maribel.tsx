@@ -28,7 +28,7 @@ export function Maribel() {
           <p className="mt-10 max-w-[34rem] text-xl leading-relaxed sm:text-[1.375rem]">{t("body")}</p>
           <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-on-primary/90">{t("body2")}</p>
           <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-on-primary/90">{t("body3")}</p>
-          <Link href={localePath(locale, "teachers")} className={`${btnOnDarkOutline} mt-8`}>
+          <Link href={localePath(locale, "teachers")} className={`${btnOnDarkOutline} mt-8 border-white! bg-[#fff]! text-brand-burgundy! hover:bg-brand-yellow!`}>
             {tc("relatedTeachers")}
             <ArrowIcon />
           </Link>
