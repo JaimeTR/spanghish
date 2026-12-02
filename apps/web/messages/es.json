@@ -1735,6 +1735,23 @@
     }
   },
   "checkout": {
+    "steps": {
+      "label": "Pasos de la compra",
+      "cart": "Carrito",
+      "pay": "Pago",
+      "done": "Descarga"
+    },
+    "items": "Artículos",
+    "subtotal": "Subtotal",
+    "secureTitle": "Pago seguro",
+    "secureBody": "Procesado por Stripe. Tu tarjeta nunca pasa por esta web.",
+    "instantTitle": "Descarga al instante",
+    "instantBody": "Recibes los enlaces al terminar el pago.",
+    "receiptTitle": "Recibo incluido",
+    "receiptBody": "Tu boleta se descarga al terminar.",
+    "helpTitle": "¿Necesitas ayuda?",
+    "helpBody": "Escríbenos o llámanos, lunes a sábado de 8:00 a 17:00.",
+    "terms": "Al continuar aceptas los <terms>términos</terms> y la <privacy>política de privacidad</privacy>.",
     "loading": "Cargando tu carrito…",
     "summary": "Tu pedido",
     "total": "Total",

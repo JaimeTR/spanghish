@@ -35,6 +35,7 @@ export function AudiencePage({ locale, audience }: { locale: Locale; audience: A
   return (
     <>
       <PageHero
+        image={audience}
         tone={style.hero}
         crumbs={[
           { label: tn("homeCrumb"), href: localePath(locale, "home") },

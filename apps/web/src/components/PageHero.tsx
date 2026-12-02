@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Bubble, type BubbleTone } from "./Bubble";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
@@ -40,6 +41,21 @@ export const HERO_TONES: Record<HeroTone, { field: string; title: string; letter
   },
 };
 
+/** Fotos de fondo de las cabeceras (solo visibles en el estilo sobrio). */
+export type HeroImage = "adults" | "kids" | "mature" | "none";
+const HERO_IMAGES: Record<Exclude<HeroImage, "none">, string> = {
+  adults: "/img/lessons-adults.png",
+  kids: "/img/lessons-kids.jpg",
+  mature: "/img/lessons-mature.jpg",
+};
+
+/** Sin `image`, reparte adultos/mayores de forma estable según el título. */
+function pickImage(title: string): Exclude<HeroImage, "none"> {
+  let h = 0;
+  for (const ch of title) h = (h * 31 + ch.charCodeAt(0)) % 7;
+  return h % 2 ? "mature" : "adults";
+}
+
 /**
  * Cabecera de página interior: migas, h1 rotulado (dos líneas: la segunda con
  * la extrusión del logo), entradilla, acciones y, a la derecha, la
@@ -54,6 +70,7 @@ export function PageHero({
   actions,
   aside,
   titleLang,
+  image,
 }: {
   tone: HeroTone;
   crumbs: Crumb[];
@@ -64,12 +81,20 @@ export function PageHero({
   lead: ReactNode;
   actions?: ReactNode;
   aside?: ReactNode;
+  image?: HeroImage;
 }) {
   const c = HERO_TONES[tone];
+  const photo = image === "none" ? null : HERO_IMAGES[image ?? pickImage(titleA)];
 
   return (
-    <section aria-labelledby="page-title" className={`relative overflow-hidden ${c.field}`}>
-      <div className={`${container} pt-3 pb-16 sm:pt-5 lg:pb-24`}>
+    <section aria-labelledby="page-title" data-tone={tone} className={`page-hero relative overflow-hidden ${c.field}`}>
+      {photo && (
+        <>
+          <Image src={photo} alt="" fill sizes="100vw" className="hero-bg hidden object-cover" />
+          <div aria-hidden="true" className="hero-veil hidden" />
+        </>
+      )}
+      <div className={`${container} relative pt-3 pb-16 sm:pt-5 lg:pb-24`}>
         <Breadcrumbs items={crumbs} />
         <div className="mt-6 grid items-center gap-x-10 gap-y-12 lg:mt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -84,7 +109,7 @@ export function PageHero({
                 </>
               )}
             </h1>
-            <div className={`mt-6 max-w-[36rem] text-lg leading-relaxed sm:text-xl ${c.lead}`}>{lead}</div>
+            <div className={`hero-lead mt-6 max-w-[36rem] text-lg leading-relaxed sm:text-xl ${c.lead}`}>{lead}</div>
             {actions && <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>}
           </div>
           {aside && <div className="relative mx-auto w-full max-w-[28rem] lg:col-span-5 lg:max-w-none">{aside}</div>}

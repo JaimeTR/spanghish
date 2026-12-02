@@ -1735,6 +1735,23 @@
     }
   },
   "checkout": {
+    "steps": {
+      "label": "Checkout steps",
+      "cart": "Cart",
+      "pay": "Payment",
+      "done": "Download"
+    },
+    "items": "Items",
+    "subtotal": "Subtotal",
+    "secureTitle": "Secure payment",
+    "secureBody": "Processed by Stripe. Your card never touches this site.",
+    "instantTitle": "Instant download",
+    "instantBody": "You get the links as soon as you pay.",
+    "receiptTitle": "Receipt included",
+    "receiptBody": "Your receipt downloads when you finish.",
+    "helpTitle": "Need help?",
+    "helpBody": "Email or call us, Monday to Saturday, 8:00 to 17:00.",
+    "terms": "By continuing you accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>.",
     "loading": "Loading your cart…",
     "summary": "Your order",
     "total": "Total",

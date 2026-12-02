@@ -283,3 +283,19 @@ export function DownloadIcon({ className = "size-5" }: { className?: string }) {
     </svg>
   );
 }
+
+export function ReceiptIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 2.5h10v15l-2.5-1.5-2.5 1.5-2.5-1.5L5 17.5v-15zM8 7h4M8 10.5h4" />
+    </svg>
+  );
+}
+
+export function MailIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 5.5h14v9H3v-9zM3.5 6l6.5 5 6.5-5" />
+    </svg>
+  );
+}
