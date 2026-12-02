@@ -71,10 +71,8 @@ describe("Sidebar", () => {
       "/es/admin/resources",
       "/es/admin/tests",
       "/es/admin/products",
+      "/es/admin/products/orders",
       "/es/admin/payments",
-      "/es/admin/catalog",
-      "/es/admin/legal",
-      "/es/admin/settings",
       "/es/admin/users",
       "/es/admin/students",
       "/es/admin/teachers",
@@ -84,6 +82,9 @@ describe("Sidebar", () => {
       "/es/admin/attendance",
       "/es/admin/requests",
       "/es/admin/leads",
+      "/es/admin/catalog",
+      "/es/admin/legal",
+      "/es/admin/settings",
     ]);
     // Todo el menú está listo: ninguno lleva insignia.
     expect(screen.queryByText("En desarrollo")).toBeNull();

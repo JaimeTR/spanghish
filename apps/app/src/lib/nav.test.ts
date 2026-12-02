@@ -24,10 +24,8 @@ describe("NAV", () => {
       "content",
       "tests",
       "products",
+      "orders",
       "payments",
-      "catalog",
-      "legal",
-      "settings",
       "users",
       "students",
       "teachers",
@@ -37,6 +35,9 @@ describe("NAV", () => {
       "attendance",
       "requests",
       "leads",
+      "catalog",
+      "legal",
+      "settings",
     ]);
     expect(NAV.teacher.map((i) => i.key)).toEqual([
       "today",
@@ -73,9 +74,8 @@ describe("NAV", () => {
 
   it("navGroupsFor puts the home on top and keeps the order of NAV", () => {
     // Admin: la portada, luego los grupos en el orden de aparición.
-    expect(navGroupsFor("admin").map((g) => g.group)).toEqual([null, "content", "management", "people", "operation"]);
-    expect(navGroupsFor("admin").find((g) => g.group === "management")?.items.map((i) => i.key)).toEqual([
-      "payments",
+    expect(navGroupsFor("admin").map((g) => g.group)).toEqual([null, "content", "shop", "people", "operation", "config"]);
+    expect(navGroupsFor("admin").find((g) => g.group === "config")?.items.map((i) => i.key)).toEqual([
       "catalog",
       "legal",
       "settings",
@@ -93,10 +93,8 @@ describe("NAV", () => {
       "admin.content",
       "admin.tests",
       "admin.products",
+      "admin.orders",
       "admin.payments",
-      "admin.catalog",
-      "admin.legal",
-      "admin.settings",
       "admin.users",
       "admin.students",
       "admin.teachers",
@@ -106,6 +104,9 @@ describe("NAV", () => {
       "admin.attendance",
       "admin.requests",
       "admin.leads",
+      "admin.catalog",
+      "admin.legal",
+      "admin.settings",
       "teacher.today",
       "teacher.groups",
       "teacher.calendar",
