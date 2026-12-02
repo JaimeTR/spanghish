@@ -13,6 +13,7 @@ import { ArrowIcon, ArrowLeftIcon, TrashIcon } from "../icons";
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
 import { EmbeddedPayment } from "./EmbeddedPayment";
+import { TestModeNotice } from "./TestModeNotice";
 
 export function CartIcon({ className = "size-6" }: { className?: string }) {
   return (
@@ -125,6 +126,7 @@ function CartPanel({ locale, titleId, onClose }: { locale: Locale; titleId: stri
           </button>
         </div>
         <div className="overflow-y-auto px-2 py-3 sm:px-3">
+          <TestModeNotice />
           <EmbeddedPayment clientSecret={secret} locale={locale} onDone={onClose} />
         </div>
         <div className="border-t-2 border-ink/10 px-5 py-3 sm:px-6">

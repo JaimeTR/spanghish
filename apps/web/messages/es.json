@@ -1735,6 +1735,10 @@
     }
   },
   "checkout": {
+    "testMode": {
+      "title": "Modo de prueba: no se cobra nada",
+      "body": "Pago de prueba con Stripe dentro de la web. Usa la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC."
+    },
     "steps": {
       "label": "Pasos de la compra",
       "cart": "Carrito",

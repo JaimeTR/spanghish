@@ -1735,6 +1735,10 @@
     }
   },
   "checkout": {
+    "testMode": {
+      "title": "Test mode: nothing is charged",
+      "body": "Test payment with Stripe inside the site. Use card 4242 4242 4242 4242, any future date and any CVC."
+    },
     "steps": {
       "label": "Checkout steps",
       "cart": "Cart",

@@ -21,6 +21,7 @@ import {
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
 import { EmbeddedPayment } from "./EmbeddedPayment";
+import { TestModeNotice } from "./TestModeNotice";
 
 /** Página de checkout: resumen del carrito a la izquierda y el pago de Stripe (dentro de la web) a la derecha. */
 export function CheckoutView({ locale }: { locale: Locale }) {
@@ -181,6 +182,9 @@ export function CheckoutView({ locale }: { locale: Locale }) {
           >
             {t("pay")}
           </h2>
+          <div className="mt-3 px-2">
+            <TestModeNotice />
+          </div>
           {paying ? (
             <div className="mt-3">
               <EmbeddedPayment
