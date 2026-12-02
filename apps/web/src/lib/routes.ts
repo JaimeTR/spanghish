@@ -125,14 +125,16 @@ export const FOOTER_NAV = {
     { key: "prices", route: "prices" },
   ],
   school: [
-    { key: "lessons", route: "lessons" },
     { key: "teachers", route: "teachers" },
     { key: "faq", route: "faq" },
     { key: "resources", route: "resources" },
     { key: "learn", route: "learn" },
     { key: "shop", route: "shop" },
-    { key: "contact", route: "contact" },
+  ],
+  /** Llamadas a la acción del pie: van como botones junto al contacto, no en la lista. */
+  cta: [
     { key: "bookings", route: "bookings" },
+    { key: "contact", route: "contact" },
   ],
   legal: [
     { key: "privacy", route: "privacy" },
