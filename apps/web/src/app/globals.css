@@ -810,3 +810,11 @@ html[data-theme="adult"] .minutes-label {
   line-height: 1.2;
   color: #ffd1de;
 }
+
+/* Contacto: teléfono y correo como botones normales (igual que el cierre de precios) */
+html[data-theme="adult"] .contact-bubbles {
+  display: none;
+}
+html[data-theme="adult"] .contact-buttons {
+  display: flex;
+}
