@@ -48,7 +48,7 @@ export default function NotFound() {
           </div>
           <p
             aria-hidden="true"
-            className="lettering font-display leading-[0.8] text-brand-fuchsia text-[clamp(7rem,28vw,15rem)] lg:col-span-5 lg:text-right"
+            className="lettering font-display leading-[0.8] text-brand-fuchsia text-[clamp(5rem,18vw,9rem)] lg:col-span-5 lg:text-right"
           >
             {t("code")}
           </p>

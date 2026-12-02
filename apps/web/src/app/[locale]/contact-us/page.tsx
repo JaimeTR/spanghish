@@ -56,7 +56,7 @@ export default async function ContactPage({ params }: PageProps) {
           />
           <div className="mt-6 grid gap-x-12 gap-y-12 lg:mt-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <h1 id="page-title" className="lettering font-display text-[clamp(3rem,10vw,5rem)] leading-[0.95] text-brand-yellow">
+              <h1 id="page-title" className="lettering font-display text-[clamp(2.5rem,8vw,4rem)] leading-[0.95] text-brand-yellow">
                 {t("title")}
               </h1>
               <Bubble tone="white" tail="left" shadow className="pop mt-8 inline-block max-w-full" boxClassName="px-6 py-4">

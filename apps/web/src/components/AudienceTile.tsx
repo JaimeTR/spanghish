@@ -85,9 +85,9 @@ export function AudienceTile({
 
   return (
     <li
-      className={`group relative flex flex-col justify-between gap-8 overflow-hidden rounded-lg p-6 transition-transform duration-200 ease-out hover:-translate-y-1 ${focus} motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${className}`}
+      className={`group relative flex flex-col justify-between gap-6 overflow-hidden rounded-lg p-6 transition-transform duration-200 ease-out hover:-translate-y-1 ${focus} motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${className}`}
     >
-      <p aria-hidden="true" className={`font-display leading-[0.85] ${big ? "text-[clamp(5rem,15vw,10rem)]" : "text-[clamp(4rem,9vw,5.5rem)]"}`}>
+      <p aria-hidden="true" className={`font-display leading-none ${big ? "text-[clamp(2.5rem,5vw,3.5rem)]" : "text-[clamp(1.75rem,3vw,2.25rem)]"}`}>
         {age}
       </p>
       <div>
