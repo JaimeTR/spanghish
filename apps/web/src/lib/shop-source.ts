@@ -35,6 +35,10 @@ export function rowToProduct(row: unknown, env: Env = process.env): Product | nu
   const width = int(r.cover_width);
   const height = int(r.cover_height);
   const cover = coverPath && width && height ? coverUrl(coverPath, env) : null;
+  const previews = (Array.isArray(r.preview_paths) ? r.preview_paths : [])
+    .map((x) => (typeof x === "string" ? coverUrl(x, env) : null))
+    .filter((x): x is string => !!x);
+  const video = text(r.video_url);
   const summaryEs = text(r.summary_es);
   const summaryEn = text(r.summary_en);
 
@@ -47,6 +51,8 @@ export function rowToProduct(row: unknown, env: Env = process.env): Product | nu
     summary: { es: summaryEs ?? summaryEn ?? "", en: summaryEn ?? summaryEs ?? "" },
     alt: { es: nameEs, en: nameEn },
     type: "digital-download",
+    ...(previews.length ? { previews } : {}),
+    ...(video?.startsWith("https://") ? { videoUrl: video } : {}),
   };
 }
 

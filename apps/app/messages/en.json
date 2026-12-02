@@ -1337,12 +1337,17 @@
       "price": "Price (AUD)",
       "priceHint": "In dollars, e.g. 2 or 2.50. At least 0.50 to publish.",
       "compareAt": "Previous price (crossed out)",
+      "videoUrl": "Video (optional)",
+      "videoUrlHint": "A YouTube or Vimeo link shown on the product page.",
       "compareAtHint": "Optional; must be higher than the price.",
       "save": "Save product",
       "saving": "Saving…",
       "create": "Create product"
     },
     "uploads": {
+      "preview": "Preview",
+      "previewHelp": "The first image is shown in full in the shop and the rest appear locked until purchase. Upload up to 8 images (document pages), already reduced or watermarked. PNG, JPG or WebP, max 2 MB.",
+      "addPreview": "Add images",
       "cover": "Cover",
       "coverHelp": "PNG, JPG or WebP, 2 MB max.",
       "file": "Product file",

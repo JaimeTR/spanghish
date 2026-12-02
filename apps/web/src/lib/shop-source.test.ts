@@ -43,6 +43,18 @@ describe("rowToProduct", () => {
   });
 });
 
+describe("rowToProduct previews", () => {
+  it("mapea páginas de vista previa y vídeo https", () => {
+    const p = rowToProduct({ ...row, preview_paths: ["products/a.webp", "products/b.webp"], video_url: "https://youtu.be/abc" }, env)!;
+    expect(p.previews).toHaveLength(2);
+    expect(p.videoUrl).toBe("https://youtu.be/abc");
+  });
+  it("ignora vídeo no https y filas sin columnas nuevas", () => {
+    expect(rowToProduct({ ...row, video_url: "http://x.com/v" }, env)).not.toHaveProperty("videoUrl");
+    expect(rowToProduct(row, env)).not.toHaveProperty("previews");
+  });
+});
+
 describe("getShopProducts", () => {
   it("sin plataforma o si falla, usa la lista fija", async () => {
     expect(await getShopProducts({})).toBe(PRODUCTS);

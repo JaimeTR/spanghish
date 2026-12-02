@@ -35,6 +35,10 @@ export type Product = {
   /** Texto de la tarjeta de un producto de la base de datos (los fijos usan `copyKey`). */
   summary?: Record<Locale, string>;
   alt?: Record<Locale, string>;
+  /** Páginas de vista previa (URLs públicas): la 1.ª se ve entera, el resto aparece bloqueado. */
+  previews?: string[];
+  /** Enlace https de YouTube/Vimeo/mp4 para la página de detalle. */
+  videoUrl?: string;
   /** Clave de los textos en messages: `shop.products.<key>.{summary,alt}` (productos fijos). */
   copyKey?: string;
   type: ProductType;
@@ -103,3 +107,8 @@ export function subtotalCents(ids: readonly string[], products: readonly Product
 
 /** Descuento publicado para alumnos matriculados (solo informativo: no se aplica en el pago). */
 export const STUDENT_DISCOUNT_PERCENT = 30;
+
+/** Página de detalle de un producto: /<locale>/shop/<id>. */
+export function productPath(locale: Locale, id: string): string {
+  return `/${locale}/shop/${id}`;
+}

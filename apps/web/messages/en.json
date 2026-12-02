@@ -1730,6 +1730,7 @@
     "addLabel": "Add {name} to the cart",
     "addedLabel": "{name} is in the cart. Open it to check out.",
     "viewCart": "View cart",
+    "detail": {"more": "View details", "back": "Back to the shop", "about": "About this material", "includesTitle": "What's included", "inc1": "Digital download: you get it right after paying.", "inc2": "Saved in your account: download it again whenever you like.", "inc3": "To print or use on screen, in class or at home.", "payTitle": "Secure payment", "payBody": "You pay by card with Stripe, without leaving the site. We create your account from your email so your purchases are always there.", "metaTitle": "{name} · Spanglish shop", "otherTitle": "Other materials", "goCart": "Go to cart", "unit": "One unit per purchase", "previewTitle": "Preview", "previewLead": "See the first page. The rest unlocks when you buy.", "page": "Page {n}", "locked": "Locked", "lockedCta": "Buy to see the {n} remaining pages", "videoTitle": "Video"},
     "type": "Digital download",
     "products": {
       "alphabet": {

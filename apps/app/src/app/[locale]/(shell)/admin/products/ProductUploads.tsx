@@ -28,32 +28,35 @@ export function ProductUploads({
   coverPath,
   fileName,
   fileSize,
+  previewPaths = [],
 }: {
   locale: string;
   productId: string;
   coverPath: string | null;
   fileName: string | null;
   fileSize: number | null;
+  previewPaths?: string[];
 }) {
   const t = useTranslations("products.uploads");
   const router = useRouter();
   const coverInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState<"cover" | "file" | null>(null);
+  const [busy, setBusy] = useState<"cover" | "file" | "preview" | null>(null);
+  const previewInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
 
-  async function upload(kind: "cover" | "file", file?: File) {
+  async function upload(kind: "cover" | "file" | "preview", file?: File) {
     if (!file) return;
-    const types: readonly string[] = kind === "cover" ? PRODUCT_COVER_TYPES : PRODUCT_FILE_TYPES;
-    const max = kind === "cover" ? PRODUCT_COVER_MAX_BYTES : PRODUCT_FILE_MAX_BYTES;
-    if (!types.includes(file.type)) return setMessage({ text: t(`${kind}Type`), error: true });
-    if (file.size > max) return setMessage({ text: t(`${kind}Size`), error: true });
+    const types: readonly string[] = kind !== "file" ? PRODUCT_COVER_TYPES : PRODUCT_FILE_TYPES;
+    const max = kind !== "file" ? PRODUCT_COVER_MAX_BYTES : PRODUCT_FILE_MAX_BYTES;
+    if (!types.includes(file.type)) return setMessage({ text: t(`${kind === "preview" ? "cover" : kind}Type`), error: true });
+    if (file.size > max) return setMessage({ text: t(`${kind === "preview" ? "cover" : kind}Size`), error: true });
     setBusy(kind);
     setMessage(null);
     try {
       const req = await requestProductUpload({ productId, kind, mime: file.type, size: file.size });
       if (!req.ok) return setMessage({ text: t("error"), error: true });
-      const bucket = kind === "cover" ? "content-media" : "product-files";
+      const bucket = kind === "file" ? "product-files" : "content-media";
       const sent = await createClient().storage.from(bucket).uploadToSignedUrl(req.path, req.token, file);
       if (sent.error) return setMessage({ text: t("error"), error: true });
       let dims: { width?: number; height?: number } = {};
@@ -72,13 +75,14 @@ export function ProductUploads({
       setBusy(null);
       if (coverInput.current) coverInput.current.value = "";
       if (fileInput.current) fileInput.current.value = "";
+      if (previewInput.current) previewInput.current.value = "";
     }
   }
 
-  async function remove(kind: "cover" | "file") {
+  async function remove(kind: "cover" | "file" | "preview", path?: string) {
     setBusy(kind);
     setMessage(null);
-    const done = await removeProductUpload({ productId, kind, locale });
+    const done = await removeProductUpload({ productId, kind, locale, path });
     setBusy(null);
     if (!done.ok) return setMessage({ text: t("error"), error: true });
     router.refresh();

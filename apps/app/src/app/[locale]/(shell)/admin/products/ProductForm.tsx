@@ -20,6 +20,7 @@ export type ProductValues = {
   summary_en: string | null;
   price_cents: number;
   compare_at_cents: number | null;
+  video_url?: string | null;
 };
 
 const dollars = (cents: number | null | undefined) => (cents == null ? undefined : (cents / 100).toFixed(2));
@@ -60,6 +61,9 @@ export function ProductForm({ locale, product }: { locale: Locale; product?: Pro
             <input type="text" inputMode="decimal" defaultValue={form.value("compareAt", dollars(product?.compare_at_cents))} className={inputClass} />
           </Field>
         </div>
+        <Field name="videoUrl" label={t("videoUrl")} error={errors.videoUrl} hint={t("videoUrlHint")}>
+          <input type="url" maxLength={300} placeholder="https://www.youtube.com/watch?v=" defaultValue={form.value("videoUrl", product?.video_url)} className={inputClass} />
+        </Field>
       </div>
       <FormStatus state={form.state} />
       <SubmitButton pendingLabel={t("saving")}>{product ? t("save") : t("create")}</SubmitButton>

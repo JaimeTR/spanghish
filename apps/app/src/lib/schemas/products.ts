@@ -24,6 +24,7 @@ export const productSchema = z
     summaryEn: optionalText(800),
     price: dollars,
     compareAt: dollars.optional(),
+    videoUrl: z.string().trim().max(300).regex(/^https:\/\//, "url").optional(),
   })
   .superRefine((p, ctx) => {
     if (p.compareAt !== undefined && p.compareAt <= p.price) {
