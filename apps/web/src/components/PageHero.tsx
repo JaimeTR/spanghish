@@ -142,7 +142,7 @@ export function HeroChat({
       {badge && (
         <p
           aria-hidden="true"
-          className={`lettering self-end font-display leading-[0.8] text-[clamp(6rem,24vw,10.5rem)] ${badgeClassName}`}
+          className={`lettering self-end font-display leading-none text-[clamp(2.5rem,6vw,3.5rem)] ${badgeClassName}`}
         >
           {badge}
         </p>

@@ -54,7 +54,7 @@ export async function TeacherProfile({ locale, teacher }: { locale: Locale; teac
       <section aria-labelledby={nameId} className="bg-cream py-20 lg:py-28">
         <div className={`${container} grid gap-14 lg:grid-cols-12 lg:items-start`}>
           <div className="lg:col-span-7">
-            <h2 id={nameId} className="lettering font-display text-[clamp(3rem,8vw,5.5rem)] leading-[0.95] text-brand-fuchsia">
+            <h2 id={nameId} className="lettering font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[0.95] text-brand-fuchsia">
               {teacher.name}
             </h2>
             <p className="mt-3 font-display text-[1.75rem] leading-tight text-brand-purple">{teacher.role}</p>

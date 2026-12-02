@@ -56,7 +56,7 @@ export default async function ContactPage({ params }: PageProps) {
           />
           <div className="mt-6 grid gap-x-12 gap-y-12 lg:mt-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <h1 id="page-title" className="lettering font-display text-[clamp(3rem,10vw,5rem)] leading-[0.95] text-brand-yellow">
+              <h1 id="page-title" className="lettering font-display text-[clamp(2.5rem,8vw,4rem)] leading-[0.95] text-brand-yellow">
                 {t("title")}
               </h1>
               <Bubble tone="white" tail="left" shadow className="pop mt-8 inline-block max-w-full" boxClassName="px-6 py-4">
@@ -127,7 +127,7 @@ export default async function ContactPage({ params }: PageProps) {
           <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-3">
             {STEPS.map((key, i) => (
               <li key={key} className="border-t-2 border-ink pt-5">
-                <span aria-hidden="true" className="lettering block font-display text-[4.5rem] leading-none text-brand-fuchsia">
+                <span aria-hidden="true" className="lettering block font-display text-[2.25rem] leading-none text-brand-fuchsia">
                   {i + 1}
                 </span>
                 <h3 className="mt-3 text-xl font-extrabold text-ink">{t(`steps.${key}.title`)}</h3>

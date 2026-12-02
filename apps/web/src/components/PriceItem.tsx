@@ -24,7 +24,7 @@ export function PriceItem({
   small?: boolean;
   children?: ReactNode;
 }) {
-  const size = small ? "text-[clamp(2.1rem,4.4vw,2.75rem)] py-[0.2em]" : "text-[clamp(3rem,6vw,4rem)]";
+  const size = small ? "text-[clamp(1.75rem,3.4vw,2.25rem)] py-[0.2em]" : "text-[clamp(2.25rem,4.4vw,3rem)]";
   return (
     <li className="flex flex-col gap-2 border-b-2 border-ink/15 py-7 md:pr-6 lg:border-b-0 lg:border-l-2 lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
       <h3 className="order-2 text-lg font-extrabold text-ink">{title}</h3>

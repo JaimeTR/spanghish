@@ -42,7 +42,7 @@ export function TeacherPhoto({
         className="relative z-10"
         boxClassName="relative flex aspect-[4/5] items-center justify-center overflow-hidden !rounded-[2.25rem] bg-brand-yellow"
       >
-        <span aria-hidden="true" className="lettering font-display text-[6rem] leading-none text-brand-fuchsia">
+        <span aria-hidden="true" className="lettering font-display text-[4rem] leading-none text-brand-fuchsia">
           {teacher.name.trim().charAt(0).toLocaleUpperCase()}
         </span>
       </Bubble>

@@ -354,22 +354,6 @@ html[data-theme="adult"] .pop-in {
   animation: none !important;
 }
 
-/* ---- Estilo pulido ("polished") ------------------------------------------ */
-/* El look de marca de siempre (amarillo, fucsia, morado, Lilita), más
-   ordenado: sombras suaves en lugar de extruidas, rotulado más fino y
-   sin vaivenes ni rebotes. */
-html[data-theme="polished"] {
-  --bubble-shadow: 0 6px 16px rgb(30 18 38 / 0.16);
-}
-html[data-theme="polished"] .lettering {
-  text-shadow: 0.025em 0.03em 0 var(--brand-burgundy);
-}
-html[data-theme="polished"] .float,
-html[data-theme="polished"] .pop,
-html[data-theme="polished"] .pop-in {
-  animation: none !important;
-}
-
 /* Sobrio: fuera lo "de cómic" — inclinaciones, bloques desplazados, sombras duras y saltitos. */
 html[data-theme="adult"] [class*="-rotate-"],
 html[data-theme="adult"] [class*="rotate-["],
@@ -800,7 +784,7 @@ html[data-theme="adult"] .minutes-badge {
   width: fit-content;
 }
 html[data-theme="adult"] .minutes-num {
-  font-size: clamp(3.5rem, 8vw, 5rem);
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
   line-height: 1;
   color: #fff;
 }

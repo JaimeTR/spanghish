@@ -55,7 +55,7 @@ export default async function LessonsPage({ params }: PageProps) {
             ]}
           />
           <div className="mt-6 grid gap-6 lg:mt-10 lg:grid-cols-12 lg:items-end">
-            <h1 id="page-title" className="lettering font-display text-[clamp(3rem,10vw,5.5rem)] leading-[0.95] text-brand-fuchsia lg:col-span-6">
+            <h1 id="page-title" className="lettering font-display text-[clamp(2.5rem,8vw,4rem)] leading-[0.95] text-brand-fuchsia lg:col-span-6">
               {t("title")}
             </h1>
             <div className="lg:col-span-6">

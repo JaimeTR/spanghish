@@ -22,7 +22,6 @@ const body = Figtree({
 });
 
 // Aplica el estilo guardado antes del primer pintado (evita el parpadeo).
-const THEME_INIT = `try{var t=localStorage.getItem("spanglish-theme");if(t==="classic"||t==="polished")document.documentElement.dataset.theme=t}catch(e){}`;
 
 // Poppins: titulares del estilo sobrio.
 const poppins = Poppins({
@@ -74,9 +73,8 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${display.variable} ${body.variable} ${poppins.variable}`} data-theme="adult" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} className={`${display.variable} ${body.variable} ${poppins.variable}`} data-theme="adult" data-scroll-behavior="smooth">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
