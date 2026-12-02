@@ -8,6 +8,7 @@ import { LearnNow } from "@/components/home/LearnNow";
 import { Lessons } from "@/components/home/Lessons";
 import { Maribel } from "@/components/home/Maribel";
 import { Prices } from "@/components/home/Prices";
+import { Products } from "@/components/home/Products";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Videos } from "@/components/home/Videos";
 import { PageShell } from "@/components/PageShell";
@@ -36,6 +37,7 @@ export default async function HomePage({ params }: Props) {
       <Lessons />
       <HowItWorks />
       <Prices />
+      <Products locale={locale} />
       <Maribel />
       <Testimonials />
       <Videos />
