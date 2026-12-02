@@ -22,7 +22,7 @@ const body = Figtree({
 });
 
 // Aplica el estilo guardado antes del primer pintado (evita el parpadeo).
-const THEME_INIT = `try{if(localStorage.getItem("spanglish-theme")==="adult")document.documentElement.dataset.theme="adult"}catch(e){}`;
+const THEME_INIT = `try{var t=localStorage.getItem("spanglish-theme");if(t==="adult"||t==="polished")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

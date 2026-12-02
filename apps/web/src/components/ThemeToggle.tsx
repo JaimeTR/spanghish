@@ -4,36 +4,42 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 const KEY = "spanglish-theme";
+const THEMES = ["classic", "polished", "adult"] as const;
+type Theme = (typeof THEMES)[number];
 
-/** Alterna entre el estilo original y el sobrio ("adult"). Se recuerda en el navegador. */
+/** Elige el estilo visual de la web. Se recuerda en el navegador. */
 export function ThemeToggle() {
   const t = useTranslations("nav");
-  const [adult, setAdult] = useState(false);
+  const [theme, setTheme] = useState<Theme>("classic");
 
   useEffect(() => {
-    setAdult(document.documentElement.dataset.theme === "adult");
+    const cur = document.documentElement.dataset.theme;
+    setTheme(cur === "polished" || cur === "adult" ? cur : "classic");
   }, []);
 
-  function toggle() {
-    const next = !adult;
-    setAdult(next);
-    if (next) document.documentElement.dataset.theme = "adult";
-    else delete document.documentElement.dataset.theme;
+  function change(next: Theme) {
+    setTheme(next);
+    if (next === "classic") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem(KEY, next ? "adult" : "classic");
+      localStorage.setItem(KEY, next);
     } catch {
       /* sin almacenamiento: el estilo dura solo esta visita */
     }
   }
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-pressed={adult}
-      className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border-2 border-ink/15 bg-surface px-3 text-sm font-bold text-text-muted transition-colors duration-150 hover:bg-surface-sunken hover:text-text"
+    <select
+      aria-label={t("themeLabel")}
+      value={theme}
+      onChange={(e) => change(e.target.value as Theme)}
+      className="min-h-11 rounded-full border-2 border-ink/15 bg-surface px-2 text-sm font-bold text-text-muted hover:bg-surface-sunken hover:text-text"
     >
-      {t("themeToggle")}
-    </button>
+      {THEMES.map((v) => (
+        <option key={v} value={v}>
+          {t(`theme_${v}`)}
+        </option>
+      ))}
+    </select>
   );
 }
