@@ -1,13 +1,17 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/routing";
 import type { AppRole } from "@/lib/access";
 import { navGroupsFor, navUrl } from "@/lib/nav";
 import { NAV_ICONS } from "./nav-icons";
 import { onStructureFocus } from "./shell-styles";
+
+const GROUPS_KEY = "spanglish.sidebar.closedGroups";
 
 const itemBase = "relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-[0.9375rem] leading-tight";
 
@@ -32,6 +36,27 @@ export function Sidebar({
 }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  // Grupos plegados por la persona (se recuerdan en el navegador; sin almacenamiento, todos abiertos).
+  const [closed, setClosed] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setClosed(JSON.parse(window.localStorage.getItem(GROUPS_KEY) ?? "[]") as string[]);
+    } catch {
+      /* sin almacenamiento: todo abierto */
+    }
+  }, []);
+  function toggleGroup(group: string) {
+    setClosed((current) => {
+      const next = current.includes(group) ? current.filter((g) => g !== group) : [...current, group];
+      try {
+        window.localStorage.setItem(GROUPS_KEY, JSON.stringify(next));
+      } catch {
+        /* no se recuerda; no es grave */
+      }
+      return next;
+    });
+  }
   const groups = navGroupsFor(role).map(({ group, items }) => ({
     group,
     items: items.map((item) => ({ ...item, url: navUrl(item, locale) })),
@@ -45,25 +70,36 @@ export function Sidebar({
   return (
     <nav aria-label={t("label")}>
       <ul className="flex flex-col gap-1">
-        {groups.map(({ group, items }, index) => (
+        {groups.map(({ group, items }, index) => {
+          // Plegado solo en la barra completa y nunca si contiene la página actual.
+          const isClosed = !collapsed && group !== null && closed.includes(group) && !items.some((i) => i.url === active);
+          return (
           <li
             key={group ?? "top"}
             aria-labelledby={group ? `nav-group-${group}` : undefined}
             className={index === 0 ? "" : collapsed ? "mt-2 border-t border-on-structure/20 pt-2" : "mt-5"}
           >
-            {group && (
-              <p
-                id={`nav-group-${group}`}
-                className={
-                  collapsed
-                    ? "sr-only"
-                    : "mb-1.5 px-3 text-[0.75rem] font-semibold tracking-[0.06em] text-on-structure/80 uppercase"
-                }
-              >
+            {group && collapsed && (
+              <p id={`nav-group-${group}`} className="sr-only">
                 {t(`groups.${group}`)}
               </p>
             )}
-            <ul className="flex flex-col gap-1">
+            {group && !collapsed && (
+              <h2 id={`nav-group-${group}`} className="mb-1">
+                <button
+                  type="button"
+                  aria-expanded={!isClosed}
+                  aria-controls={`nav-items-${group}`}
+                  onClick={() => toggleGroup(group)}
+                  className={`flex w-full min-h-9 items-center justify-between rounded-md px-3 text-[0.75rem] font-semibold tracking-[0.06em] text-on-structure/80 uppercase transition-colors hover:text-on-structure ${onStructureFocus}`}
+                >
+                  {t(`groups.${group}`)}
+                  <ChevronDown aria-hidden="true" className={`size-4 transition-transform duration-200 ${isClosed ? "-rotate-90" : ""}`} />
+                </button>
+              </h2>
+            )}
+            <div className={`grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none ${isClosed ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
+            <ul id={group ? `nav-items-${group}` : undefined} inert={isClosed || undefined} className="flex min-h-0 flex-col gap-1 overflow-hidden">
               {items.map(({ key, icon, url }) => {
                 const Icon = NAV_ICONS[icon];
                 const label = t(`items.${key}`);
@@ -88,8 +124,10 @@ export function Sidebar({
                 );
               })}
             </ul>
+            </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </nav>
   );

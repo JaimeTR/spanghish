@@ -18,6 +18,7 @@ export type NavIcon =
   | "tests"
   | "users"
   | "products"
+  | "orders"
   | "today"
   | "resources"
   | "lessons"
@@ -63,15 +64,13 @@ const g = { r: ready("guardian") };
 export const NAV: Record<AppRole, readonly NavItem[]> = {
   admin: [
     a.r("dashboard", ""),
-    // Lo principal: subir lecciones y recursos a la venta. Matrículas y clases pasan a un segundo plano.
+    // Lo principal: subir lecciones y recursos, y venderlos en la tienda. Clases y matrículas, al final.
     a.r("lessons", "lessons"),
     a.r("content", "resources"),
     a.r("tests", "tests"),
     a.r("products", "products"),
+    a.r("orders", "products/orders"),
     a.r("payments", "payments"),
-    a.r("catalog", "catalog"),
-    a.r("legal", "legal"),
-    a.r("settings", "settings"),
     a.r("users", "users"),
     a.r("students", "students"),
     a.r("teachers", "teachers"),
@@ -81,6 +80,9 @@ export const NAV: Record<AppRole, readonly NavItem[]> = {
     a.r("attendance", "attendance"),
     a.r("requests", "requests"),
     a.r("leads", "leads"),
+    a.r("catalog", "catalog"),
+    a.r("legal", "legal"),
+    a.r("settings", "settings"),
   ],
   teacher: [t.r("today", "today"), t.r("groups", "groups"), t.r("calendar", "calendar"), t.r("attendance", "attendance"), t.r("requests", "requests"), t.r("assignments", "assignments"), t.r("resources", "resources")],
   student: [
@@ -99,7 +101,7 @@ export const NAV: Record<AppRole, readonly NavItem[]> = {
 };
 
 /** Grupos del menú lateral (claves de `nav.groups`). `null` = sin título, arriba del todo. */
-export type NavGroup = "operation" | "people" | "content" | "management" | "classes" | "learn" | "family" | "account";
+export type NavGroup = "operation" | "people" | "content" | "shop" | "config" | "management" | "classes" | "learn" | "family" | "account";
 
 /** A qué grupo pertenece cada módulo, por área. Lo que no aparece va sin título. */
 const GROUP_OF: Record<AppRole, Partial<Record<NavIcon, NavGroup>>> = {
@@ -116,11 +118,12 @@ const GROUP_OF: Record<AppRole, Partial<Record<NavIcon, NavGroup>>> = {
     content: "content",
     lessons: "content",
     tests: "content",
-    catalog: "management",
-    products: "content",
-    payments: "management",
-    legal: "management",
-    settings: "management",
+    products: "shop",
+    orders: "shop",
+    payments: "shop",
+    catalog: "config",
+    legal: "config",
+    settings: "config",
   },
   teacher: {
     today: "classes",

@@ -96,6 +96,8 @@
     "groups": {
       "operation": "Operación",
       "people": "Personas",
+      "shop": "Tienda",
+      "config": "Configuración",
       "content": "Contenido",
       "management": "Gestión",
       "classes": "Clases",
@@ -131,6 +133,7 @@
       "legal": "Documentos legales",
       "tests": "Tests",
       "users": "Usuarios",
+      "orders": "Pedidos",
       "products": "Productos"
     }
   },

@@ -76,3 +76,51 @@ body {
     radial-gradient(ellipse 80% 40% at 100% 0%, rgb(255 255 255 / 0.12), transparent 65%),
     repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 26px);
 }
+
+/* Fondo blanco, neutros suaves y campos más cuidados en el portal. */
+.portal {
+  --cream: #ffffff;
+  --role-bg: #ffffff;
+  --surface-sunken: #f5f3f9;
+  --line: #e2dfea;
+  background: #ffffff;
+  min-height: 100dvh;
+}
+.portal :is(section, aside, article)[class*="border-line"][class*="bg-surface"] {
+  box-shadow: 0 1px 2px rgb(29 18 48 / 0.05), 0 6px 18px -12px rgb(29 18 48 / 0.18);
+}
+.portal :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"], [type="range"]), select, textarea) {
+  border: 1px solid #d3cfdd;
+  border-radius: var(--shape-md);
+  background-color: #fff;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.portal :is(input, select, textarea):hover {
+  border-color: #b7aecb;
+}
+.portal :is(input, select, textarea):focus-visible {
+  border-color: var(--brand-purple);
+  box-shadow: 0 0 0 3px rgb(89 47 133 / 0.18);
+}
+.portal :is(input, select, textarea).field-with-icon {
+  padding-left: 2.5rem;
+}
+.portal textarea.field-with-icon {
+  padding-top: 0.6rem;
+}
+.portal label.block,
+.portal fieldset > legend {
+  font-weight: 600;
+}
+.portal table tbody tr {
+  transition: background-color 120ms ease;
+}
+.portal table tbody tr:hover {
+  background: rgb(89 47 133 / 0.045);
+}
+.portal dialog {
+  border-radius: var(--shape-lg);
+  box-shadow: 0 24px 60px -20px rgb(29 18 48 / 0.45);
+}
