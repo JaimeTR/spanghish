@@ -8,7 +8,7 @@ import { Bubble } from "./Bubble";
  */
 export function BubbleThread({ items, after }: { items: { key: string; title: string; body: string }[]; after?: ReactNode }) {
   return (
-    <ul className="flex flex-col gap-4">
+    <ul className="bubble-thread flex flex-col gap-4">
       {items.map((item, i) => (
         <li key={item.key} className={i % 2 ? "self-end sm:pl-16" : "self-start sm:pr-16"}>
           <Bubble tone={i % 2 ? "cream" : "yellow"} tail={i % 2 ? "right" : "left"} boxClassName="px-6 py-4 sm:px-7">

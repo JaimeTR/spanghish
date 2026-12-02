@@ -408,7 +408,7 @@ html[data-theme="adult"] body::before {
   mask-image: linear-gradient(to bottom, #000, transparent 85%);
 }
 /* Las secciones con fondo "crema" dejan ver el fondo; la cabecera sigue opaca. */
-html[data-theme="adult"] .bg-cream {
+html[data-theme="adult"] section.bg-cream {
   background-color: transparent;
 }
 html[data-theme="adult"] header.bg-cream {
@@ -552,12 +552,9 @@ html[data-theme="adult"] .hero-slide > div > .relative {
   width: 100%;
   padding-bottom: 5rem;
 }
-/* Puntos del carrusel sobre la foto, abajo a la izquierda. */
+/* Sin puntos del carrusel: solo el indicador de desplazar. */
 html[data-theme="adult"] .hero-slider > div:nth-child(2) {
-  position: absolute;
-  inset: auto 0 1rem 0;
-  z-index: 2;
-  padding-bottom: 0;
+  display: none;
 }
 html[data-theme="adult"] .hero-bg {
   display: block;
@@ -620,4 +617,38 @@ html[data-theme="adult"] .hero-scroll:hover {
 @keyframes scroll-cue {
   0%, 100% { transform: translateY(0); opacity: 0.7; }
   50% { transform: translateY(5px); opacity: 1; }
+}
+
+/* ===== Sobrio: "¿Cómo es una clase?" y bocadillos ===== */
+/* La sombra pasa de filtro (se ve entrecortada sobre texto) a sombra de caja. */
+html[data-theme="adult"] div.relative[style*="drop-shadow"] {
+  filter: none !important;
+}
+html[data-theme="adult"] div.relative[style*="drop-shadow"] > div.relative {
+  box-shadow: var(--bubble-shadow);
+}
+/* El hilo de bocadillos alternos pasa a tarjetas alineadas con filo de color. */
+html[data-theme="adult"] .bubble-thread {
+  gap: 0.875rem;
+}
+html[data-theme="adult"] .bubble-thread > li {
+  align-self: stretch !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+html[data-theme="adult"] .bubble-thread > li > div {
+  margin-bottom: 0;
+}
+html[data-theme="adult"] .bubble-thread > li > div > div.relative {
+  background: #fff;
+  border-left: 4px solid var(--brand-fuchsia);
+  border-radius: 8px;
+  padding: 1.1rem 1.5rem;
+}
+html[data-theme="adult"] .bubble-thread > li > div > div.relative h3 {
+  color: var(--brand-purple);
+  font-size: 1.3rem;
+}
+html[data-theme="adult"] .bubble-thread > li:last-child:not(:only-child) > div > div.relative {
+  border-radius: 8px;
 }
