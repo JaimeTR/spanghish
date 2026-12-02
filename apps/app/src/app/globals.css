@@ -124,3 +124,19 @@ body {
   border-radius: var(--shape-lg);
   box-shadow: 0 24px 60px -20px rgb(29 18 48 / 0.45);
 }
+
+/* Móvil: filtros a todo el ancho, tarjetas de lista con relieve y contenedores sin fondo con un tono suave. */
+@media (max-width: 639px) {
+  .portal [role="search"] select {
+    width: 100%;
+  }
+  .portal main {
+    overflow-x: clip;
+  }
+}
+.portal ul > li[class*="rounded-lg"][class*="border-line"] {
+  box-shadow: 0 1px 2px rgb(29 18 48 / 0.05), 0 6px 16px -12px rgb(29 18 48 / 0.18);
+}
+.portal main :is(div, fieldset, details)[class*="rounded"][class*="border"]:not([class*="bg-"]) {
+  background-color: #faf9fc;
+}

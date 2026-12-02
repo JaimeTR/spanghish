@@ -28,7 +28,7 @@ export function PageHeader({
         <h1 className="text-[1.75rem] leading-tight font-bold tracking-[-0.02em] text-text">{title}</h1>
         {intro ? <p className="mt-1.5 max-w-[65ch] text-text-muted">{intro}</p> : null}
       </div>
-      {action ? <div className="shrink-0">{action}</div> : null}
+      {action ? <div className="w-full shrink-0 sm:w-auto max-sm:[&>button]:w-full max-sm:[&>a]:w-full">{action}</div> : null}
     </header>
   );
 }
