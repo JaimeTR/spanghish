@@ -4,23 +4,22 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 const KEY = "spanglish-theme";
-const THEMES = ["classic", "polished", "adult"] as const;
+const THEMES = ["adult", "polished", "classic"] as const;
 type Theme = (typeof THEMES)[number];
 
 /** Elige el estilo visual de la web. Se recuerda en el navegador. */
 export function ThemeToggle() {
   const t = useTranslations("nav");
-  const [theme, setTheme] = useState<Theme>("classic");
+  const [theme, setTheme] = useState<Theme>("adult");
 
   useEffect(() => {
     const cur = document.documentElement.dataset.theme;
-    setTheme(cur === "polished" || cur === "adult" ? cur : "classic");
+    setTheme(cur === "classic" || cur === "polished" ? cur : "adult");
   }, []);
 
   function change(next: Theme) {
     setTheme(next);
-    if (next === "classic") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = next;
+    document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem(KEY, next);
     } catch {

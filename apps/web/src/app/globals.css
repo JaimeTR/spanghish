@@ -320,12 +320,12 @@ html[data-theme="adult"] {
   --shape-md: 6px;
   --shape-lg: 8px;
   --bubble-shadow: 0 2px 8px rgb(30 18 38 / 0.14);
-  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-display: var(--font-poppins), system-ui, sans-serif;
 }
 html[data-theme="adult"] .font-display {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 html[data-theme="adult"] .lettering {
   text-shadow: none;
@@ -363,4 +363,24 @@ html[data-theme="polished"] .float,
 html[data-theme="polished"] .pop,
 html[data-theme="polished"] .pop-in {
   animation: none !important;
+}
+
+/* Sobrio: fuera lo "de cómic" — inclinaciones, bloques desplazados, sombras duras y saltitos. */
+html[data-theme="adult"] [class*="-rotate-"],
+html[data-theme="adult"] [class*="rotate-["],
+html[data-theme="adult"] [class*=":rotate-"] {
+  rotate: none !important;
+}
+html[data-theme="adult"] [class*="rotate-[5deg]"][class*="bg-brand-fuchsia"] {
+  display: none;
+}
+html[data-theme="adult"] [class*="_0_var(--brand-burgundy)"] {
+  box-shadow: none;
+}
+html[data-theme="adult"] [class*="hover:scale-"]:hover {
+  scale: none;
+}
+html[data-theme="adult"] [class*="rounded-[2.25rem]"],
+html[data-theme="adult"] [class*="rounded-[2rem]"] {
+  border-radius: 8px;
 }
