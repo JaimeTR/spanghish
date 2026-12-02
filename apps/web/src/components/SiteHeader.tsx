@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
-import { bookingPath, HEADER_NAV, localePath, showsPortalLogin, type HeaderNavKey, type RouteKey } from "@/lib/routes";
+import { bookingPath, HEADER_NAV, localePath, type HeaderNavKey, type RouteKey } from "@/lib/routes";
 import { appLoginUrl } from "@/lib/site";
 import { UserIcon } from "./icons";
 import { LocaleSwitch } from "./LocaleSwitch";
@@ -41,7 +41,6 @@ export function SiteHeader({
 }) {
   const t = useTranslations("nav");
   const tc = useTranslations("common.audiences");
-  const withLogin = showsPortalLogin(route);
   const items = HEADER_NAV.map((item) => {
     const isCurrent = item.key === current;
     const children: NavSubItem[] | undefined =
@@ -111,20 +110,24 @@ export function SiteHeader({
               {t("cta")}
             </Link>
           </span>
-          {/* Portal de alumnos (otra web, misma pestaña): solo icono, a la derecha de
-              "Clase gratis", y solo en las páginas de showsPortalLogin. */}
-          {withLogin && (
-            <a
-              href={appLoginUrl(locale)}
-              title={`${t("login")} ${t("loginSuffix")}`}
-              className="hidden size-11 shrink-0 items-center justify-center rounded-full border-2 border-ink/15 text-ink no-underline transition-colors duration-200 hover:border-ink/40 hover:bg-ink/8 lg:inline-flex"
-            >
-              <UserIcon />
-              <span className="sr-only">
-                {t("login")} {t("loginSuffix")}
-              </span>
-            </a>
-          )}
+          {/* Perfil: compras y descargas de quien compró recursos (cuenta de la tienda). */}
+          <Link
+            href={localePath(locale, "myPurchases")}
+            title={t("profile")}
+            className="hidden size-11 shrink-0 items-center justify-center rounded-full border-2 border-ink/15 text-ink no-underline transition-colors duration-200 hover:border-ink/40 hover:bg-ink/8 lg:inline-flex"
+          >
+            <UserIcon />
+            <span className="sr-only">{t("profile")}</span>
+          </Link>
+          {/* Portal de alumnos (otra app): acceso con usuario y contraseña de la escuela. */}
+          <a
+            href={appLoginUrl(locale)}
+            title={t("portalDesc")}
+            className="hidden min-h-11 shrink-0 items-center rounded-md border-2 border-brand-purple px-4 font-semibold text-brand-purple no-underline transition-colors duration-200 hover:bg-brand-purple hover:text-white lg:inline-flex"
+          >
+            {t("portal")}
+            <span className="sr-only"> ({t("portalDesc")})</span>
+          </a>
           <MobileMenu label={t("menu")}>
             <nav aria-label={t("label")}>
               <ul className="flex flex-col">
@@ -148,13 +151,14 @@ export function SiteHeader({
             <Link href={bookingPath(locale)} className={`${btnOnDark} mt-4 w-full`}>
               {t("cta")}
             </Link>
-            {withLogin && (
-              <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} mt-3 w-full`}>
-                <UserIcon className="size-[1.125rem]" />
-                {t("login")}
-                <span className="sr-only"> {t("loginSuffix")}</span>
-              </a>
-            )}
+            <Link href={localePath(locale, "myPurchases")} className={`${btnOnDarkOutline} mt-3 w-full`}>
+              <UserIcon className="size-[1.125rem]" />
+              {t("profile")}
+            </Link>
+            <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} mt-3 w-full`}>
+              {t("portal")}
+              <span className="sr-only"> ({t("portalDesc")})</span>
+            </a>
           </MobileMenu>
         </div>
       </div>
