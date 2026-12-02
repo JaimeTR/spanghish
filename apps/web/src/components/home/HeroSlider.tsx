@@ -50,6 +50,7 @@ export function HeroSlider({ slides, labels }: { slides: ReactNode[]; labels: He
 
   return (
     <div
+      className="hero-slider"
       role="group"
       aria-roledescription="carousel"
       aria-label={labels.region}
@@ -72,7 +73,7 @@ export function HeroSlider({ slides, labels }: { slides: ReactNode[]; labels: He
         go(index + (end < start ? 1 : -1));
       }}
     >
-      <div className="grid">
+      <div className="hero-slides grid">
         {slides.map((slide, i) => (
           <div
             key={i}
