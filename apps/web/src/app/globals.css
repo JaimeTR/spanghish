@@ -767,3 +767,18 @@ html[data-theme="adult"] textarea,
 html[data-theme="adult"] select {
   border-radius: 6px;
 }
+
+/* Cierre "¿Empezamos?": foto de fondo, título normal y botones normales */
+html[data-theme="adult"] .cta-band {
+  background-color: #1d1230;
+}
+html[data-theme="adult"] .cta-band .cta-bubble {
+  display: none;
+}
+html[data-theme="adult"] .cta-band .cta-plain {
+  display: block;
+  color: #fff;
+}
+html[data-theme="adult"] .cta-band .hero-veil {
+  background: linear-gradient(90deg, rgb(70 8 34 / 0.92) 0%, rgb(150 14 62 / 0.72) 55%, rgb(70 8 34 / 0.45) 100%);
+}
