@@ -1299,10 +1299,11 @@
       "metaDescription": "Maribel’s free videos to learn Spanish, interactive lessons, and what you’ll get with an account or as a Spanglish student.",
       "titleA": "Resources to",
       "titleB": "learn Spanish",
-      "lead": "Videos and lessons to practise on your own, for free. Here’s what you can use today and what’s on the way.",
+      "lead": "Materials and lessons to practise on your own. Here’s what you can use today and what’s on the way.",
       "ask": "Can I practise between lessons?",
-      "answer": "Of course! Start with Maribel’s videos.",
+      "answer": "Of course! Start with Maribel’s materials.",
       "toVideos": "Watch the videos",
+      "toMaterials": "See the materials",
       "toAccess": "What’s free and what isn’t",
       "learn": {
         "question": "Free interactive lessons",

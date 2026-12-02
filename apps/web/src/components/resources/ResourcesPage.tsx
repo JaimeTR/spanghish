@@ -3,13 +3,17 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 import type { Product } from "@/lib/shop";
-import { ACCESS_LEVELS, cardsFor, type AccessLevel, type ResourceCard } from "@/lib/resources";
+import {
+  ACCESS_LEVELS,
+  cardsFor,
+  type AccessLevel,
+  type ResourceCard,
+} from "@/lib/resources";
 import { bookingPath, localePath } from "@/lib/routes";
 import { appLoginUrl } from "@/lib/site";
 import { VIDEOS } from "@/lib/videos";
 import { Bubble, SectionQuestion, type BubbleTone } from "../Bubble";
 import { FreeLessonBand } from "../FreeLessonBand";
-import { Videos } from "../home/Videos";
 import { ArrowIcon, LockIcon, ResourceIcon } from "../icons";
 import { HeroChat, heroButtons, PageHero } from "../PageHero";
 import { ProductPreviews } from "../shop/ProductPreviews";
@@ -27,7 +31,15 @@ const TIER: Record<AccessLevel, { bubble: BubbleTone; tile: string }> = {
  * cómo se organizarán por nivel de acceso. No hay formularios de login ni de
  * alta: los recursos de alumnos enlazan al login del portal (apps/app).
  */
-export function ResourcesPage({ locale, cards, products }: { locale: Locale; cards: readonly ResourceCard[]; products: readonly Product[] }) {
+export function ResourcesPage({
+  locale,
+  cards,
+  products,
+}: {
+  locale: Locale;
+  cards: readonly ResourceCard[];
+  products: readonly Product[];
+}) {
   const t = useTranslations("page.resources");
   const tn = useTranslations("nav");
   const tl = useTranslations("learn");
@@ -46,8 +58,8 @@ export function ResourcesPage({ locale, cards, products }: { locale: Locale; car
         lead={<p>{t("lead")}</p>}
         actions={
           <>
-            <a href="#videos" className={buttons.primary}>
-              {t("toVideos")}
+            <a href="#materials" className={buttons.primary}>
+              {t("toMaterials")}
               <ArrowIcon />
             </a>
             <a href="#access" className={buttons.secondary}>
@@ -55,39 +67,26 @@ export function ResourcesPage({ locale, cards, products }: { locale: Locale; car
             </a>
           </>
         }
-        aside={<HeroChat ask={t("ask")} answer={t("answer")} answerTone="fuchsia" />}
+        aside={
+          <HeroChat ask={t("ask")} answer={t("answer")} answerTone="fuchsia" />
+        }
       />
 
-      <Videos />
-
-      {/* Lecciones interactivas: Aprende ahora */}
-      <section aria-labelledby="learn-title" className="bg-surface-sunken py-20 lg:py-24">
-        <div className={`${container} grid items-center gap-10 lg:grid-cols-12`}>
-          <div className="lg:col-span-7">
-            <SectionQuestion id="learn-title" tone="purple" tail="left">
-              {t("learn.question")}
-            </SectionQuestion>
-            <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-ink">{t("learn.body")}</p>
-            <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-ink-muted">{t("learn.moving")}</p>
-          </div>
-          <div className="flex lg:col-span-5 lg:justify-end">
-            <Link href={localePath(locale, "learn")} className={btnInk}>
-              {tl("cta")}
-              <ArrowIcon />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* Materiales descargables: vista previa de la tienda */}
-      <section aria-labelledby="materials-title" className="bg-brand-yellow py-20 lg:py-24">
+      <section
+        id="materials"
+        aria-labelledby="materials-title"
+        className="bg-brand-yellow py-20 lg:py-24"
+      >
         <div className={container}>
           <div className="grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <SectionQuestion id="materials-title" tone="white" tail="left">
                 {t("materials.question")}
               </SectionQuestion>
-              <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-ink">{t("materials.body")}</p>
+              <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-ink">
+                {t("materials.body")}
+              </p>
             </div>
             <div className="flex lg:col-span-4 lg:justify-end">
               <Link href={localePath(locale, "shop")} className={btnInk}>
@@ -100,19 +99,60 @@ export function ResourcesPage({ locale, cards, products }: { locale: Locale; car
         </div>
       </section>
 
+      {/* Lecciones interactivas: Aprende ahora */}
+      <section
+        aria-labelledby="learn-title"
+        className="bg-surface-sunken py-20 lg:py-24"
+      >
+        <div
+          className={`${container} grid items-center gap-10 lg:grid-cols-12`}
+        >
+          <div className="lg:col-span-7">
+            <SectionQuestion id="learn-title" tone="purple" tail="left">
+              {t("learn.question")}
+            </SectionQuestion>
+            <p className="mt-8 max-w-[38rem] text-lg leading-relaxed text-ink">
+              {t("learn.body")}
+            </p>
+            <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-ink-muted">
+              {t("learn.moving")}
+            </p>
+          </div>
+          <div className="flex lg:col-span-5 lg:justify-end">
+            <Link href={localePath(locale, "learn")} className={btnInk}>
+              {tl("cta")}
+              <ArrowIcon />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Niveles de acceso */}
-      <section id="access" aria-labelledby="access-title" className="bg-cream py-20 lg:py-28">
+      <section
+        id="access"
+        aria-labelledby="access-title"
+        className="bg-cream py-20 lg:py-28"
+      >
         <div className={container}>
           <div className="flex flex-col items-start gap-4">
             <SectionQuestion id="access-title" tone="fuchsia">
               {t("access.question")}
             </SectionQuestion>
-            <p className="max-w-[40rem] text-lg leading-relaxed text-ink-muted">{t("access.intro")}</p>
+            <p className="max-w-[40rem] text-lg leading-relaxed text-ink-muted">
+              {t("access.intro")}
+            </p>
           </div>
 
           <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {ACCESS_LEVELS.map((level, i) => (
-              <div key={level} className={level === "enrolled" ? "md:col-span-2 lg:col-span-1" : undefined}>
+              <div
+                key={level}
+                className={
+                  level === "enrolled"
+                    ? "md:col-span-2 lg:col-span-1"
+                    : undefined
+                }
+              >
                 <Bubble
                   tone={TIER[level].bubble}
                   tail={i % 2 ? "right" : "left"}
@@ -120,26 +160,45 @@ export function ResourcesPage({ locale, cards, products }: { locale: Locale; car
                   className="max-w-full"
                   boxClassName="px-6 py-4"
                 >
-                  <h3 className="font-display text-[2rem] leading-none">{t(`access.tiers.${level}.title`)}</h3>
+                  <h3 className="font-display text-[2rem] leading-none">
+                    {t(`access.tiers.${level}.title`)}
+                  </h3>
                   <p className="mt-1.5 flex items-center gap-1.5 font-semibold">
                     {level !== "public" && <LockIcon />}
                     {t(`access.tiers.${level}.status`)}
                   </p>
                 </Bubble>
                 <ul className="mt-6 flex flex-col gap-3">
-                  {cardsFor(level, cards).map((card) => (
-                    <ResourceTile key={card.key} card={card} locale={locale} />
-                  ))}
+                  {cardsFor(level, cards)
+                    .filter((card) => !card.videoId)
+                    .map((card) => (
+                      <ResourceTile
+                        key={card.key}
+                        card={card}
+                        locale={locale}
+                      />
+                    ))}
                 </ul>
-                {level === "account" && <p className="mt-4 leading-relaxed text-ink-muted">{t("access.accountNote")}</p>}
+                {level === "account" && (
+                  <p className="mt-4 leading-relaxed text-ink-muted">
+                    {t("access.accountNote")}
+                  </p>
+                )}
                 {level === "enrolled" && (
                   <div className="mt-5 rounded-lg border-2 border-dashed border-ink/25 px-5 py-4">
-                    <p className="leading-relaxed text-ink">{t("access.studentsNote")}</p>
-                    <Link href={bookingPath(locale)} className={`${btnPrimary} mt-4 !min-h-11 !px-5 !text-base`}>
+                    <p className="leading-relaxed text-ink">
+                      {t("access.studentsNote")}
+                    </p>
+                    <Link
+                      href={bookingPath(locale)}
+                      className={`${btnPrimary} mt-4 !min-h-11 !px-5 !text-base`}
+                    >
                       {t("access.studentsCta")}
                       <ArrowIcon />
                     </Link>
-                    <p className="mt-4 text-sm leading-relaxed text-ink-muted">{t("access.discount")}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                      {t("access.discount")}
+                    </p>
                   </div>
                 )}
               </div>
@@ -158,18 +217,35 @@ export function ResourcesPage({ locale, cards, products }: { locale: Locale; car
  * del portal ("Entra para verlo"); "soon": informativa, sin enlace.
  * Toda la tarjeta es clicable (enlace estirado desde el título).
  */
-function ResourceTile({ card, locale }: { card: ResourceCard; locale: Locale }) {
+function ResourceTile({
+  card,
+  locale,
+}: {
+  card: ResourceCard;
+  locale: Locale;
+}) {
   const t = useTranslations("page.resources.access");
-  const video = card.videoId ? VIDEOS.find((v) => v.id === card.videoId) : undefined;
+  const video = card.videoId
+    ? VIDEOS.find((v) => v.id === card.videoId)
+    : undefined;
   // Las tarjetas de la plataforma traen sus textos; las del respaldo, de messages.
-  const title = card.title?.[locale] ?? (video ? video.title : t(`items.${card.key}.title`));
-  const meta = card.meta?.[locale] ?? (card.dbKind ? t(`kinds.${card.dbKind}`) : t(`items.${video ? "video" : card.key}.meta`));
+  const title =
+    card.title?.[locale] ??
+    (video ? video.title : t(`items.${card.key}.title`));
+  const meta =
+    card.meta?.[locale] ??
+    (card.dbKind
+      ? t(`kinds.${card.dbKind}`)
+      : t(`items.${video ? "video" : card.key}.meta`));
   const titleLang = card.title ? card.titleLang : video ? "en" : undefined;
   const soon = card.state === "soon";
   const locked = card.state === "locked";
   const href =
     card.state === "locked"
-      ? appLoginUrl(locale, card.dbKind ? `/${locale}/student/resources` : undefined)
+      ? appLoginUrl(
+          locale,
+          card.dbKind ? `/${locale}/student/resources` : undefined,
+        )
       : card.target === "learn"
         ? localePath(locale, "learn")
         : card.videoId
@@ -192,18 +268,32 @@ function ResourceTile({ card, locale }: { card: ResourceCard; locale: Locale }) 
       <span aria-hidden="true" className="relative shrink-0">
         {video ? (
           <span className="relative block h-14 w-24 overflow-hidden rounded-2xl bg-ink">
-            <Image src={`/img/videos/${video.id}.jpg`} alt="" fill sizes="6rem" className="object-cover" />
+            <Image
+              src={`/img/videos/${video.id}.jpg`}
+              alt=""
+              fill
+              sizes="6rem"
+              className="object-cover"
+            />
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="flex size-7 items-center justify-center rounded-full bg-brand-fuchsia text-brand-yellow">
-                <svg viewBox="0 0 24 24" className="ml-0.5 size-3.5" fill="currentColor">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="ml-0.5 size-3.5"
+                  fill="currentColor"
+                >
                   <path d="M7 4.5v15l13-7.5z" />
                 </svg>
               </span>
             </span>
           </span>
         ) : (
-          <span className={`flex size-14 items-center justify-center rounded-2xl ${soon ? "bg-ink/8 text-ink-muted" : tone}`}>
-            <ResourceIcon kind={card.kind === "video" ? "recordings" : card.kind} />
+          <span
+            className={`flex size-14 items-center justify-center rounded-2xl ${soon ? "bg-ink/8 text-ink-muted" : tone}`}
+          >
+            <ResourceIcon
+              kind={card.kind === "video" ? "recordings" : card.kind}
+            />
           </span>
         )}
         {(locked || card.access !== "public") && (
@@ -214,11 +304,16 @@ function ResourceTile({ card, locale }: { card: ResourceCard; locale: Locale }) 
       </span>
 
       <span className="min-w-0 flex-1">
-        <h4 className={`leading-snug font-extrabold ${soon ? "text-ink-muted" : "text-ink"}`} lang={titleLang && titleLang !== locale ? titleLang : undefined}>
+        <h4
+          className={`leading-snug font-extrabold ${soon ? "text-ink-muted" : "text-ink"}`}
+          lang={titleLang && titleLang !== locale ? titleLang : undefined}
+        >
           {href ? (
             <a
               href={href}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              {...(external
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className="text-current no-underline outline-none after:absolute after:inset-0 after:rounded-[1.5rem] after:content-['']"
             >
               {title}
@@ -229,12 +324,19 @@ function ResourceTile({ card, locale }: { card: ResourceCard; locale: Locale }) 
             title
           )}
         </h4>
-        <span className="mt-0.5 block text-[0.9375rem] leading-snug text-ink-muted">{meta}</span>
+        <span className="mt-0.5 block text-[0.9375rem] leading-snug text-ink-muted">
+          {meta}
+        </span>
         {soon && (
-          <span className="mt-2 inline-block rounded-full bg-ink/8 px-2.5 py-0.5 text-sm font-bold text-ink">{t("soon")}</span>
+          <span className="mt-2 inline-block rounded-full bg-ink/8 px-2.5 py-0.5 text-sm font-bold text-ink">
+            {t("soon")}
+          </span>
         )}
         {locked && (
-          <span aria-hidden="true" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-brand-burgundy group-hover:underline">
+          <span
+            aria-hidden="true"
+            className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-brand-burgundy group-hover:underline"
+          >
             {t("locked")}
             <ArrowIcon className="size-4" />
           </span>
@@ -242,7 +344,10 @@ function ResourceTile({ card, locale }: { card: ResourceCard; locale: Locale }) 
       </span>
 
       {card.state === "open" && (
-        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full ring-2 ring-ink/20 transition-colors duration-200 group-hover:bg-ink/8">
+        <span
+          aria-hidden="true"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full ring-2 ring-ink/20 transition-colors duration-200 group-hover:bg-ink/8"
+        >
           <ArrowIcon />
         </span>
       )}
