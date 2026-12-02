@@ -802,3 +802,51 @@ html[data-theme="adult"] .contact-bubbles {
 html[data-theme="adult"] .contact-buttons {
   display: flex;
 }
+
+/* ===== Sobrio: fondos con textura (nada de color plano), hover y salida ===== */
+html[data-theme="adult"] section:is(.bg-brand-burgundy, .bg-brand-fuchsia, .bg-brand-purple):not(.cta-band):not(.page-hero):not(:has(.minutes-badge)),
+html[data-theme="adult"] footer.bg-brand-purple {
+  background-image:
+    radial-gradient(ellipse 60% 70% at 92% 8%, rgb(255 255 255 / 0.13), transparent 60%),
+    radial-gradient(ellipse 55% 60% at 4% 100%, rgb(0 0 0 / 0.22), transparent 62%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 26px);
+}
+html[data-theme="adult"] section.bg-brand-fuchsia:not(.cta-band):not(.page-hero) {
+  background-image:
+    radial-gradient(ellipse 60% 70% at 92% 8%, rgb(255 255 255 / 0.18), transparent 60%),
+    radial-gradient(ellipse 55% 60% at 4% 100%, rgb(89 47 133 / 0.45), transparent 62%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 26px);
+}
+
+/* Botones: se elevan al pasar y se hunden al pulsar */
+html[data-theme="adult"] .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(29 18 48 / 0.25);
+}
+html[data-theme="adult"] .btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+/* Contenedores: tarjetas con borde se elevan suavemente */
+html[data-theme="adult"] :is(.shop-card, .bubble-thread > li > div > div.relative, [class*="border-line"][class*="bg-white"], .minutes-badge) {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+html[data-theme="adult"] :is(.shop-card, .bubble-thread > li > div > div.relative, [class*="border-line"][class*="bg-white"]):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgb(29 18 48 / 0.14);
+}
+html[data-theme="adult"] :is(.shop-card, [class*="border-line"][class*="bg-white"]):hover {
+  border-color: rgb(215 25 80 / 0.45);
+}
+/* Fotos: zoom suave dentro del marco */
+html[data-theme="adult"] .group:hover img.object-cover {
+  transform: scale(1.04);
+}
+
+/* Salida al hacer scroll: el bloque se atenúa al irse por arriba */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].reveal-out {
+    opacity: 0.2;
+    transform: translateY(-20px) scale(0.99);
+  }
+}

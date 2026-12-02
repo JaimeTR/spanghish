@@ -28,14 +28,14 @@ export function MaribelPhoto({
     <div className={`group relative ${className}`}>
       <span
         aria-hidden="true"
-        className="absolute inset-0 -z-0 translate-x-3 translate-y-3 rotate-[5deg] rounded-[2.25rem] bg-brand-fuchsia transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1.5 group-hover:rotate-[1deg] motion-reduce:transition-none"
+        className="absolute inset-0 -z-0 translate-x-3 translate-y-3 rotate-[5deg] rounded-lg bg-brand-fuchsia transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1.5 group-hover:rotate-[1deg] motion-reduce:transition-none"
       />
       <Bubble
         tone="yellow"
         tail="none"
         shadow
         className="relative z-10 transition-transform duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-        boxClassName="relative aspect-[4/5] overflow-hidden !rounded-[2.25rem] bg-brand-yellow"
+        boxClassName="relative aspect-[4/5] overflow-hidden !rounded-lg bg-brand-yellow"
       >
         <Image
           src={src}
