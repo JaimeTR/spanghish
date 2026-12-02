@@ -21,6 +21,7 @@ import {
 } from "../icons";
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
+import { CustomerFields } from "./CustomerFields";
 import { EmbeddedPayment } from "./EmbeddedPayment";
 import { TestModeNotice } from "./TestModeNotice";
 
@@ -211,6 +212,7 @@ export function CheckoutView({ locale }: { locale: Locale }) {
                 <input key={id} type="hidden" name="id" value={id} />
               ))}
               <p className="mb-4 text-ink">{t("payLead")}</p>
+              <CustomerFields invalid={state.status === "details"} />
               <button
                 type="submit"
                 disabled={pending}

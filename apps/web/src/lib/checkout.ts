@@ -53,6 +53,7 @@ export function checkoutParams(
   siteUrl: string = SITE_URL,
   products: readonly Product[] = PRODUCTS,
   embedded = false,
+  customer?: Customer,
 ): Stripe.Checkout.SessionCreateParams {
   return {
     mode: "payment",
@@ -72,7 +73,9 @@ export function checkoutParams(
     // Stripe pide el email en la página de pago y crea el cliente; con él,
     // Maribel envía los archivos (entrega manual, fase 1).
     customer_creation: "always",
-    metadata: { productIds: ids.join(","), locale },
+    // El correo prellena el pago y es el usuario de la cuenta que se crea al pagar.
+    ...(customer ? { customer_email: customer.email } : {}),
+    metadata: { productIds: ids.join(","), locale, ...(customer ? { customerName: customer.name } : {}) },
     // {CHECKOUT_SESSION_ID} lo rellena Stripe: la página de éxito comprueba el pago con él.
     ...(embedded
       ? {
@@ -91,6 +94,20 @@ export function checkoutParams(
 /** Pagada, o sin nada que pagar (pedido gratis: Stripe responde "no_payment_required"). */
 export function isSettled(paymentStatus: string): boolean {
   return paymentStatus === "paid" || paymentStatus === "no_payment_required";
+}
+
+/** Datos básicos del comprador (nombre y correo), ya limpios. */
+export type Customer = { name: string; email: string };
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** Valida nombre (2–100) y correo; null si algo no cuadra. */
+export function parseCustomer(name: unknown, email: unknown): Customer | null {
+  if (typeof name !== "string" || typeof email !== "string") return null;
+  const n = name.trim().replace(/\s+/g, " ");
+  const e = email.trim().toLowerCase();
+  if (n.length < 2 || n.length > 100 || e.length > 254 || !EMAIL.test(e)) return null;
+  return { name: n, email: e };
 }
 
 export type PaymentStatus = "paid" | "unpaid" | "unknown";
@@ -141,6 +158,7 @@ export async function createCheckoutSession(
   products?: readonly Product[],
   /** true: pago dentro de la web (devuelve client_secret); false: página de pago de Stripe (devuelve url). */
   embedded = false,
+  customer?: Customer,
 ): Promise<CheckoutResult> {
   // El precio y el nombre salen SIEMPRE de la lista del servidor (base de datos o respaldo fijo), nunca del navegador.
   const catalogue = products ?? (await getShopProducts());
@@ -151,7 +169,7 @@ export async function createCheckoutSession(
     return { ok: false, reason: "unavailable" };
   }
   try {
-    const session = await client.checkout.sessions.create(checkoutParams(ids, locale, siteUrl, catalogue, embedded));
+    const session = await client.checkout.sessions.create(checkoutParams(ids, locale, siteUrl, catalogue, embedded, customer));
     if (embedded) {
       return session.client_secret ? { ok: true, clientSecret: session.client_secret } : { ok: false, reason: "failed" };
     }

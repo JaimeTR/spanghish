@@ -2,11 +2,11 @@
 
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/routing";
-import { createCheckoutSession } from "@/lib/checkout";
+import { createCheckoutSession, parseCustomer } from "@/lib/checkout";
 
 export type CheckoutState =
   | { status: "idle" }
-  | { status: "invalid" | "unavailable" | "failed" }
+  | { status: "invalid" | "details" | "unavailable" | "failed" }
   /** Pago dentro de la web: el carrito monta el formulario de Stripe con este secreto. */
   | { status: "embedded"; clientSecret: string };
 
@@ -21,8 +21,12 @@ export async function startCheckout(_prev: CheckoutState, formData: FormData): P
   const locale = formData.get("locale");
   if (typeof locale !== "string" || !isLocale(locale)) return { status: "invalid" };
 
+  // Datos básicos: con ellos se crea la cuenta (el correo es el usuario). Se validan aquí, no solo en el navegador.
+  const customer = parseCustomer(formData.get("name"), formData.get("email"));
+  if (!customer) return { status: "details" };
+
   const embedded = Boolean(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim());
-  const result = await createCheckoutSession(formData.getAll("id"), locale, undefined, undefined, undefined, embedded);
+  const result = await createCheckoutSession(formData.getAll("id"), locale, undefined, undefined, undefined, embedded, customer);
   if (!result.ok) return { status: result.reason };
   if ("clientSecret" in result) return { status: "embedded", clientSecret: result.clientSecret };
 

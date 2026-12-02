@@ -1686,6 +1686,7 @@
     "play": "Reproducir video"
   },
   "cart": {
+    "details": "Escribe tu nombre y un correo válido.",
     "button": "Carrito, {count, plural, one {# artículo} other {# artículos}}",
     "title": "Tu carrito",
     "close": "Cerrar el carrito",
@@ -1735,6 +1736,12 @@
     }
   },
   "checkout": {
+    "customer": {
+      "title": "Tus datos",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "help": "Con tu correo creamos tu cuenta automáticamente para que puedas volver a descargar tus compras."
+    },
     "testMode": {
       "title": "Modo de prueba: no se cobra nada",
       "body": "Pago de prueba con Stripe dentro de la web. Usa la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC."

@@ -75,6 +75,7 @@ export async function recordShopOrder(
       body: JSON.stringify({
         sessionId: order.sessionId,
         email: order.email,
+        ...(order.name ? { name: order.name } : {}),
         locale: order.locale,
         totalCents: order.totalCents,
         currency: order.currency,
