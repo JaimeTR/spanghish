@@ -12,11 +12,16 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   // Con un hero oscuro justo debajo, la cabecera transparente usa texto blanco.
   const [overHero, setOverHero] = useState(false);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8);
-    setOverHero(Boolean(document.querySelector(".page-hero, .hero-section")));
-    update();
+    const update = () => {
+      setScrolled(window.scrollY > 8);
+      setOverHero(Boolean(document.querySelector(".page-hero, .hero-section")));
+    };
+    const id = requestAnimationFrame(update);
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("scroll", update);
+    };
   }, []);
   return (
     <header data-floating data-scrolled={scrolled} data-over-hero={overHero} className="site-header sticky top-0 z-30">
