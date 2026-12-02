@@ -254,7 +254,7 @@
       "invalid_range": "Las fechas no son válidas: el final es anterior al inicio.",
       "horizon_too_far": "Solo se pueden generar clases hasta un año vista.",
       "lead_already_converted": "Esta solicitud ya se convirtió en alumno.",
-      "content_incomplete": "Completa el contenido obligatorio antes de publicar.",
+      "content_incomplete": "Completa el contenido obligatorio (en productos: sube el archivo) antes de publicar.",
       "slug_taken": "Este identificador ya está en uso.",
       "unknown": "Algo salió mal. Inténtalo de nuevo.",
       "attempts_exhausted": "Has usado todos los intentos de este test.",
