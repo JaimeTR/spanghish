@@ -88,6 +88,11 @@ export function checkoutParams(
   };
 }
 
+/** Pagada, o sin nada que pagar (pedido gratis: Stripe responde "no_payment_required"). */
+export function isSettled(paymentStatus: string): boolean {
+  return paymentStatus === "paid" || paymentStatus === "no_payment_required";
+}
+
 export type PaymentStatus = "paid" | "unpaid" | "unknown";
 
 /** Cliente mínimo para consultar una sesión (página de éxito). */
@@ -105,7 +110,7 @@ export async function paymentStatus(sessionId: unknown, client: SessionLookupCli
   if (typeof sessionId !== "string" || !SESSION_ID.test(sessionId) || !client) return "unknown";
   try {
     const session = await client.checkout.sessions.retrieve(sessionId);
-    return session.payment_status === "paid" ? "paid" : "unpaid";
+    return isSettled(session.payment_status) ? "paid" : "unpaid";
   } catch (error) {
     console.error("[checkout] No se pudo consultar la sesión", error instanceof Error ? error.message : error);
     return "unknown";
@@ -121,7 +126,7 @@ export async function retrievePaidSession(
   try {
     // Se expande el cargo para enlazar el recibo (boleta) que aloja Stripe.
     const session = await client.checkout.sessions.retrieve(sessionId, { expand: ["payment_intent.latest_charge"] });
-    return session.payment_status === "paid" ? session : null;
+    return isSettled(session.payment_status) ? session : null;
   } catch (error) {
     console.error("[checkout] No se pudo consultar la sesión", error instanceof Error ? error.message : error);
     return null;

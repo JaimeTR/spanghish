@@ -98,7 +98,7 @@ export async function handleStripeWebhook(
     return { status: 200, body: "Ignored" };
   }
   const session = event.data.object;
-  if (session.payment_status !== "paid") return { status: 200, body: "Not paid yet" };
+  if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") return { status: 200, body: "Not paid yet" };
 
   // Pago de una prematrícula: el portal crea la matrícula (idempotente). Si falla, Stripe reintenta.
   if (enrolmentRequestIdOf(session)) {

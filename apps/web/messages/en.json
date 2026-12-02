@@ -1608,6 +1608,7 @@
       "total": "Total paid",
       "receiptButton": "Download receipt",
       "receiptNote": "The receipt is hosted by Stripe: open it to view it or save it as a PDF.",
+      "free": "Free",
       "downloadItem": "Download",
       "noFile": "Maribel will email it to you",
       "nextTitle": "What next?",
@@ -1762,6 +1763,8 @@
     "receipt": "Your receipt is available to download once you have paid.",
     "pay": "Payment",
     "payLead": "Check your order and continue to pay without leaving the site.",
+    "resumePay": "Resume payment",
+    "closePay": "Close payment",
     "continue": "Continue to payment",
     "keepShopping": "Keep shopping"
   },
