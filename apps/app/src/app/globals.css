@@ -60,3 +60,19 @@ body {
 .student-form:not(:has(option[value="kids"]:checked)) .kid-only {
   display: none;
 }
+
+/* Estilo sobrio del portal: esquinas suaves, titulares en Poppins y una barra lateral con textura. */
+.portal {
+  --shape-sm: 4px;
+  --shape-md: 6px;
+  --shape-lg: 8px;
+}
+.portal :is(h1, h2, h3) {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 600;
+}
+.portal aside.bg-structure {
+  background-image:
+    radial-gradient(ellipse 80% 40% at 100% 0%, rgb(255 255 255 / 0.12), transparent 65%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 26px);
+}
