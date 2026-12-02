@@ -19,7 +19,7 @@ export function Steps({
         <li key={item.key} className={`border-t-2 border-ink pt-5 ${stacked ? "grid grid-cols-[3rem_1fr] gap-x-3" : ""}`}>
           <span
             aria-hidden="true"
-            className={`lettering block font-display leading-none text-brand-fuchsia ${stacked ? "text-[3rem]" : "text-[4.5rem]"}`}
+            className={`lettering block font-display leading-none text-brand-fuchsia ${stacked ? "text-[2rem]" : "text-[2.25rem]"}`}
           >
             {i + 1}
           </span>

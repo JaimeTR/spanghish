@@ -127,7 +127,7 @@ export default async function ContactPage({ params }: PageProps) {
           <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-3">
             {STEPS.map((key, i) => (
               <li key={key} className="border-t-2 border-ink pt-5">
-                <span aria-hidden="true" className="lettering block font-display text-[4.5rem] leading-none text-brand-fuchsia">
+                <span aria-hidden="true" className="lettering block font-display text-[2.25rem] leading-none text-brand-fuchsia">
                   {i + 1}
                 </span>
                 <h3 className="mt-3 text-xl font-extrabold text-ink">{t(`steps.${key}.title`)}</h3>

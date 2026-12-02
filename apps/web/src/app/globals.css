@@ -784,7 +784,7 @@ html[data-theme="adult"] .minutes-badge {
   width: fit-content;
 }
 html[data-theme="adult"] .minutes-num {
-  font-size: clamp(3.5rem, 8vw, 5rem);
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
   line-height: 1;
   color: #fff;
 }
