@@ -21,6 +21,9 @@ const body = Figtree({
   display: "swap",
 });
 
+// Aplica el estilo guardado antes del primer pintado (evita el parpadeo).
+const THEME_INIT = `try{if(localStorage.getItem("spanglish-theme")==="adult")document.documentElement.dataset.theme="adult"}catch(e){}`;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -63,7 +66,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
+    <html lang={locale} className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

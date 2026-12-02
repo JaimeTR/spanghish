@@ -309,3 +309,49 @@ a {
     transform: scale(0.4) translateY(-6px);
   }
 }
+
+/* ---- Estilo sobrio ("adult") -------------------------------------------- */
+/* Versión alternativa elegible desde la cabecera: misma estructura, menos
+   juego. Redefine la paleta y aplana lo infantil (rotulado, sombras, rebotes). */
+html[data-theme="adult"] {
+  --brand-yellow: #d8cfb8;
+  --brand-fuchsia: #7a1f3d;
+  --brand-burgundy: #4a1426;
+  --brand-purple: #26283a;
+  --ink: #15161c;
+  --ink-muted: #565a66;
+  --cream: #f6f5f1;
+  --surface-sunken: #ebe9e2;
+  --line: #d9d6cc;
+  --shape-sm: 4px;
+  --shape-md: 6px;
+  --shape-lg: 8px;
+  --bubble-shadow: 0 2px 8px rgb(21 22 28 / 0.14);
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+html[data-theme="adult"] .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+html[data-theme="adult"] .lettering {
+  text-shadow: none;
+}
+/* Botones y píldoras rectos; los círculos (fotos, iconos) se mantienen. */
+html[data-theme="adult"] :where(a, button)[class*="rounded-full"] {
+  border-radius: 6px;
+}
+html[data-theme="adult"] [class*="rounded-[1.75rem]"],
+html[data-theme="adult"] [class*="rounded-3xl"],
+html[data-theme="adult"] [class*="rounded-2xl"] {
+  border-radius: 8px;
+}
+/* Sin colas de bocadillo ni movimiento lúdico. */
+html[data-theme="adult"] svg[viewBox="0 0 34 22"] {
+  display: none;
+}
+html[data-theme="adult"] .float,
+html[data-theme="adult"] .pop,
+html[data-theme="adult"] .pop-in {
+  animation: none !important;
+}
