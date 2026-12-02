@@ -316,6 +316,10 @@ a {
 html[data-theme="adult"] {
   /* Solo morado y rojo de marca; el amarillo pasa a un neutro casi blanco. */
   --brand-yellow: #f2f0f3;
+  /* Sin cremas: fondos blanco / gris neutro muy claro. */
+  --cream: #f8f8fa;
+  --surface-sunken: #f0eff3;
+  --line: #e3e1e8;
   --shape-sm: 4px;
   --shape-md: 6px;
   --shape-lg: 8px;
@@ -331,8 +335,9 @@ html[data-theme="adult"] .lettering {
   text-shadow: none;
 }
 /* Botones y píldoras rectos; los círculos (fotos, iconos) se mantienen. */
-html[data-theme="adult"] :where(a, button)[class*="rounded-full"] {
-  border-radius: 6px;
+html[data-theme="adult"] :where(a, button, select)[class*="rounded-full"],
+html[data-theme="adult"] header :where(div, nav, li)[class*="rounded-full"] {
+  border-radius: 8px;
 }
 html[data-theme="adult"] [class*="rounded-[1.75rem]"],
 html[data-theme="adult"] [class*="rounded-3xl"],
@@ -383,4 +388,39 @@ html[data-theme="adult"] [class*="hover:scale-"]:hover {
 html[data-theme="adult"] [class*="rounded-[2.25rem]"],
 html[data-theme="adult"] [class*="rounded-[2rem]"] {
   border-radius: 8px;
+}
+
+/* Sobrio: fondo y adornos suaves en morado y rojo de marca (nada de crema). */
+html[data-theme="adult"] body {
+  background-color: var(--cream);
+}
+html[data-theme="adult"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 32rem at 100% -8%, rgb(89 47 133 / 0.09), transparent 65%),
+    radial-gradient(40rem 30rem at -8% 55%, rgb(215 25 80 / 0.06), transparent 65%),
+    radial-gradient(rgb(89 47 133 / 0.13) 1px, transparent 1.4px) 0 0 / 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+/* Las secciones con fondo "crema" dejan ver el fondo; la cabecera sigue opaca. */
+html[data-theme="adult"] .bg-cream {
+  background-color: transparent;
+}
+html[data-theme="adult"] header.bg-cream {
+  background-color: #fff;
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--line);
+  position: sticky;
+}
+html[data-theme="adult"] header.bg-cream::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-purple), var(--brand-fuchsia));
 }
