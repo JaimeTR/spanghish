@@ -299,3 +299,30 @@ export function MailIcon({ className = "size-5" }: { className?: string }) {
     </svg>
   );
 }
+
+export function MessageIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 4.5h14v9H8.5L5 16.5v-3H3v-9z" />
+    </svg>
+  );
+}
+
+export function GlobeIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="10" cy="10" r="7" />
+      <path d="M3 10h14M10 3c2.2 2 3.3 4.3 3.3 7s-1.1 5-3.3 7c-2.2-2-3.3-4.3-3.3-7S7.8 5 10 3z" />
+    </svg>
+  );
+}
+
+export function UsersIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="7.5" cy="7" r="2.6" />
+      <path d="M2.5 16c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6" />
+      <path d="M13 4.6a2.6 2.6 0 010 4.8M14.5 11.6c1.7.4 3 1.8 3 4.4" />
+    </svg>
+  );
+}

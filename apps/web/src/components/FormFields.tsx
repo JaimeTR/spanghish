@@ -1,4 +1,20 @@
 
+import type { ReactNode } from "react";
+import { ClockIcon, GlobeIcon, MailIcon, MessageIcon, PhoneIcon, PinIcon, UserIcon, UsersIcon } from "./icons";
+
+/** Icono de cada campo (por su nombre): se ve a la izquierda del campo o junto a su título. */
+const FIELD_ICONS: Record<string, ReactNode> = {
+  name: <UserIcon />,
+  guardianName: <UserIcon />,
+  email: <MailIcon />,
+  phone: <PhoneIcon />,
+  times: <ClockIcon />,
+  message: <MessageIcon />,
+  audience: <UsersIcon />,
+  place: <PinIcon />,
+  language: <GlobeIcon />,
+};
+
 export const fieldBase =
   "block w-full rounded-[1rem] border-2 bg-surface px-4 py-3 text-lg text-ink transition-colors duration-200 hover:border-brand-purple";
 export const fieldOk = "border-ink/35";
@@ -70,11 +86,18 @@ export function TextField({
           {hint}
         </p>
       )}
-      {multiline ? (
-        <textarea {...common} rows={rows} autoComplete="off" />
-      ) : (
-        <input {...common} type={type} autoComplete={autoComplete} spellCheck={type === "text" ? undefined : false} />
-      )}
+      <div className="relative">
+        {FIELD_ICONS[field] && (
+          <span aria-hidden="true" className={`pointer-events-none absolute left-3.5 text-brand-purple ${multiline ? "top-[1.15rem]" : "top-1/2 -translate-y-1/2"}`}>
+            {FIELD_ICONS[field]}
+          </span>
+        )}
+        {multiline ? (
+          <textarea {...common} className={`${common.className} ${FIELD_ICONS[field] ? "pl-11" : ""}`} rows={rows} autoComplete="off" />
+        ) : (
+          <input {...common} className={`${common.className} ${FIELD_ICONS[field] ? "pl-11" : ""}`} type={type} autoComplete={autoComplete} spellCheck={type === "text" ? undefined : false} />
+        )}
+      </div>
       <ErrorText field={field} text={error} />
     </div>
   );
@@ -101,7 +124,10 @@ export function ChoiceField({
 }) {
   return (
     <fieldset aria-describedby={describedBy}>
-      <legend className="text-lg font-extrabold text-ink">{label}</legend>
+      <legend className="flex items-center gap-2 text-lg font-extrabold text-ink">
+        {FIELD_ICONS[field] && <span className="text-brand-purple">{FIELD_ICONS[field]}</span>}
+        {label}
+      </legend>
       {hint && (
         <p id={`f-${field}-hint`} className="mt-0.5 text-ink-muted">
           {hint}
