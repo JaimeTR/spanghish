@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useActionState, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { startCheckout, type CheckoutState } from "@/app/[locale]/shop/actions";
 import type { Locale } from "@/i18n/routing";
@@ -41,6 +42,8 @@ export function CheckoutView({ locale }: { locale: Locale }) {
   const modalOpen = state.status === "embedded" && dismissed !== state.clientSecret;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  // El modal va en <body>: así no hereda la opacidad/transformaciones de las secciones animadas.
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -288,6 +291,7 @@ export function CheckoutView({ locale }: { locale: Locale }) {
           </p>
         </section>
       </div>
+      {mounted ? createPortal(
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
@@ -320,7 +324,8 @@ export function CheckoutView({ locale }: { locale: Locale }) {
             </div>
           </div>
         ) : null}
-      </dialog>
+      </dialog>,
+      document.body) : null}
     </>
   );
 }

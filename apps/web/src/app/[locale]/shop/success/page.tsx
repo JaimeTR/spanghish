@@ -1,4 +1,4 @@
-import { DownloadIcon } from "@/components/icons";
+import { DownloadIcon, ReceiptIcon } from "@/components/icons";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -155,12 +155,18 @@ export default async function ShopSuccessPage({ params, searchParams }: PageProp
                     </>
                   ) : null}
                 </dl>
-                {receiptUrl ? (
+                {sessionId ? (
                   <>
-                    <a href={receiptUrl} target="_blank" rel="noopener noreferrer" className={`${btnInk} mt-5 w-full`}>
+                    <a href={`${localePath(locale, "shopSuccess").replace(/success$/, "receipt")}?session_id=${sessionId}`} className={`${btnInk} mt-5 w-full`}>
+                      <ReceiptIcon />
                       {t("receiptButton")}
                     </a>
                     <p className="mt-2 text-sm text-ink-muted">{t("receiptNote")}</p>
+                    {receiptUrl ? (
+                      <a href={receiptUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-brand-fuchsia underline">
+                        {t("stripeReceipt")}
+                      </a>
+                    ) : null}
                   </>
                 ) : null}
               </div>
