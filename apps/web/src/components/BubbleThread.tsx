@@ -35,11 +35,11 @@ export function ThreadNote({ title, children }: { title: string; children: React
 /** "70 minutos por clase": la cifra rotulada en amarillo sobre campo oscuro. */
 export function MinutesBadge({ minutes, label }: { minutes: string; label: string }) {
   return (
-    <div className="flex items-end gap-4">
-      <span aria-hidden="true" className="lettering font-display text-[clamp(7rem,22vw,12rem)] leading-[0.8] text-brand-yellow">
+    <div className="minutes-badge flex items-end gap-4">
+      <span aria-hidden="true" className="minutes-num lettering font-display text-[clamp(7rem,22vw,12rem)] leading-[0.8] text-brand-yellow">
         {minutes}
       </span>
-      <span className="pb-2 font-display text-[1.75rem] leading-[1.05] text-brand-yellow">
+      <span className="minutes-label pb-2 font-display text-[1.75rem] leading-[1.05] text-brand-yellow">
         <span className="sr-only">{minutes} </span>
         {label}
       </span>
