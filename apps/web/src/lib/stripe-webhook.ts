@@ -46,6 +46,7 @@ export function orderFromSession(session: Stripe.Checkout.Session, products: rea
     kind: "order",
     locale,
     email: session.customer_details?.email ?? session.customer_email ?? "",
+    ...(session.metadata?.customerName || session.customer_details?.name ? { name: (session.metadata?.customerName || session.customer_details?.name) as string } : {}),
     sessionId: session.id,
     ...(typeof session.payment_intent === "string" ? { paymentIntentId: session.payment_intent } : {}),
     items: ids.map((id) => {

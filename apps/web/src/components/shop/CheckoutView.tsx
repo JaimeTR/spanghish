@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useActionState, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { startCheckout, type CheckoutState } from "@/app/[locale]/shop/actions";
 import type { Locale } from "@/i18n/routing";
@@ -20,6 +21,7 @@ import {
 } from "../icons";
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
+import { CustomerFields } from "./CustomerFields";
 import { EmbeddedPayment } from "./EmbeddedPayment";
 import { TestModeNotice } from "./TestModeNotice";
 
@@ -41,6 +43,8 @@ export function CheckoutView({ locale }: { locale: Locale }) {
   const modalOpen = state.status === "embedded" && dismissed !== state.clientSecret;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  // El modal va en <body>: así no hereda la opacidad/transformaciones de las secciones animadas.
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -143,23 +147,21 @@ export function CheckoutView({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-          <p className="mt-5 flex items-baseline justify-between gap-4 border-t-2 border-ink/10 pt-4 text-base text-ink-muted">
-            <span>
-              {t("subtotal")} · {products.length} {t("items").toLowerCase()}
-            </span>
-            <span className="font-semibold text-ink">
-              {formatAud(subtotalCents(ids, catalog))}
-            </span>
-          </p>
-          <p className="mt-3 flex items-baseline justify-between gap-4 border-t-2 border-ink/10 pt-4 text-lg">
-            <span className="font-bold">{t("total")}</span>
-            <span className="font-display text-[1.75rem] leading-none text-brand-burgundy">
-              {formatAud(subtotalCents(ids, catalog))}{" "}
-              <span className="font-sans text-base font-bold text-ink">
-                AUD
-              </span>
-            </span>
-          </p>
+          <dl className="mt-5 flex flex-col gap-3 border-t border-line pt-4">
+            <div className="flex items-baseline justify-between gap-4 text-base text-ink-muted">
+              <dt>
+                {t("subtotal")} · {products.length} {t("items").toLowerCase()}
+              </dt>
+              <dd className="font-semibold text-ink">{formatAud(subtotalCents(ids, catalog))}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 rounded-md bg-surface-sunken px-4 py-3 text-lg">
+              <dt className="font-bold">{t("total")}</dt>
+              <dd className="font-display text-[1.75rem] leading-none text-brand-burgundy">
+                {formatAud(subtotalCents(ids, catalog))}{" "}
+                <span className="font-sans text-base font-bold text-ink">AUD</span>
+              </dd>
+            </div>
+          </dl>
           <p className="mt-1 text-sm text-ink-muted">{tc("currencyNote")}</p>
           <div className="checkout-help mt-6 rounded-[1.25rem] bg-surface-sunken p-4 text-sm">
             <p className="font-bold text-ink">{t("helpTitle")}</p>
@@ -210,6 +212,7 @@ export function CheckoutView({ locale }: { locale: Locale }) {
                 <input key={id} type="hidden" name="id" value={id} />
               ))}
               <p className="mb-4 text-ink">{t("payLead")}</p>
+              <CustomerFields invalid={state.status === "details"} />
               <button
                 type="submit"
                 disabled={pending}
@@ -290,6 +293,7 @@ export function CheckoutView({ locale }: { locale: Locale }) {
           </p>
         </section>
       </div>
+      {mounted ? createPortal(
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
@@ -322,7 +326,8 @@ export function CheckoutView({ locale }: { locale: Locale }) {
             </div>
           </div>
         ) : null}
-      </dialog>
+      </dialog>,
+      document.body) : null}
     </>
   );
 }

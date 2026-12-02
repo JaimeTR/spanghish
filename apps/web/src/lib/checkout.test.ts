@@ -124,3 +124,13 @@ describe("receiptUrlOf", () => {
     expect(receiptUrlOf({ payment_intent: "pi_123" } as never)).toBeNull();
   });
 });
+
+describe("parseCustomer", () => {
+  it("limpia nombre y correo y rechaza datos incompletos", async () => {
+    const { parseCustomer } = await import("./checkout");
+    expect(parseCustomer("  Ana   Pérez ", " ANA@Example.com ")).toEqual({ name: "Ana Pérez", email: "ana@example.com" });
+    expect(parseCustomer("A", "ana@example.com")).toBeNull();
+    expect(parseCustomer("Ana", "no-es-correo")).toBeNull();
+    expect(parseCustomer(undefined, "ana@example.com")).toBeNull();
+  });
+});

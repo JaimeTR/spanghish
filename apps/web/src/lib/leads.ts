@@ -26,6 +26,8 @@ export type OrderLead = {
   locale: Locale;
   /** Email del cliente que recoge Stripe (puede faltar). */
   email: string;
+  /** Nombre que escribió al comprar (opcional). */
+  name?: string;
   sessionId: string;
   /** Pago de Stripe (pi_…), para casar reembolsos en el portal. */
   paymentIntentId?: string;

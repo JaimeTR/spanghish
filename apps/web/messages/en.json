@@ -1606,8 +1606,9 @@
       "date": "Date",
       "email": "Email",
       "total": "Total paid",
-      "receiptButton": "Download receipt",
-      "receiptNote": "The receipt is hosted by Stripe: open it to view it or save it as a PDF.",
+      "receiptButton": "Download receipt (PDF)",
+      "receiptNote": "Your Spanglish receipt with our logo: open it and save it as a PDF.",
+      "stripeReceipt": "See the Stripe receipt",
       "free": "Free",
       "downloadItem": "Download",
       "noFile": "Maribel will email it to you",
@@ -1685,6 +1686,7 @@
     "play": "Play video"
   },
   "cart": {
+    "details": "Enter your name and a valid email.",
     "button": "Cart, {count, plural, one {# item} other {# items}}",
     "title": "Your cart",
     "close": "Close the cart",
@@ -1734,6 +1736,12 @@
     }
   },
   "checkout": {
+    "customer": {
+      "title": "Your details",
+      "name": "Name",
+      "email": "Email",
+      "help": "We use your email to create your account automatically so you can download your purchases again."
+    },
     "testMode": {
       "title": "Test mode: nothing is charged",
       "body": "Test payment with Stripe inside the site. Use card 4242 4242 4242 4242, any future date and any CVC."

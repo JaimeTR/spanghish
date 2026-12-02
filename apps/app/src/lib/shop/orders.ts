@@ -25,6 +25,7 @@ export function isAuthorized(header: string | null | undefined, secret: string |
 export const orderSchema = z.object({
   sessionId: z.string().min(10).max(255),
   email: z.string().trim().max(254).optional().default(""),
+  name: z.string().trim().max(100).optional(),
   locale: z.enum(["es", "en"]).default("es"),
   totalCents: z.number().int().min(0).max(10_000_000),
   currency: z.string().length(3).default("aud"),
@@ -66,24 +67,29 @@ async function downloadsFor(admin: Admin, order: { id: string; token: string }):
  * `customer` (cliente de la tienda web: no es alumna y no entra al portal). Entra a la web
  * con un enlace que se envía a su correo, así que basta con que el correo sea suyo.
  */
-export async function ensureCustomer(admin: Admin, email: string, locale: "es" | "en"): Promise<string | null> {
+export async function ensureCustomer(admin: Admin, email: string, locale: "es" | "en", name?: string): Promise<string | null> {
   const clean = email.trim().toLowerCase();
   if (!clean || clean.length > 254) return null;
   const found = await admin.from("profiles").select("id").eq("email", clean).maybeSingle();
   if (found.error) return null;
-  if (found.data) return found.data.id;
+  if (found.data) {
+    // Cuenta existente sin nombre: se completa con el que escribió al comprar.
+    if (name) await admin.from("profiles").update({ full_name: name }).eq("id", found.data.id).is("full_name", null);
+    return found.data.id;
+  }
 
   const created = await admin.auth.admin.createUser({
     email: clean,
     email_confirm: true,
     app_metadata: { initial_role: "customer" },
+    ...(name ? { user_metadata: { full_name: name } } : {}),
   });
   if (created.error || !created.data.user) {
     // Carrera: otro aviso del mismo pago la acaba de crear.
     const again = await admin.from("profiles").select("id").eq("email", clean).maybeSingle();
     return again.data?.id ?? null;
   }
-  await admin.from("profiles").update({ preferred_locale: locale }).eq("id", created.data.user.id);
+  await admin.from("profiles").update({ preferred_locale: locale, ...(name ? { full_name: name } : {}) }).eq("id", created.data.user.id);
   return created.data.user.id;
 }
 
@@ -102,12 +108,12 @@ export async function registerOrder(input: OrderInput, admin: Admin = createAdmi
 
   // Pedido ya registrado sin cuenta (p. ej. antes de existir esta función): se enlaza ahora.
   if (order && !order.user_id && input.email) {
-    const userId = await ensureCustomer(admin, input.email, input.locale);
+    const userId = await ensureCustomer(admin, input.email, input.locale, input.name);
     if (userId) await admin.from("shop_orders").update({ user_id: userId }).eq("id", order.id);
   }
 
   if (!order) {
-    const userId = input.email ? await ensureCustomer(admin, input.email, input.locale) : null;
+    const userId = input.email ? await ensureCustomer(admin, input.email, input.locale, input.name) : null;
     const slugs = input.items.map((i) => i.id);
     const products = await admin.from("products").select("id, slug, name_en, name_es").in("slug", slugs);
     if (products.error) return { ok: false, status: 500 };

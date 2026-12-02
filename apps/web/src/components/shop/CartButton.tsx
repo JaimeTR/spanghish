@@ -12,6 +12,7 @@ import { CONTACT } from "@/lib/site";
 import { ArrowIcon, ArrowLeftIcon, TrashIcon } from "../icons";
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
+import { CustomerFields } from "./CustomerFields";
 import { EmbeddedPayment } from "./EmbeddedPayment";
 import { TestModeNotice } from "./TestModeNotice";
 
@@ -212,6 +213,7 @@ function CartPanel({ locale, titleId, onClose }: { locale: Locale; titleId: stri
               {ids.map((id) => (
                 <input key={id} type="hidden" name="id" value={id} />
               ))}
+              <CustomerFields invalid={state.status === "details"} />
               <div className="flex flex-col gap-2">
                 <Link href={localePath(locale, "shopCheckout")} onClick={onClose} className={`${btnPrimary} w-full`}>
                   {t("goCheckout")}

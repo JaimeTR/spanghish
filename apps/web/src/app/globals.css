@@ -481,10 +481,13 @@ html[data-theme="adult"] .checkout-panel {
 html[data-theme="adult"] .checkout-panel--pay {
   background: var(--surface-sunken);
 }
-html[data-theme="adult"] .cart-dialog [class*="border-b-2"],
+html[data-theme="adult"] .cart-dialog [class*="border-b-2"] {
+  border-bottom-width: 1px;
+  border-color: var(--line);
+}
 html[data-theme="adult"] .cart-dialog [class*="border-t-2"],
 html[data-theme="adult"] .checkout-panel [class*="border-t-2"] {
-  border-width: 1px;
+  border-top-width: 1px;
   border-color: var(--line);
 }
 html[data-theme="adult"] .cart-dialog h2,
