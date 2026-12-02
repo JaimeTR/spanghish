@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import { bookingPath, HEADER_NAV, localePath, type HeaderNavKey, type RouteKey } from "@/lib/routes";
 import { appLoginUrl } from "@/lib/site";
 import { UserIcon } from "./icons";
+import { HeaderShell } from "./HeaderShell";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { MobileMenu } from "./MobileMenu";
 import { MobileNavGroup, NavDisclosure, type NavSubItem, type NavTone } from "./NavDisclosure";
@@ -68,8 +69,8 @@ export function SiteHeader({
   });
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-ink/10 bg-cream">
-      <div className="relative mx-auto flex h-[4.5rem] w-full max-w-[76rem] items-center gap-3 px-4 sm:px-6 lg:px-6 xl:px-10">
+    <HeaderShell>
+      <div className="header-pill relative flex h-[4.5rem] w-full items-center gap-3">
         <Link href={localePath(locale, "home")} className="shrink-0 rounded-md">
           <Image src="/logo-spanglish.png" alt={t("home")} width={68} height={54} priority />
         </Link>
@@ -123,7 +124,7 @@ export function SiteHeader({
           <a
             href={appLoginUrl(locale)}
             title={t("portalDesc")}
-            className="hidden min-h-11 shrink-0 items-center rounded-md border-2 border-brand-purple px-4 font-semibold text-brand-purple no-underline transition-colors duration-200 hover:bg-brand-purple hover:text-white lg:inline-flex"
+            className="hidden min-h-11 shrink-0 items-center rounded-md border-2 border-brand-purple bg-brand-purple px-4 font-semibold text-[#fff] no-underline transition-colors duration-200 hover:bg-brand-burgundy hover:border-brand-burgundy lg:inline-flex"
           >
             {t("portal")}
             <span className="sr-only"> ({t("portalDesc")})</span>
@@ -155,13 +156,13 @@ export function SiteHeader({
               <UserIcon className="size-[1.125rem]" />
               {t("profile")}
             </Link>
-            <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} mt-3 w-full`}>
+            <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} mt-3 w-full !border-white !bg-[#fff] !text-brand-purple`}>
               {t("portal")}
               <span className="sr-only"> ({t("portalDesc")})</span>
             </a>
           </MobileMenu>
         </div>
       </div>
-    </header>
+    </HeaderShell>
   );
 }
