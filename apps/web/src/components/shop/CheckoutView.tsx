@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { localePath } from "@/lib/routes";
 import { findProduct, formatAud, subtotalCents } from "@/lib/shop";
 import { CONTACT } from "@/lib/site";
-import { TrashIcon } from "../icons";
+import { ArrowLeftIcon, TrashIcon } from "../icons";
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
 import { EmbeddedPayment } from "./EmbeddedPayment";
@@ -112,8 +112,9 @@ export function CheckoutView({ locale }: { locale: Locale }) {
           </form>
         )}
         <p className="mt-3 px-2">
-          <Link href={localePath(locale, "shop")} className={`${btnInk} !min-h-11 !px-4 !text-base`}>
-            {t("keepShopping")}
+          <Link href={localePath(locale, "shop")} title={t("keepShopping")} className={`${btnInk} !min-h-11 !px-4 !text-base`}>
+            <ArrowLeftIcon />
+            <span className="sr-only">{t("keepShopping")}</span>
           </Link>
         </p>
       </section>

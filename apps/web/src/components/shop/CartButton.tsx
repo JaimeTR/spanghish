@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { localePath } from "@/lib/routes";
 import { findProduct, formatAud, subtotalCents } from "@/lib/shop";
 import { CONTACT } from "@/lib/site";
-import { ArrowIcon, TrashIcon } from "../icons";
+import { ArrowIcon, ArrowLeftIcon, TrashIcon } from "../icons";
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
 import { EmbeddedPayment } from "./EmbeddedPayment";
@@ -131,9 +131,11 @@ function CartPanel({ locale, titleId, onClose }: { locale: Locale; titleId: stri
           <button
             type="button"
             onClick={() => setDismissed(secret)}
-            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold text-ink underline decoration-2 underline-offset-4 transition-colors duration-200 hover:bg-ink/8"
+            title={t("backToCart")}
+            className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-ink/8"
           >
-            {t("backToCart")}
+            <ArrowLeftIcon />
+            <span className="sr-only">{t("backToCart")}</span>
           </button>
         </div>
       </div>

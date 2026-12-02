@@ -7,7 +7,7 @@ import { crumbsJsonLd } from "@/lib/page-meta";
 import { localePath } from "@/lib/routes";
 import { learningResourceJsonLd } from "@/lib/structured-data";
 import { FreeLessonBand } from "../FreeLessonBand";
-import { ArrowIcon } from "../icons";
+import { ArrowIcon, ArrowLeftIcon } from "../icons";
 import { HeroChat, heroButtons, PageHero } from "../PageHero";
 import { PageShell } from "../PageShell";
 import { container } from "../styles";
@@ -95,7 +95,10 @@ export async function LessonPage({
           <li>
             {prev && (
               <Link href={localePath(locale, prev.route)} className="group flex min-h-14 flex-col justify-center rounded-[1.25rem] px-4 py-2 text-ink no-underline ring-2 ring-ink/15 transition-colors duration-200 hover:bg-ink/8">
-                <span className="text-sm font-semibold text-ink-muted">← {tl("prev")}</span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted">
+                  <ArrowLeftIcon className="size-4" />
+                  {tl("prev")}
+                </span>
                 <span className="font-bold decoration-brand-fuchsia decoration-[3px] group-hover:underline">{ti(prev.label)}</span>
               </Link>
             )}
@@ -108,7 +111,10 @@ export async function LessonPage({
           <li>
             {next && (
               <Link href={localePath(locale, next.route)} className="group flex min-h-14 flex-col items-end justify-center rounded-[1.25rem] px-4 py-2 text-right text-ink no-underline ring-2 ring-ink/15 transition-colors duration-200 hover:bg-ink/8">
-                <span className="text-sm font-semibold text-ink-muted">{tl("next")} →</span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted">
+                  {tl("next")}
+                  <ArrowIcon className="size-4" />
+                </span>
                 <span className="font-bold decoration-brand-fuchsia decoration-[3px] group-hover:underline">{ti(next.label)}</span>
               </Link>
             )}
