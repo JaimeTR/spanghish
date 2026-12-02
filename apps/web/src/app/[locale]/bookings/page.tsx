@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/BookingForm";
-import { Bubble, SectionQuestion } from "@/components/Bubble";
 import { ArrowIcon, PhoneIcon } from "@/components/icons";
 import { HeroChat, heroButtons, PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -55,17 +54,17 @@ export default async function BookingsPage({ params }: PageProps) {
       <section id="booking-form" aria-labelledby="form-title" className="bg-surface-sunken py-16 lg:py-24">
         <div className={`${container} grid gap-14 lg:grid-cols-12 lg:gap-12`}>
           <div className="lg:col-span-7">
-            <SectionQuestion id="form-title" tone="fuchsia">
+            <h2 id="form-title" className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-tight text-ink">
               {t("formQuestion")}
-            </SectionQuestion>
-            <Bubble tone="white" tail="left" className="mt-8" boxClassName="px-5 py-7 sm:px-8 sm:py-9">
+            </h2>
+            <div className="mt-6 rounded-lg border border-line bg-white px-5 py-7 shadow-sm sm:px-8 sm:py-9">
               <BookingForm locale={locale} privacyHref={localePath(locale, "privacy")} />
-            </Bubble>
+            </div>
           </div>
 
-          <aside aria-labelledby="next-title" className="flex flex-col gap-12 lg:col-span-5 lg:pt-4">
-            <div>
-              <h2 id="next-title" className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-tight text-brand-purple">
+          <aside aria-labelledby="next-title" className="flex flex-col gap-6 lg:col-span-5">
+            <div className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
+              <h2 id="next-title" className="font-display text-[clamp(1.35rem,2.4vw,1.6rem)] leading-tight text-ink">
                 {t("nextQuestion")}
               </h2>
               <div className="mt-6">
@@ -73,14 +72,14 @@ export default async function BookingsPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="border-t-2 border-ink pt-6">
-              <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-tight text-brand-purple">{t("asideQuestion")}</h2>
+            <div className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
+              <h2 className="font-display text-[clamp(1.35rem,2.4vw,1.6rem)] leading-tight text-ink">{t("asideQuestion")}</h2>
               <p className="mt-1 text-lg text-ink">{t("asideBody")}</p>
               <ul className="mt-4 flex flex-col gap-1">
                 <li>
                   <a
                     href={`tel:${CONTACT.phoneE164}`}
-                    className="inline-flex min-h-11 items-center gap-3 font-display text-[1.75rem] text-brand-burgundy no-underline hover:underline"
+                    className="inline-flex min-h-11 items-center gap-3 font-display text-[1.5rem] text-brand-purple no-underline hover:underline"
                   >
                     <PhoneIcon className="size-6 text-brand-fuchsia" />
                     <span>
@@ -101,8 +100,8 @@ export default async function BookingsPage({ params }: PageProps) {
               </ul>
             </div>
 
-            <div className="border-t-2 border-ink pt-6">
-              <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-tight text-brand-purple">{t("moreQuestions")}</h2>
+            <div className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
+              <h2 className="font-display text-[clamp(1.35rem,2.4vw,1.6rem)] leading-tight text-ink">{t("moreQuestions")}</h2>
               <ul className="mt-3 flex flex-col">
                 <li>
                   <Link href={localePath(locale, "faq")} className="inline-flex min-h-11 items-center gap-2 font-bold text-ink">

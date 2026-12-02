@@ -61,19 +61,20 @@ export default async function TeachersPage({ params }: PageProps) {
           <h2 id="team-title" className="sr-only">
             {t("title")}
           </h2>
-          <ul className="grid gap-14 sm:grid-cols-2 lg:gap-16">
+          <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
             {teachers.map((teacher) => (
               <li
                 key={teacher.slug}
-                className="group/card relative flex flex-col items-center gap-8 text-center sm:items-start sm:text-left"
+                className="group/card relative flex flex-col gap-6 rounded-lg border border-line bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:gap-8 sm:p-8"
               >
                 <TeacherPhoto
                   teacher={teacher}
-                  sizes="(min-width: 640px) 22rem, 70vw"
-                  className="w-[min(78%,18rem)]"
+                  sizes="(min-width: 640px) 14rem, 70vw"
+                  className="w-full max-w-[14rem] shrink-0 sm:w-[12rem]"
                 />
-                <div>
-                  <h3 className="lettering font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[0.95] text-brand-fuchsia">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold tracking-wide text-brand-purple">{teacher.role}</p>
+                  <h3 className="mt-1 font-display text-[clamp(1.6rem,3vw,2rem)] leading-tight text-ink">
                     {/* Enlace extendido: toda la tarjeta es clicable y el nombre accesible es solo el nombre. */}
                     <Link
                       href={teacherPath(locale, teacher.slug)}
@@ -82,14 +83,13 @@ export default async function TeachersPage({ params }: PageProps) {
                       {teacher.name}
                     </Link>
                   </h3>
-                  <p className="mt-3 font-display text-2xl leading-tight text-brand-purple">{teacher.role}</p>
-                  <p className="mt-3 max-w-[26rem] text-lg leading-relaxed text-ink">{teacher.tagline}</p>
+                  <p className="mt-3 text-base leading-relaxed text-ink-muted">{teacher.tagline}</p>
                   <span
                     aria-hidden="true"
-                    className="mt-5 inline-flex items-center gap-2 font-bold text-brand-fuchsia underline-offset-4 group-hover/card:underline"
+                    className="mt-5 inline-flex items-center gap-2 rounded-md bg-brand-fuchsia px-4 py-2 text-sm font-bold text-white transition-colors group-hover/card:bg-brand-burgundy"
                   >
                     {t("viewProfile")}
-                    <ArrowIcon />
+                    <ArrowIcon className="size-4" />
                   </span>
                 </div>
               </li>

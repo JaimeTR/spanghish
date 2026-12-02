@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { startCheckout, type CheckoutState } from "@/app/[locale]/shop/actions";
 import type { Locale } from "@/i18n/routing";
@@ -36,6 +36,17 @@ export function CheckoutView({ locale }: { locale: Locale }) {
     .map((id) => findProduct(id, catalog))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const paying = state.status === "embedded";
+  // El pago de Stripe se abre en un modal; cerrarlo no pierde el pedido (se reabre con el botón).
+  const [dismissed, setDismissed] = useState<string | null>(null);
+  const modalOpen = state.status === "embedded" && dismissed !== state.clientSecret;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (modalOpen && !dialog.open) dialog.showModal();
+    if (!modalOpen && dialog.open) dialog.close();
+  }, [modalOpen]);
 
   if (!ready) return <p className="py-10 text-lg text-ink">{t("loading")}</p>;
   if (products.length === 0) {
@@ -186,12 +197,11 @@ export function CheckoutView({ locale }: { locale: Locale }) {
             <TestModeNotice />
           </div>
           {paying ? (
-            <div className="mt-3">
-              <EmbeddedPayment
-                clientSecret={state.clientSecret}
-                locale={locale}
-                onDone={() => {}}
-              />
+            <div className="mt-3 px-2 pb-2">
+              <p className="mb-4 text-ink">{t("payLead")}</p>
+              <button type="button" onClick={() => setDismissed(null)} className={`${btnPrimary} w-full`}>
+                {t("resumePay")}
+              </button>
             </div>
           ) : (
             <form action={formAction} className="mt-3 px-2 pb-2">
@@ -280,6 +290,39 @@ export function CheckoutView({ locale }: { locale: Locale }) {
           </p>
         </section>
       </div>
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClose={() => state.status === "embedded" && setDismissed(state.clientSecret)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+        className="checkout-dialog m-auto w-[min(34rem,calc(100%-2rem))] max-h-[calc(100dvh-2rem)] overflow-visible bg-transparent p-0 text-ink backdrop:bg-ink/55"
+      >
+        {state.status === "embedded" && modalOpen ? (
+          <div className="flex max-h-[calc(100dvh-2rem)] flex-col rounded-lg border border-line bg-white shadow-xl">
+            <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 sm:px-6">
+              <h2 id={titleId} className="font-display text-xl leading-none text-ink">
+                {t("pay")} · {formatAud(subtotalCents(ids, catalog))} AUD
+              </h2>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                aria-label={t("closePay")}
+                className="inline-flex size-10 items-center justify-center rounded-md text-ink transition-colors hover:bg-ink/8"
+              >
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                  <path d="M5 5l10 10M15 5L5 15" />
+                </svg>
+              </button>
+            </div>
+            <div className="overflow-y-auto px-2 py-3 sm:px-3">
+              <TestModeNotice />
+              <EmbeddedPayment clientSecret={state.clientSecret} locale={locale} onDone={() => {}} />
+            </div>
+          </div>
+        ) : null}
+      </dialog>
     </>
   );
 }

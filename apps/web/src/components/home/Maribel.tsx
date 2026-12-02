@@ -37,21 +37,21 @@ export function Maribel() {
         {/* Ella habla: el bocadillo va encima y su cola apunta a su foto. */}
         <div className="mx-auto w-full max-w-[26rem] lg:col-span-6 lg:mx-auto">
           <Bubble
-            tone="cream"
+            tone="purple"
             tail="right"
             shadow
             className="relative z-10 -rotate-2 "
             boxClassName="px-6 py-5 sm:px-7 sm:py-6"
           >
-            <p aria-hidden="true" className="font-display text-[clamp(1rem,2.6vw,1.25rem)] leading-none text-brand-purple">
+            <p aria-hidden="true" className="font-display text-[clamp(1rem,2.6vw,1.25rem)] leading-none text-[#ffd1de]">
               {t("hello")}
             </p>
-            <p className="lettering mt-1 font-display text-[clamp(1.5rem,4.6vw,2.1rem)] leading-[0.95] text-brand-fuchsia">
+            <p className="lettering mt-1 font-display text-[clamp(1.5rem,4.6vw,2.1rem)] leading-[0.95] text-white">
               {t("name")}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {FACTS.map((key) => (
-                <li key={key} className="rounded-full bg-brand-yellow px-3.5 py-1.5 text-sm font-bold text-ink">
+                <li key={key} className="rounded-full border border-white/35 bg-white/15 px-3.5 py-1.5 text-sm font-bold text-white">
                   {t(`facts.${key}`)}
                 </li>
               ))}

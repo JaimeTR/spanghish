@@ -62,7 +62,7 @@ export default async function ShopSuccessPage({ params, searchParams }: PageProp
   const tc = await getTranslations({ locale, namespace: "cart" });
   const buttons = heroButtons("purple");
   const tag = locale === "es" ? "es-AU" : "en-AU";
-  const money = (cents: number) => `${formatAud(cents)} ${(order?.currency ?? "aud").toUpperCase()}`;
+  const money = (cents: number) => (cents === 0 ? t("free") : `${formatAud(cents)} ${(order?.currency ?? "aud").toUpperCase()}`);
   const hasDownloads = Boolean(downloads && downloads.length > 0);
 
   return (
@@ -102,13 +102,13 @@ export default async function ShopSuccessPage({ params, searchParams }: PageProp
       />
 
       {order ? (
-        <section aria-labelledby="order-title" className="bg-brand-yellow py-14">
+        <section aria-labelledby="order-title" className="bg-surface-sunken py-14">
           <div className={container}>
-            <h2 id="order-title" className="font-display text-[2rem] leading-tight text-brand-burgundy">
+            <h2 id="order-title" className="font-display text-[clamp(1.5rem,3vw,2rem)] leading-tight text-ink">
               {t("order")}
             </h2>
             <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
-              <div className="rounded-[1.75rem] bg-cream p-5 ring-2 ring-ink/10 sm:p-6">
+              <div className="rounded-lg border border-line bg-white p-5 shadow-sm sm:p-6">
                 <ul className="flex flex-col divide-y-2 divide-ink/10">
                   {order.items.map((item) => {
                     const product = findProduct(item.id, catalog);
@@ -120,9 +120,9 @@ export default async function ShopSuccessPage({ params, searchParams }: PageProp
                         </span>
                         <span className="font-semibold">{money(item.amountCents)}</span>
                         {download ? (
-                          <a href={download.url} title={t("downloadItem")} className={`${btnPrimary} !min-h-11 !px-4 !text-base`}>
+                          <a href={download.url} className={`${btnPrimary} !min-h-11 !px-4 !text-base`}>
                             <DownloadIcon />
-                            <span className="sr-only">{t("downloadItem")}</span>
+                            {t("downloadItem")}
                           </a>
                         ) : (
                           <span className="text-sm text-ink-muted">{t("noFile")}</span>
@@ -138,7 +138,7 @@ export default async function ShopSuccessPage({ params, searchParams }: PageProp
                 {hasDownloads ? <p className="mt-3 text-sm text-ink-muted">{t("paid.downloadsNote")}</p> : null}
               </div>
 
-              <div className="rounded-[1.75rem] bg-cream p-5 ring-2 ring-ink/10 sm:p-6">
+              <div className="rounded-lg border border-line bg-white p-5 shadow-sm sm:p-6">
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-ink">
                   <dt className="font-bold">{t("orderNumber")}</dt>
                   <dd className="font-mono text-sm break-all">{order.sessionId.slice(-10).toUpperCase()}</dd>
@@ -170,20 +170,20 @@ export default async function ShopSuccessPage({ params, searchParams }: PageProp
       ) : null}
 
       {status === "paid" ? (
-        <section aria-labelledby="next-title" className="bg-cream py-14">
+        <section aria-labelledby="next-title" className="bg-white py-14">
           <div className={container}>
-            <h2 id="next-title" className="font-display text-[2rem] leading-tight text-brand-burgundy">
+            <h2 id="next-title" className="font-display text-[clamp(1.5rem,3vw,2rem)] leading-tight text-ink">
               {t("nextTitle")}
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <li className="rounded-[1.5rem] bg-surface p-5 ring-2 ring-brand-burgundy">
+              <li className="rounded-lg border-2 border-brand-fuchsia bg-white p-5">
                 <Link href={localePath(locale, "myPurchases")} className="inline-flex min-h-11 items-center font-extrabold text-brand-burgundy underline decoration-2 underline-offset-4">
                   {t("nextPurchases")}
                 </Link>
                 <p className="mt-1 text-sm text-ink">{t("nextPurchasesNote")}</p>
               </li>
               {NEXT_LINKS.map(({ route, key }) => (
-                <li key={key} className="rounded-[1.5rem] bg-surface p-5 ring-2 ring-ink/10">
+                <li key={key} className="rounded-lg border border-line bg-white p-5">
                   <Link href={localePath(locale, route)} className="inline-flex min-h-11 items-center font-extrabold text-brand-burgundy underline decoration-2 underline-offset-4">
                     {t(key)}
                   </Link>

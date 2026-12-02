@@ -1608,6 +1608,7 @@
       "total": "Total pagado",
       "receiptButton": "Descargar boleta",
       "receiptNote": "La boleta (recibo) la aloja Stripe: ábrela para verla o guardarla como PDF.",
+      "free": "Gratis",
       "downloadItem": "Descargar",
       "noFile": "Maribel te lo envía por correo",
       "nextTitle": "¿Y ahora qué?",
@@ -1762,6 +1763,8 @@
     "receipt": "Tu boleta (recibo) se descarga al terminar el pago.",
     "pay": "Pago",
     "payLead": "Revisa tu pedido y continúa para pagar sin salir de la web.",
+    "resumePay": "Continuar con el pago",
+    "closePay": "Cerrar el pago",
     "continue": "Continuar al pago",
     "keepShopping": "Seguir comprando"
   },
