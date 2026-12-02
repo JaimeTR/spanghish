@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { localePath } from "@/lib/routes";
 import { findProduct, formatAud, subtotalCents } from "@/lib/shop";
 import { CONTACT } from "@/lib/site";
-import { ArrowIcon } from "../icons";
+import { ArrowIcon, TrashIcon } from "../icons";
 import { btnInk, btnPrimary } from "../styles";
 import { useCart } from "./CartProvider";
 import { EmbeddedPayment } from "./EmbeddedPayment";
@@ -184,9 +184,11 @@ function CartPanel({ locale, titleId, onClose }: { locale: Locale; titleId: stri
                   type="button"
                   onClick={() => remove(p.id)}
                   aria-label={t("removeLabel", { name: p.name[locale] })}
-                  className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-sm font-bold text-ink underline decoration-2 underline-offset-4 transition-colors duration-200 hover:bg-ink/8"
+                  title={t("remove")}
+                className="remove-btn inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors duration-200 hover:bg-brand-fuchsia/10 hover:text-brand-fuchsia"
                 >
-                  {t("remove")}
+                  <TrashIcon />
+                  <span className="sr-only">{t("remove")}</span>
                 </button>
               </li>
             ))}

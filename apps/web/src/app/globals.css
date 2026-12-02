@@ -652,3 +652,16 @@ html[data-theme="adult"] .bubble-thread > li > div > div.relative h3 {
 html[data-theme="adult"] .bubble-thread > li:last-child:not(:only-child) > div > div.relative {
   border-radius: 8px;
 }
+
+/* Sobrio: botones de icono (carrito, quitar). */
+html[data-theme="adult"] .shop-card__cta button {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+html[data-theme="adult"] .shop-card__cta button[class*="bg-brand-yellow"] {
+  background: rgb(89 47 133 / 0.10);
+  color: var(--brand-purple);
+}
+html[data-theme="adult"] .remove-btn {
+  border-radius: 8px;
+}

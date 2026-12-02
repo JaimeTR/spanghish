@@ -171,7 +171,7 @@ export function Hero() {
         />
         {/* Indicador "desplazar": solo en el estilo sobrio. */}
         <a href="#hero-next" className="hero-scroll hidden">
-          <span>{t("scroll")}</span>
+          <span className="sr-only">{t("scroll")}</span>
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
