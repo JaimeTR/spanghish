@@ -55,7 +55,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
         </svg>
         {label}
       </button>
-      {open && <div aria-hidden="true" className="fixed inset-x-0 top-[4.5rem] bottom-0 bg-ink/45 lg:hidden" />}
+      {open && <div aria-hidden="true" className="fixed inset-x-0 top-[5.25rem] bottom-0 bg-ink/45 lg:hidden" />}
       <div
         ref={panelRef}
         id={id}
@@ -63,7 +63,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("a[href]")) setOpen(false);
         }}
-        className="on-dark absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-b-[1.75rem] bg-structure px-4 pt-3 pb-6 text-on-structure shadow-[0_18px_30px_-12px_rgb(30_18_38/0.45)] lg:hidden"
+        className="on-dark absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-xl bg-structure px-4 pt-3 pb-6 text-on-structure shadow-[0_18px_30px_-12px_rgb(30_18_38/0.45)] lg:hidden"
       >
         {children}
       </div>
