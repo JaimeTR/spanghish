@@ -1,3 +1,4 @@
+import { DownloadIcon } from "@/components/icons";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -119,8 +120,9 @@ export default async function ShopSuccessPage({ params, searchParams }: PageProp
                         </span>
                         <span className="font-semibold">{money(item.amountCents)}</span>
                         {download ? (
-                          <a href={download.url} className={`${btnPrimary} !min-h-11 !px-4 !text-base`}>
-                            {t("downloadItem")}
+                          <a href={download.url} title={t("downloadItem")} className={`${btnPrimary} !min-h-11 !px-4 !text-base`}>
+                            <DownloadIcon />
+                            <span className="sr-only">{t("downloadItem")}</span>
                           </a>
                         ) : (
                           <span className="text-sm text-ink-muted">{t("noFile")}</span>

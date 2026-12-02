@@ -27,6 +27,7 @@ export function Maribel() {
           </SectionQuestion>
           <p className="mt-10 max-w-[34rem] text-xl leading-relaxed sm:text-[1.375rem]">{t("body")}</p>
           <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-on-primary/90">{t("body2")}</p>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-on-primary/90">{t("body3")}</p>
           <Link href={localePath(locale, "teachers")} className={`${btnOnDarkOutline} mt-8`}>
             {tc("relatedTeachers")}
             <ArrowIcon />
@@ -34,18 +35,18 @@ export function Maribel() {
         </div>
 
         {/* Ella habla: el bocadillo va encima y su cola apunta a su foto. */}
-        <div className="mx-auto w-full max-w-[24rem] lg:col-span-6 lg:mr-0 lg:ml-auto">
+        <div className="mx-auto w-full max-w-[26rem] lg:col-span-6 lg:mx-auto">
           <Bubble
             tone="cream"
             tail="right"
             shadow
-            className="relative z-10 -rotate-2 sm:mr-2"
+            className="relative z-10 -rotate-2 "
             boxClassName="px-6 py-5 sm:px-7 sm:py-6"
           >
-            <p aria-hidden="true" className="font-display text-[clamp(1.25rem,3.4vw,1.625rem)] leading-none text-brand-purple">
+            <p aria-hidden="true" className="font-display text-[clamp(1rem,2.6vw,1.25rem)] leading-none text-brand-purple">
               {t("hello")}
             </p>
-            <p className="lettering mt-1 font-display text-[clamp(1.875rem,6vw,2.75rem)] leading-[0.95] text-brand-fuchsia">
+            <p className="lettering mt-1 font-display text-[clamp(1.5rem,4.6vw,2.1rem)] leading-[0.95] text-brand-fuchsia">
               {t("name")}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -56,7 +57,7 @@ export function Maribel() {
               ))}
             </ul>
           </Bubble>
-          <MaribelPhoto alt={t("photoAlt")} className="mx-auto mt-8 w-[min(72%,16rem)] sm:w-[17rem] lg:mr-4 lg:ml-auto" />
+          <MaribelPhoto alt={t("photoAlt")} className="mx-auto mt-8 w-[min(86%,20rem)] sm:w-[21rem]" />
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FreeLessonBand } from "@/components/FreeLessonBand";
-import { ArrowIcon } from "@/components/icons";
+import { ArrowIcon, ArrowLeftIcon } from "@/components/icons";
 import { ArticleBlocks } from "@/components/learn/ArticleBlocks";
 import { heroButtons, PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -137,7 +137,8 @@ export default async function ArticleLessonPage({ params }: Props) {
             href={localePath(locale, "learn")}
             className="inline-flex min-h-14 items-center rounded-full font-bold text-ink underline decoration-2 underline-offset-4 hover:decoration-[3px]"
           >
-            ← {tl("hub")}
+            <ArrowLeftIcon className="mr-2 size-5" />
+            {tl("hub")}
           </Link>
         </div>
       </nav>

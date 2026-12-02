@@ -7,6 +7,7 @@ import { appLoginUrl } from "@/lib/site";
 import { UserIcon } from "./icons";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { MobileMenu } from "./MobileMenu";
+import { ThemeToggle } from "./ThemeToggle";
 import { MobileNavGroup, NavDisclosure, type NavSubItem, type NavTone } from "./NavDisclosure";
 import { CartButton } from "./shop/CartButton";
 import { btnOnDark, btnOnDarkOutline, btnPrimary } from "./styles";
@@ -105,6 +106,7 @@ export function SiteHeader({
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:gap-1.5 xl:gap-3">
           <LocaleSwitch locale={locale} />
+          <ThemeToggle />
           <CartButton locale={locale} />
           <span className="hidden sm:block">
             <Link href={bookingPath(locale)} className={`${btnPrimary} !min-h-11 !px-5 !text-base whitespace-nowrap lg:!px-4 xl:!px-5`}>

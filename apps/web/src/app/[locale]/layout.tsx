@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Lilita_One } from "next/font/google";
+import { Figtree, Lilita_One, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -18,6 +18,17 @@ const display = Lilita_One({
 const body = Figtree({
   subsets: ["latin", "latin-ext"],
   variable: "--font-figtree",
+  display: "swap",
+});
+
+// Aplica el estilo guardado antes del primer pintado (evita el parpadeo).
+const THEME_INIT = `try{var t=localStorage.getItem("spanglish-theme");if(t==="classic"||t==="polished")document.documentElement.dataset.theme=t}catch(e){}`;
+
+// Poppins: titulares del estilo sobrio.
+const poppins = Poppins({
+  weight: ["500", "600"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -63,7 +74,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
+    <html lang={locale} className={`${display.variable} ${body.variable} ${poppins.variable}`} data-theme="adult" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

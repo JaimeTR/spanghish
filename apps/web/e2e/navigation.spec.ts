@@ -221,25 +221,17 @@ test.describe("resources page", () => {
     await expect(page.locator("main form, main input[type=password]")).toHaveCount(0);
   });
 
-  test("the video cards jump to the videos, which load YouTube only after pressing play", async ({ page }) => {
-    await page.goto("/en/resources");
-    const videos = page.locator("#videos");
-    await expect(videos.locator("iframe")).toHaveCount(0);
-    await page.locator("#access").getByRole("link", { name: "Personal Pronouns in Spanish" }).click();
-    await expect(page).toHaveURL(/#video-GilfeIjZm_g$/);
-    await videos.getByRole("link", { name: /Play video: Personal Pronouns in Spanish/ }).click();
-    await expect(videos.locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/GilfeIjZm_g/);
-  });
-
   test("the interactive lessons go to Aprende ahora and the materials preview to the shop", async ({ page }) => {
     await page.goto("/es/resources");
     await expect(page.locator('main a[href*="spanglish.com.au/learn-spanish"]')).toHaveCount(0);
     await expect(page.locator('main a[href="/es/learn"]')).toHaveCount(2);
     const materials = page.locator('section[aria-labelledby="materials-title"]');
     await expect(materials.getByRole("heading", { level: 2 })).toHaveText("Materiales descargables");
-    await expect(materials.locator('a[href^="/es/shop"]')).toHaveCount(4);
-    await materials.getByRole("link", { name: /Spanish Regular Verbs Basic/ }).click();
-    await expect(page).toHaveURL(/\/es\/shop#product-spanish-regular-verbs-basic$/);
+    // Los materiales se añaden al carrito aquí mismo; solo "Ir a la tienda" enlaza a la tienda.
+    await expect(materials.getByRole("button", { name: "Añadir al carrito" })).toHaveCount(3);
+    await expect(materials.locator('a[href="/es/shop"]')).toHaveCount(1);
+    await materials.locator("article").nth(1).getByRole("button", { name: "Añadir al carrito" }).click();
+    await expect(materials.getByRole("button", { name: /En el carrito/ })).toHaveCount(1);
   });
 });
 

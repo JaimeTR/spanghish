@@ -1,5 +1,7 @@
 import { CONTACT } from "@/lib/site";
 import { Bubble } from "./Bubble";
+import { MailIcon, PhoneIcon } from "./icons";
+import { btnOnDark, btnOnDarkOutline } from "./styles";
 
 /**
  * Teléfono y email como dos bocadillos grandes (cola a un lado y al otro).
@@ -8,6 +10,18 @@ import { Bubble } from "./Bubble";
 export function ContactBubbles({ phoneLabel, emailLabel }: { phoneLabel: string; emailLabel: string }) {
   return (
     <>
+      {/* Estilo sobrio: dos botones normales, como el cierre "¿Empezamos?" */}
+      <div className="contact-buttons hidden flex-wrap items-center gap-3">
+        <a href={`tel:${CONTACT.phoneE164}`} className={btnOnDark}>
+          <PhoneIcon />
+          {phoneLabel} {CONTACT.phoneDisplay}
+        </a>
+        <a href={`mailto:${CONTACT.email}`} className={btnOnDarkOutline}>
+          <MailIcon />
+          {CONTACT.email}
+        </a>
+      </div>
+      <div className="contact-bubbles contents">
       <Bubble tone="cream" tail="left" shadow className="lg:mr-14">
         <a
           href={`tel:${CONTACT.phoneE164}`}
@@ -30,6 +44,7 @@ export function ContactBubbles({ phoneLabel, emailLabel }: { phoneLabel: string;
           </span>
         </a>
       </Bubble>
+      </div>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { DownloadIcon } from "@/components/icons";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -67,8 +68,9 @@ export default async function MyPurchasesPage({ params, searchParams }: PageProp
                         <li key={i.id} className="flex flex-wrap items-center justify-between gap-3">
                           <span className="text-ink">{i.name}</span>
                           {i.hasFile ? (
-                            <a href={`/api/my-downloads/${i.id}`} className={buttons.primary}>
-                              {t("download")}
+                            <a href={`/api/my-downloads/${i.id}`} title={t("download")} className={buttons.primary}>
+                              <DownloadIcon />
+                              <span className="sr-only">{t("download")}</span>
                             </a>
                           ) : (
                             <span className="text-sm text-ink/70">{t("noFile")}</span>

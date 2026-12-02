@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
@@ -16,12 +17,19 @@ export function Contact() {
   const locale = useLocale() as Locale;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="on-dark bg-brand-fuchsia py-20 text-on-primary lg:py-28">
-      <div className={`${container} grid gap-12 lg:grid-cols-12 lg:items-center`}>
+    <section id="contact" aria-labelledby="contact-title" className="cta-band on-dark relative overflow-hidden bg-brand-fuchsia py-20 text-on-primary lg:py-28">
+      <Image src="/img/lessons-adults.png" alt="" fill sizes="100vw" className="hero-bg hidden object-cover" />
+      <div aria-hidden="true" className="hero-veil hidden" />
+      <div className={`${container} relative grid gap-12 lg:grid-cols-12 lg:items-center`}>
         <div className="lg:col-span-5">
-          <SectionQuestion id="contact-title" tone="yellow" tail="left">
+          <div className="cta-bubble">
+            <SectionQuestion id="contact-title-b" tone="yellow" tail="left">
+              {t("question")}
+            </SectionQuestion>
+          </div>
+          <h2 id="contact-title" className="cta-plain hidden font-display text-[clamp(2rem,4.6vw,3rem)] leading-tight">
             {t("question")}
-          </SectionQuestion>
+          </h2>
           <p className="mt-8 max-w-[30rem] text-xl leading-relaxed sm:text-[1.375rem]">{t("lead")}</p>
           <p className="mt-6 font-semibold">{t("hours")}</p>
         </div>

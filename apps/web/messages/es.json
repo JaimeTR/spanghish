@@ -19,6 +19,10 @@
     "menu": "Menú",
     "cta": "Clase gratis",
     "localeLabel": "Idioma",
+    "themeLabel": "Estilo",
+    "theme_classic": "Original",
+    "theme_polished": "Pulido",
+    "theme_adult": "Sobrio",
     "teachers": "Conócenos",
     "adults": "Clases para adultos",
     "kids": "Clases para niños",
@@ -53,6 +57,7 @@
     "en": "English"
   },
   "hero": {
+    "scroll": "Desplázate",
     "titleA": "¡Habla español",
     "titleB": "con confianza!",
     "lead": "Clases prácticas con Maribel, profesora nativa y certificada. Para adultos, niños y mayores en Sunshine Coast, Brisbane y online.",
@@ -193,6 +198,7 @@
     "name": "Soy Maribel",
     "body": "Soy profesora nativa y certificada de español, y vivo en Australia.",
     "body2": "Mi objetivo es que hables español con confianza: comunicación práctica, gramática clara y un resumen con deberes después de cada clase.",
+    "body3": "Soy de Lima (Perú) y estoy certificada para enseñar los niveles A1 a B2. Mis clases son prácticas, a tu ritmo y adaptadas a tus objetivos, ya sea online o en persona.",
     "facts": {
       "native": "Nativa",
       "certified": "Certificada",
@@ -1294,10 +1300,11 @@
       "metaDescription": "Videos gratis de Maribel para aprender español, lecciones interactivas y qué recursos tendrás con una cuenta o como alumna o alumno de Spanglish.",
       "titleA": "Recursos para",
       "titleB": "aprender español",
-      "lead": "Videos y lecciones para practicar por tu cuenta, gratis. Aquí te contamos qué puedes usar hoy y qué está por llegar.",
+      "lead": "Materiales y lecciones para practicar por tu cuenta. Aquí te contamos qué puedes usar hoy y qué está por llegar.",
       "ask": "¿Puedo practicar entre clases?",
-      "answer": "¡Claro! Empieza por los videos de Maribel.",
+      "answer": "¡Claro! Empieza por los materiales de Maribel.",
       "toVideos": "Ver los videos",
+      "toMaterials": "Ver los materiales",
       "toAccess": "Qué es libre y qué no",
       "learn": {
         "question": "Lecciones interactivas gratis",
@@ -1730,6 +1737,27 @@
     }
   },
   "checkout": {
+    "testMode": {
+      "title": "Modo de prueba: no se cobra nada",
+      "body": "Pago de prueba con Stripe dentro de la web. Usa la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC."
+    },
+    "steps": {
+      "label": "Pasos de la compra",
+      "cart": "Carrito",
+      "pay": "Pago",
+      "done": "Descarga"
+    },
+    "items": "Artículos",
+    "subtotal": "Subtotal",
+    "secureTitle": "Pago seguro",
+    "secureBody": "Procesado por Stripe. Tu tarjeta nunca pasa por esta web.",
+    "instantTitle": "Descarga al instante",
+    "instantBody": "Recibes los enlaces al terminar el pago.",
+    "receiptTitle": "Recibo incluido",
+    "receiptBody": "Tu boleta se descarga al terminar.",
+    "helpTitle": "¿Necesitas ayuda?",
+    "helpBody": "Escríbenos o llámanos, lunes a sábado de 8:00 a 17:00.",
+    "terms": "Al continuar aceptas los <terms>términos</terms> y la <privacy>política de privacidad</privacy>.",
     "loading": "Cargando tu carrito…",
     "summary": "Tu pedido",
     "total": "Total",

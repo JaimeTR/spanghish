@@ -8,7 +8,7 @@ import { Bubble } from "./Bubble";
  */
 export function BubbleThread({ items, after }: { items: { key: string; title: string; body: string }[]; after?: ReactNode }) {
   return (
-    <ul className="flex flex-col gap-4">
+    <ul className="bubble-thread flex flex-col gap-4">
       {items.map((item, i) => (
         <li key={item.key} className={i % 2 ? "self-end sm:pl-16" : "self-start sm:pr-16"}>
           <Bubble tone={i % 2 ? "cream" : "yellow"} tail={i % 2 ? "right" : "left"} boxClassName="px-6 py-4 sm:px-7">
@@ -35,11 +35,11 @@ export function ThreadNote({ title, children }: { title: string; children: React
 /** "70 minutos por clase": la cifra rotulada en amarillo sobre campo oscuro. */
 export function MinutesBadge({ minutes, label }: { minutes: string; label: string }) {
   return (
-    <div className="flex items-end gap-4">
-      <span aria-hidden="true" className="lettering font-display text-[clamp(7rem,22vw,12rem)] leading-[0.8] text-brand-yellow">
+    <div className="minutes-badge flex items-end gap-4">
+      <span aria-hidden="true" className="minutes-num lettering font-display text-[clamp(7rem,22vw,12rem)] leading-[0.8] text-brand-yellow">
         {minutes}
       </span>
-      <span className="pb-2 font-display text-[1.75rem] leading-[1.05] text-brand-yellow">
+      <span className="minutes-label pb-2 font-display text-[1.75rem] leading-[1.05] text-brand-yellow">
         <span className="sr-only">{minutes} </span>
         {label}
       </span>

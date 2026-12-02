@@ -26,6 +26,7 @@ export async function LegalPage({ params, route, namespace }: PageProps & { rout
   return (
     <PageShell locale={locale} route={route} jsonLd={[await crumbsJsonLd(locale, [{ route, name: t("title") }])]}>
       <PageHero
+        image="none"
         tone="purple"
         crumbs={[
           { label: tn("homeCrumb"), href: localePath(locale, "home") },

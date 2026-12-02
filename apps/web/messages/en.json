@@ -19,6 +19,10 @@
     "menu": "Menu",
     "cta": "Free lesson",
     "localeLabel": "Language",
+    "themeLabel": "Style",
+    "theme_classic": "Original",
+    "theme_polished": "Polished",
+    "theme_adult": "Refined",
     "teachers": "Meet us",
     "adults": "Adult lessons",
     "kids": "Kids lessons",
@@ -53,6 +57,7 @@
     "en": "English"
   },
   "hero": {
+    "scroll": "Scroll down",
     "titleA": "Speak Spanish",
     "titleB": "with confidence!",
     "lead": "Practical lessons with Maribel, a native and certified Spanish tutor. For adults, kids and mature learners on the Sunshine Coast, in Brisbane and online.",
@@ -193,6 +198,7 @@
     "name": "I’m Maribel",
     "body": "I’m a native, certified Spanish tutor, and I live in Australia.",
     "body2": "My goal is for you to speak Spanish with confidence: practical communication, clear grammar, and a summary with homework after every lesson.",
+    "body3": "I am from Lima (Peru) and I am certified to teach levels A1 to B2. My classes are practical, go at your pace and fit your goals, whether online or in person.",
     "facts": {
       "native": "Native speaker",
       "certified": "Certified",
@@ -1294,10 +1300,11 @@
       "metaDescription": "Maribel’s free videos to learn Spanish, interactive lessons, and what you’ll get with an account or as a Spanglish student.",
       "titleA": "Resources to",
       "titleB": "learn Spanish",
-      "lead": "Videos and lessons to practise on your own, for free. Here’s what you can use today and what’s on the way.",
+      "lead": "Materials and lessons to practise on your own. Here’s what you can use today and what’s on the way.",
       "ask": "Can I practise between lessons?",
-      "answer": "Of course! Start with Maribel’s videos.",
+      "answer": "Of course! Start with Maribel’s materials.",
       "toVideos": "Watch the videos",
+      "toMaterials": "See the materials",
       "toAccess": "What’s free and what isn’t",
       "learn": {
         "question": "Free interactive lessons",
@@ -1730,6 +1737,27 @@
     }
   },
   "checkout": {
+    "testMode": {
+      "title": "Test mode: nothing is charged",
+      "body": "Test payment with Stripe inside the site. Use card 4242 4242 4242 4242, any future date and any CVC."
+    },
+    "steps": {
+      "label": "Checkout steps",
+      "cart": "Cart",
+      "pay": "Payment",
+      "done": "Download"
+    },
+    "items": "Items",
+    "subtotal": "Subtotal",
+    "secureTitle": "Secure payment",
+    "secureBody": "Processed by Stripe. Your card never touches this site.",
+    "instantTitle": "Instant download",
+    "instantBody": "You get the links as soon as you pay.",
+    "receiptTitle": "Receipt included",
+    "receiptBody": "Your receipt downloads when you finish.",
+    "helpTitle": "Need help?",
+    "helpBody": "Email or call us, Monday to Saturday, 8:00 to 17:00.",
+    "terms": "By continuing you accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>.",
     "loading": "Loading your cart…",
     "summary": "Your order",
     "total": "Total",
