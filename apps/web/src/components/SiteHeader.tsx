@@ -93,7 +93,7 @@ export function SiteHeader({
                   <Link
                     href={item.href}
                     aria-current={item.ariaCurrent}
-                    className="inline-flex min-h-11 items-center rounded-full px-2.5 lg:px-2 font-semibold whitespace-nowrap text-ink no-underline decoration-brand-fuchsia decoration-[3px] transition-colors duration-200 hover:bg-ink/8 hover:underline aria-[current=page]:underline xl:px-3.5"
+                    className="nav-link inline-flex min-h-11 items-center rounded-full px-2.5 lg:px-1.5 text-[0.7rem] font-bold tracking-[0.02em] xl:tracking-[0.05em] whitespace-nowrap text-ink uppercase xl:text-[0.85rem] no-underline decoration-brand-fuchsia decoration-[3px] transition-colors duration-200 hover:bg-ink/8 hover:underline aria-[current=page]:underline xl:px-3.5"
                   >
                     {t(item.key)}
                   </Link>
@@ -107,7 +107,7 @@ export function SiteHeader({
           <LocaleSwitch locale={locale} />
           <CartButton locale={locale} />
           <span className="hidden sm:block">
-            <Link href={bookingPath(locale)} className={`${btnPrimary} !min-h-11 !px-5 !text-base whitespace-nowrap lg:!px-4 xl:!px-5`}>
+            <Link href={bookingPath(locale)} className={`${btnPrimary} !min-h-11 !px-5 !text-base whitespace-nowrap lg:!px-3 xl:!px-5`}>
               {t("cta")}
             </Link>
           </span>
@@ -115,7 +115,7 @@ export function SiteHeader({
           <Link
             href={localePath(locale, "myPurchases")}
             title={t("profile")}
-            className="hidden size-11 shrink-0 items-center justify-center rounded-full border-2 border-ink/15 text-ink no-underline transition-colors duration-200 hover:border-ink/40 hover:bg-ink/8 lg:inline-flex"
+            className="header-profile hidden size-11 shrink-0 items-center justify-center rounded-full border-2 border-ink/15 text-ink no-underline transition-colors duration-200 hover:border-ink/40 hover:bg-ink/8 lg:inline-flex"
           >
             <UserIcon />
             <span className="sr-only">{t("profile")}</span>
@@ -129,7 +129,15 @@ export function SiteHeader({
             {t("portal")}
             <span className="sr-only"> ({t("portalDesc")})</span>
           </a>
-          <MobileMenu label={t("menu")}>
+          <MobileMenu
+            label={t("menu")}
+            closeLabel={t("closeMenu")}
+            logo={
+              <Link href={localePath(locale, "home")} className="rounded-md">
+                <Image src="/logo-spanglish.png" alt={t("home")} width={68} height={54} />
+              </Link>
+            }
+          >
             <nav aria-label={t("label")}>
               <ul className="flex flex-col">
                 {items.map((item) => (
@@ -149,17 +157,19 @@ export function SiteHeader({
                 ))}
               </ul>
             </nav>
-            <Link href={bookingPath(locale)} className={`${btnOnDark} mt-4 w-full`}>
+            <div className="mt-auto flex flex-col gap-3 pt-8">
+            <Link href={bookingPath(locale)} className={`${btnOnDark} w-full`}>
               {t("cta")}
             </Link>
-            <Link href={localePath(locale, "myPurchases")} className={`${btnOnDarkOutline} mt-3 w-full`}>
+            <Link href={localePath(locale, "myPurchases")} className={`${btnOnDarkOutline} w-full`}>
               <UserIcon className="size-[1.125rem]" />
               {t("profile")}
             </Link>
-            <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} mt-3 w-full !border-white !bg-[#fff] !text-brand-purple`}>
+            <a href={appLoginUrl(locale)} className={`${btnOnDarkOutline} w-full !border-[#fff] !bg-[#fff] !text-brand-purple`}>
               {t("portal")}
               <span className="sr-only"> ({t("portalDesc")})</span>
             </a>
+            </div>
           </MobileMenu>
         </div>
       </div>

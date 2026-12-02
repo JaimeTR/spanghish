@@ -16,6 +16,7 @@
     "lessons": "Clases",
     "prices": "Precios",
     "contact": "Contacto",
+    "closeMenu": "Cerrar menú",
     "menu": "Menú",
     "cta": "Clase gratis",
     "localeLabel": "Idioma",
@@ -1633,6 +1634,13 @@
       "leadOut": "Entra con tu correo para ver lo que compraste y descargarlo cuando quieras.",
       "leadIn": "Aquí están tus compras. Puedes descargarlas cuando quieras.",
       "backShop": "Volver a la tienda",
+      "formTitle": "Entra a tus compras",
+      "stepsTitle": "Cómo funciona",
+      "steps": {
+        "one": {"title": "Escribe tu correo", "body": "El mismo con el que compraste."},
+        "two": {"title": "Abre el enlace", "body": "Te lo enviamos al momento. Sin contraseña."},
+        "three": {"title": "Descarga tus recursos", "body": "Tus compras quedan guardadas para siempre."}
+      },
       "howItWorks": "Te enviamos un enlace al correo con el que compraste. Sin contraseña: abre el enlace y listo.",
       "email": "Tu correo",
       "send": "Enviarme el enlace",

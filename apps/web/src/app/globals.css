@@ -901,3 +901,58 @@ html[data-theme="adult"] .group:hover img.object-cover {
     opacity: 1;
   }
 }
+
+/* Menú móvil a pantalla completa: fondo morado con textura y entrada suave. */
+.mobile-menu {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgb(215 25 80 / 0.45), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 0% 100%, rgb(0 0 0 / 0.3), transparent 65%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 26px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu {
+    animation: menu-in 220ms ease-out;
+  }
+  .mobile-menu nav li {
+    animation: menu-item 320ms ease-out both;
+  }
+  .mobile-menu nav li:nth-child(2) { animation-delay: 40ms; }
+  .mobile-menu nav li:nth-child(3) { animation-delay: 80ms; }
+  .mobile-menu nav li:nth-child(4) { animation-delay: 120ms; }
+  .mobile-menu nav li:nth-child(5) { animation-delay: 160ms; }
+}
+@keyframes menu-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes menu-item {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Cabecera transparente sobre el hero: el hero sube por detrás de ella y el texto va en blanco. */
+html[data-theme="adult"] :is(.page-hero, .hero-section) {
+  margin-top: -5.25rem;
+}
+html[data-theme="adult"] .hero-section {
+  padding-top: 5.25rem;
+}
+html[data-theme="adult"] .page-hero > .relative {
+  padding-top: 6.25rem;
+}
+header[data-scrolled="false"][data-over-hero="true"] :is(.nav-link, a.header-plain) {
+  color: #fff;
+}
+header[data-scrolled="false"][data-over-hero="true"] .nav-link:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+header[data-scrolled="false"][data-over-hero="true"] .nav-link[aria-current] {
+  text-decoration-color: #fff;
+}
+header[data-scrolled="false"][data-over-hero="true"] .header-profile {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.55);
+}
+header[data-scrolled="false"][data-over-hero="true"] .header-profile:hover {
+  background: rgb(255 255 255 / 0.15);
+}

@@ -146,7 +146,7 @@ export function NavDisclosure({
       <Link
         href={href}
         aria-current={current}
-        className="inline-flex min-h-11 items-center rounded-full py-2 pr-1 pl-3 lg:pl-2 font-semibold whitespace-nowrap text-ink no-underline decoration-brand-fuchsia decoration-[3px] transition-colors duration-200 hover:bg-ink/8 hover:underline aria-[current]:underline xl:pl-3.5"
+        className="nav-link inline-flex min-h-11 items-center rounded-full py-2 pr-0 pl-3 lg:pl-1.5 text-[0.7rem] font-bold tracking-[0.02em] xl:tracking-[0.05em] whitespace-nowrap text-ink uppercase xl:text-[0.85rem] no-underline decoration-brand-fuchsia decoration-[3px] transition-colors duration-200 hover:bg-ink/8 hover:underline aria-[current]:underline xl:pl-3.5"
       >
         {label}
       </Link>
@@ -161,7 +161,7 @@ export function NavDisclosure({
           byHover.current = false;
           setOpen((v) => !v);
         }}
-        className="-ml-1 inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-ink/8 aria-expanded:bg-ink/8"
+        className="-ml-1 inline-flex size-11 items-center justify-center nav-link rounded-full text-ink transition-colors duration-200 hover:bg-ink/8 aria-expanded:bg-ink/8"
       >
         <svg
           aria-hidden="true"
