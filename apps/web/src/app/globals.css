@@ -314,19 +314,12 @@ a {
 /* Versión alternativa elegible desde la cabecera: misma estructura, menos
    juego. Redefine la paleta y aplana lo infantil (rotulado, sombras, rebotes). */
 html[data-theme="adult"] {
-  --brand-yellow: #d8cfb8;
-  --brand-fuchsia: #7a1f3d;
-  --brand-burgundy: #4a1426;
-  --brand-purple: #26283a;
-  --ink: #15161c;
-  --ink-muted: #565a66;
-  --cream: #f6f5f1;
-  --surface-sunken: #ebe9e2;
-  --line: #d9d6cc;
+  /* Solo morado y rojo de marca; el amarillo pasa a un neutro casi blanco. */
+  --brand-yellow: #f2f0f3;
   --shape-sm: 4px;
   --shape-md: 6px;
   --shape-lg: 8px;
-  --bubble-shadow: 0 2px 8px rgb(21 22 28 / 0.14);
+  --bubble-shadow: 0 2px 8px rgb(30 18 38 / 0.14);
   --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
 }
 html[data-theme="adult"] .font-display {
