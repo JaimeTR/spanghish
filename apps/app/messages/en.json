@@ -254,7 +254,7 @@
       "invalid_range": "The dates are not valid: the end is before the start.",
       "horizon_too_far": "Classes can only be generated up to one year ahead.",
       "lead_already_converted": "This enquiry has already been turned into a student.",
-      "content_incomplete": "Complete the required content before publishing.",
+      "content_incomplete": "Complete the required content (for products: upload the file) before publishing.",
       "slug_taken": "This identifier is already in use.",
       "unknown": "Something went wrong. Please try again.",
       "attempts_exhausted": "You have used all the attempts for this test.",

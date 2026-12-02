@@ -68,7 +68,13 @@ export async function setProductPublished(_prev: ActionState, formData: FormData
   const parsed = parseForm(publishProductSchema, formData);
   if (!parsed.ok) return { status: "invalid", fieldErrors: parsed.fieldErrors };
   const publish = parsed.data.publish === "true";
-  const { error } = await (await createClient())
+  const db = await createClient();
+  // Sin archivo no hay nada que descargar tras pagar: no se publica (despublicar sí).
+  if (publish) {
+    const { data: row } = await db.from("products").select("file_path").eq("id", parsed.data.id).maybeSingle();
+    if (!row?.file_path) return { status: "error", error: "content_incomplete" };
+  }
+  const { error } = await db
     .from("products")
     .update({ status: publish ? "published" : "draft", published_at: publish ? new Date().toISOString() : null })
     .eq("id", parsed.data.id);
