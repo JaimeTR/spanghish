@@ -16,6 +16,7 @@
     "lessons": "Lessons",
     "prices": "Prices",
     "contact": "Contact",
+    "closeMenu": "Close menu",
     "menu": "Menu",
     "cta": "Free lesson",
     "localeLabel": "Language",
@@ -1633,6 +1634,13 @@
       "leadOut": "Sign in with your email to see what you bought and download it any time.",
       "leadIn": "Here are your purchases. Download them any time.",
       "backShop": "Back to the shop",
+      "formTitle": "Open your purchases",
+      "stepsTitle": "How it works",
+      "steps": {
+        "one": {"title": "Enter your email", "body": "The one you bought with."},
+        "two": {"title": "Open the link", "body": "We send it right away. No password."},
+        "three": {"title": "Download your resources", "body": "Your purchases stay saved for good."}
+      },
       "howItWorks": "We email a link to the address you bought with. No password: open the link and you are in.",
       "email": "Your email",
       "send": "Email me the link",

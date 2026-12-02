@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 /**
- * Menú de móvil (patrón disclosure, no modal). Al abrir, el foco va al primer
- * enlace; Escape, un toque fuera o elegir un enlace lo cierran y, con Escape,
- * el foco vuelve al botón. Oculto desde `lg`, donde la navegación está a la vista.
+ * Menú de móvil: botón solo con icono (hamburguesa) que abre un panel a pantalla
+ * completa. El panel va en <body> (la cabecera tiene desenfoque y encerraría su
+ * posición fija). Al abrir, el foco va al primer enlace y el fondo no se desplaza;
+ * Escape o elegir un enlace lo cierran y, con Escape, el foco vuelve al botón.
+ * Oculto desde `lg`, donde la navegación está a la vista.
  */
-export function MobileMenu({ label, children }: { label: string; children: ReactNode }) {
+export function MobileMenu({ label, closeLabel, logo, children }: { label: string; closeLabel: string; logo: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -15,24 +18,23 @@ export function MobileMenu({ label, children }: { label: string; children: React
 
   useEffect(() => {
     if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     panelRef.current?.querySelector<HTMLElement>("a[href], button")?.focus();
-
-    const close = (returnFocus: boolean) => {
-      setOpen(false);
-      if (returnFocus) buttonRef.current?.focus();
-    };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close(true);
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
-    const onPointer = (e: PointerEvent) => {
-      const target = e.target as Node;
-      if (!panelRef.current?.contains(target) && !buttonRef.current?.contains(target)) close(false);
-    };
+    // Si se agranda la ventana a escritorio, se cierra solo.
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
+    window.addEventListener("resize", onResize);
     return () => {
+      document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
@@ -43,30 +45,47 @@ export function MobileMenu({ label, children }: { label: string; children: React
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-cream lg:hidden"
+        aria-label={label}
+        onClick={() => setOpen(true)}
+        className="inline-flex size-11 items-center justify-center rounded-lg bg-brand-purple text-[#fff]! transition-colors hover:bg-brand-burgundy lg:hidden"
       >
-        <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-          {open ? (
-            <path d="M5 5l10 10M15 5L5 15" />
-          ) : (
-            <path d="M3 6h14M3 10h14M3 14h9" />
-          )}
+        <svg aria-hidden="true" viewBox="0 0 20 20" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+          <path d="M3 6h14M3 10h14M3 14h9" />
         </svg>
-        {label}
       </button>
-      {open && <div aria-hidden="true" className="fixed inset-x-0 top-[5.25rem] bottom-0 bg-ink/45 lg:hidden" />}
-      <div
-        ref={panelRef}
-        id={id}
-        hidden={!open}
-        onClick={(e) => {
-          if ((e.target as HTMLElement).closest("a[href]")) setOpen(false);
-        }}
-        className="on-dark absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-xl bg-structure px-4 pt-3 pb-6 text-on-structure shadow-[0_18px_30px_-12px_rgb(30_18_38/0.45)] lg:hidden"
-      >
-        {children}
-      </div>
+      {open &&
+        createPortal(
+          <div
+            ref={panelRef}
+            id={id}
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest("a[href]")) setOpen(false);
+            }}
+            className="mobile-menu on-dark fixed inset-0 z-50 flex flex-col overflow-y-auto bg-structure text-on-structure lg:hidden"
+          >
+            <div className="mx-auto flex w-full max-w-[76rem] shrink-0 items-center justify-between px-4 pt-5 sm:px-6">
+              {logo}
+              <button
+                type="button"
+                aria-label={closeLabel}
+                onClick={() => {
+                  setOpen(false);
+                  buttonRef.current?.focus();
+                }}
+                className="inline-flex size-11 items-center justify-center rounded-lg border border-white/35 bg-white/10 text-[#fff]! transition-colors hover:bg-white/20"
+              >
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="M5 5l10 10M15 5L5 15" />
+                </svg>
+              </button>
+            </div>
+            <div className="mx-auto flex w-full max-w-[76rem] flex-1 flex-col px-4 pt-6 pb-10 sm:px-6">{children}</div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
