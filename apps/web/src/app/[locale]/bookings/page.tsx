@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/BookingForm";
@@ -96,24 +95,6 @@ export default async function BookingsPage({ params }: PageProps) {
                     <span className="sr-only">{t("emailLabel")} </span>
                     {CONTACT.email}
                   </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
-              <h2 className="font-display text-[clamp(1.35rem,2.4vw,1.6rem)] leading-tight text-ink">{t("moreQuestions")}</h2>
-              <ul className="mt-3 flex flex-col">
-                <li>
-                  <Link href={localePath(locale, "faq")} className="inline-flex min-h-11 items-center gap-2 font-bold text-ink">
-                    {t("moreFaq")}
-                    <ArrowIcon />
-                  </Link>
-                </li>
-                <li>
-                  <Link href={localePath(locale, "prices")} className="inline-flex min-h-11 items-center gap-2 font-bold text-ink">
-                    {t("morePrices")}
-                    <ArrowIcon />
-                  </Link>
                 </li>
               </ul>
             </div>
