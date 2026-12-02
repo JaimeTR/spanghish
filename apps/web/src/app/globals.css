@@ -853,3 +853,44 @@ html[data-theme="adult"] .group:hover img.object-cover {
     transform: translateY(-20px) scale(0.99);
   }
 }
+
+/* ===== Preguntas frecuentes: acordeón ===== */
+:root {
+  interpolate-size: allow-keywords;
+}
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.faq-item:hover {
+  border-color: rgb(89 47 133 / 0.45);
+}
+.faq-item[open] {
+  border-color: var(--brand-fuchsia);
+  box-shadow: 0 10px 24px rgb(29 18 48 / 0.10);
+}
+.faq-item[open] .faq-summary h3 {
+  color: var(--brand-purple);
+}
+.faq-toggle {
+  transition: transform 250ms ease, background-color 250ms ease, color 250ms ease;
+}
+.faq-item[open] .faq-toggle {
+  transform: rotate(180deg);
+  background: var(--brand-fuchsia);
+  color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size 300ms ease, opacity 300ms ease, content-visibility 300ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}

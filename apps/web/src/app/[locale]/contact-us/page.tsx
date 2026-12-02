@@ -109,6 +109,11 @@ export default async function ContactPage({ params }: PageProps) {
               {tf("bookingLink")}
               <ArrowIcon />
             </Link>
+            <div className="mt-6 border-t border-line pt-6">
+              <h3 className="font-display text-[clamp(1.35rem,2.4vw,1.6rem)] leading-tight text-ink">{t("socialQuestion")}</h3>
+              <p className="mt-1 text-base text-ink-muted">{t("socialBody")}</p>
+              <SocialLinks tone="light" className="mt-4" />
+            </div>
           </div>
           <div className="lg:col-span-7">
             <Bubble tone="white" tail="right" shadow boxClassName="px-6 py-8 sm:px-10 sm:py-10">
@@ -147,19 +152,6 @@ export default async function ContactPage({ params }: PageProps) {
               <ArrowIcon />
             </Link>
           </Bubble>
-        </div>
-      </section>
-
-      {/* Redes */}
-      <section aria-labelledby="social-title" className="bg-cream py-20 lg:py-24">
-        <div className={`${container} flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between`}>
-          <div>
-            <SectionQuestion id="social-title" tone="fuchsia">
-              {t("socialQuestion")}
-            </SectionQuestion>
-            <p className="mt-6 text-lg text-ink">{t("socialBody")}</p>
-          </div>
-          <SocialLinks tone="light" className="lg:max-w-[30rem] lg:justify-end" />
         </div>
       </section>
     </PageShell>
