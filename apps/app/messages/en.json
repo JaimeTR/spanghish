@@ -1890,6 +1890,12 @@
     }
   },
   "progress": {
+    "exercises": "Exercise points",
+    "noExercises": "You haven't done any exercises yet.",
+    "course": "Whole course",
+    "foundations": "Foundations",
+    "points": "{score} of {total} points · {done} of {exercises} exercises done",
+    "notStarted": "Not started",
     "eyebrow": "My learning",
     "title": "Progress",
     "lead": "Your level, your attendance and what you've done so far.",
@@ -2023,5 +2029,17 @@
     "unread": "Unread",
     "bell": "Notices",
     "bellUnread": "Notices, {count} unread"
+  },
+  "encouragement": {
+    "practice": "Keep practising, you can do it",
+    "good": "You're doing well",
+    "great": "You're great!",
+    "champion": "You're the champion!"
+  },
+  "exercises": {
+    "title": "Your points in this lesson",
+    "notStarted": "Complete the {exercises} exercises to see your points.",
+    "line": "{score} of {total} points · {done} of {exercises} exercises done",
+    "saveFailed": "We couldn't save your last result. Check your connection and try again."
   }
 }

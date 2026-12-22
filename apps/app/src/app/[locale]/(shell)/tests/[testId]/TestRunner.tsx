@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { inputClass } from "@/components/form-styles";
 import type { AnswerValue, AttemptPayload, AttemptResult, RunQuestion } from "@/lib/schemas/test-run";
 import { startTestAction, submitTestAction } from "../actions";
+import { ScoreMessage } from "@/components/exercises/ScoreMessage";
 
 type Props = {
   testId: string;
@@ -99,6 +100,7 @@ export function TestRunner({ testId, locale, title, canStart, backHref }: Props)
           <p className="mt-1 text-text-muted">
             {t("scoreLine", { score: result.score, max: result.max_score, percent: result.percent })}
           </p>
+          <ScoreMessage score={result.score} total={result.max_score} className="mt-2 text-xl" />
           {result.late ? <p className="mt-2 text-sm font-semibold text-danger">{t("late")}</p> : null}
         </div>
         <ReviewList result={result} questionsRef={served} locale={locale} />

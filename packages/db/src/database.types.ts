@@ -521,6 +521,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"lesson_exercise_results": {
+                  Row: {
+                    "attempts": number,"block_id": string,"score": number,"student_id": string,"total": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"block_id": string,"score": number,"student_id": string,"total": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "attempts"?: number,"block_id"?: string,"score"?: number,"student_id"?: string,"total"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lesson_exercise_results_block_id_fkey"
+      columns: ["block_id"]
+isOneToOne: false
+      referencedRelation: "lesson_blocks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lesson_exercise_results_student_id_fkey"
+      columns: ["student_id"]
+isOneToOne: false
+      referencedRelation: "students"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"lessons": {
                   Row: {
                     "access_level": Database["public"]['Enums']["access_level"],"category": Database["public"]['Enums']["learn_category"],"component_key": string | null,"cover_path": string | null,"created_at": string,"created_by": string | null,"id": string,"kind": Database["public"]['Enums']["lesson_kind"],"language_code": string,"level_id": string | null,"published_at": string | null,"slug": string,"sort_order": number,"status": Database["public"]['Enums']["content_status"],"summary_en": string | null,"summary_es": string | null,"teaser_public": boolean,"title_en": string,"title_es": string,"updated_at": string
@@ -1332,6 +1358,9 @@ isOneToOne: false
                            },
 "resource_file_path":
 { Args: { "p_resource_id": string }; Returns: string
+                           },
+"save_exercise_result":
+{ Args: { "p_block_id": string,"p_score": number }; Returns: undefined
                            },
 "school_today":
 { Args: Record<PropertyKey, never>; Returns: string
