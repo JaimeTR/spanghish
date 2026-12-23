@@ -124,7 +124,7 @@ export function SiteHeader({
           <a
             href={appLoginUrl(locale)}
             title={t("portalDesc")}
-            className="hidden min-h-11 shrink-0 items-center rounded-md border-2 border-brand-purple bg-brand-purple px-4 text-sm font-bold tracking-[0.04em] text-[#fff] uppercase no-underline transition-colors duration-200 hover:bg-brand-burgundy hover:border-brand-burgundy lg:inline-flex"
+            className="hidden min-h-11 shrink-0 items-center rounded-md border-2 border-brand-purple bg-brand-purple px-3 xl:px-4 text-sm font-bold tracking-[0.04em] text-[#fff] uppercase no-underline transition-colors duration-200 hover:bg-brand-burgundy hover:border-brand-burgundy lg:inline-flex"
           >
             {t("portal")}
             <span className="sr-only"> ({t("portalDesc")})</span>

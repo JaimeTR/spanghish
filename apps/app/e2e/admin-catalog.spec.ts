@@ -35,13 +35,14 @@ test("admin creates a location and a program with an edition in both languages",
 
     // Programa
     await page.goto("/es/admin/catalog/programs/new");
-    await page.getByLabel("Código").fill(suffix);
-    await page.getByLabel("Nombre (español)").fill(`Conversación ${suffix}`);
-    await page.getByLabel("Nombre (inglés)").fill(`Conversation ${suffix}`);
-    await page.getByLabel("Segmento").selectOption("mature");
-    await page.getByLabel("Formato").selectOption("own_group");
-    await page.getByLabel("Duración (semanas)").fill("6");
-    await page.getByRole("button", { name: "Crear programa" }).click();
+    const form = page.getByRole("dialog");
+    await form.getByLabel("Código").fill(suffix);
+    await form.getByLabel("Nombre (español)").fill(`Conversación ${suffix}`);
+    await form.getByLabel("Nombre (inglés)").fill(`Conversation ${suffix}`);
+    await form.getByLabel("Segmento").selectOption("mature");
+    await form.getByLabel("Formato").selectOption("own_group");
+    await form.getByLabel("Duración (semanas)").fill("6");
+    await form.getByRole("button", { name: "Crear programa" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Conversación ${suffix}`);
     await expect.poll(() => new URL(page.url()).pathname).toMatch(/^\/es\/admin\/catalog\/programs\/[0-9a-f-]{36}$/);
 
@@ -124,7 +125,7 @@ test("the /en catalog shows English enum labels", async ({ page }) => {
   await expect(row).toContainText("Adults (14+)");
   await expect(row).toContainText("Local group");
   await page.goto("/en/admin/catalog/locations");
-  await expect(page.getByText("Library · Sunshine Coast · Active")).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "Biblioteca Local" })).toContainText("Library · Sunshine Coast · Active");
 });
 
 test("an edition that ends before it starts is rejected", async ({ page }) => {

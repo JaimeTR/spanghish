@@ -45,8 +45,11 @@ test("a guardian reads only their minor, and a student only themself", async () 
   expect(kids?.map((s) => s.full_name)).toEqual(["Kid Local"]);
   const { data: guardians } = await guardian.from("guardians").select("id");
   expect(guardians?.map((g) => g.id)).toEqual([SEED_IDS.guardian]);
-  const { data: consents } = await guardian.from("consents").select("text_id");
-  expect(consents?.map((c) => c.text_id)).toEqual([SEED_IDS.consentText]);
+  // Otras pruebas añaden consentimientos del mismo menor (son append-only): importa que solo vea los suyos.
+  const { data: kid } = await guardian.from("students").select("id").single();
+  const { data: consents } = await guardian.from("consents").select("text_id, student_id");
+  expect(consents?.map((c) => c.text_id)).toContain(SEED_IDS.consentText);
+  expect(consents?.filter((c) => c.student_id !== kid!.id)).toEqual([]);
   // Las notas internas de su menor no le llegan (solo administración).
   const { data: guardianNotes, error: guardianNotesError } = await guardian.from("student_admin_notes").select("notes");
   expect(guardianNotesError).toBeNull();

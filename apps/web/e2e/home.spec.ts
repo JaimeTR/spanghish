@@ -65,13 +65,13 @@ test.describe("mobile", () => {
 
   test("menu opens, closes with Escape and returns focus", async ({ page }) => {
     await page.goto("/es");
-    const button = page.getByRole("button", { name: "Menú" });
+    const button = page.getByRole("button", { name: "Menú", exact: true });
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await button.click();
     await expect(button).toHaveAttribute("aria-expanded", "true");
     const nav = page.getByRole("navigation", { name: "Navegación principal" });
-    // "Clases" es un grupo desplegable: el primer elemento es su botón.
-    await expect(nav.getByRole("button", { name: "Clases" })).toBeFocused();
+    // El foco entra en el panel (primer enlace: el logo).
+    await expect(page.getByRole("dialog", { name: "Menú" }).getByRole("link").first()).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await expect(button).toBeFocused();
@@ -80,7 +80,7 @@ test.describe("mobile", () => {
 
   test("choosing a menu link closes the menu", async ({ page }) => {
     await page.goto("/en");
-    const button = page.getByRole("button", { name: "Menu" });
+    const button = page.getByRole("button", { name: "Menu", exact: true });
     await button.click();
     await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Prices" }).click();
     await expect(button).toHaveAttribute("aria-expanded", "false");
@@ -102,24 +102,22 @@ for (const width of [360, 1440]) {
 }
 
 test.describe("hero slider", () => {
-  test("shows one slide at a time and moves with the dots", async ({ page }) => {
+  test("shows one slide at a time and advances on its own", async ({ page }) => {
+    await page.clock.install();
     await page.goto("/es");
     const region = page.getByRole("group", { name: "Destacados" });
     await expect(region.getByText("¡Habla español", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    // Solo puntos: sin flechas ni botón de pausa.
-    await expect(page.getByRole("button", { name: /siguiente|anterior|Pausar/i })).toHaveCount(0);
+    // El estilo sobrio no muestra puntos, flechas ni botón de pausa.
+    await expect(page.getByRole("button", { name: /diapositiva|siguiente|anterior|Pausar/i })).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Ir a la diapositiva 2 de 3" }).click();
+    await page.clock.runFor(7_100);
     await expect(region.getByText("¡Español para")).toBeVisible();
     await expect(region.getByRole("link", { name: "Ver clases para niños" })).toHaveAttribute("href", "/es/kids-lessons");
 
-    await page.getByRole("button", { name: "Ir a la diapositiva 3 de 3" }).click();
+    await page.clock.runFor(7_100);
     await expect(region.getByText("Nunca es tarde")).toBeVisible();
     await expect(region.getByRole("link", { name: "Ver clases para mayores" })).toHaveAttribute("href", "/es/mature-lessons");
-
-    await page.getByRole("button", { name: "Ir a la diapositiva 1 de 3" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("¡Habla español con confianza!");
   });
 
   test("hidden slides are not reachable", async ({ page }) => {

@@ -104,6 +104,9 @@ test.describe("shop and cart", () => {
     await addToCart(page, "El Abecedario – The Alphabet");
     await cartButton(page, 1).click();
     const dialog = page.getByRole("dialog", { name: "Tu carrito" });
+    // Antes de pagar se piden nombre y correo.
+    await dialog.locator('input[name="name"]').fill("Persona de prueba");
+    await dialog.locator('input[name="email"]').fill("persona@example.com");
     await dialog.getByRole("button", { name: "Pagar ahora" }).click();
     const alert = dialog.getByRole("alert");
     await expect(alert).toContainText("Los pagos aún no están activos; escríbenos y te lo enviamos.");

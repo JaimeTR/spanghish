@@ -62,14 +62,13 @@ test("an invalid email keeps what was typed and marks the field", async ({ page 
   await expectPath(page, "/es/admin/teachers?new=1");
 });
 
-test("suspending the only admin shows the last-admin message", async ({ page }) => {
+test("the only admin cannot suspend their own account", async ({ page }) => {
   await login(page, USERS.admin);
   await expectPath(page, "/es/admin");
-  await page.goto("/es/admin/teachers");
+  await page.goto("/es/admin/users");
   const row = page.getByRole("row", { name: /Admin Local/ });
-  await row.getByRole("button", { name: /Suspender/ }).click();
-  await expect(row.getByRole("alert")).toHaveText("No puedes quitar a la última administradora activa.");
-  await expect(row).toContainText("Activa");
+  await expect(row.getByRole("link", { name: "Editar" })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Deshabilitar" })).toHaveCount(0);
 });
 
 test("admin suspends and reactivates a teacher", async ({ page }) => {
@@ -87,10 +86,10 @@ test("admin suspends and reactivates a teacher", async ({ page }) => {
     await expectPath(page, "/es/admin");
     await page.goto("/es/admin/teachers");
     const row = page.getByRole("row", { name: new RegExp(`Suspendible ${email}`) });
-    await row.getByRole("button", { name: /Suspender/ }).click();
-    await expect(row).toContainText("Suspendida");
-    await row.getByRole("button", { name: /Reactivar/ }).click();
-    await expect(row).toContainText("Activa");
+    await row.getByRole("button", { name: "Deshabilitar" }).click();
+    await expect(row).toContainText("Deshabilitada");
+    await row.getByRole("button", { name: "Habilitar", exact: true }).click();
+    await expect(row).toContainText("Habilitada");
   } finally {
     await admin.auth.admin.deleteUser(created.data.user!.id);
   }

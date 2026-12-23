@@ -38,7 +38,6 @@ test.describe("modales y acciones con iconos", () => {
       ["/es/admin/teachers/new", "/es/admin/teachers", "Invitar docente"],
       ["/es/admin/resources/new", "/es/admin/resources", "Añadir recurso"],
       ["/es/admin/lessons/new", "/es/admin/lessons", "Añadir lección"],
-      ["/es/admin/teachers/profiles/new", "/es/admin/teachers/profiles", "Añadir docente"],
       ["/es/admin/catalog/programs/new", "/es/admin/catalog/programs", "Nuevo programa"],
     ] as const) {
       await page.goto(path);
@@ -69,8 +68,8 @@ test.describe("modales y acciones con iconos", () => {
     expect(ascending.length).toBeGreaterThan(1);
     expect(ascending).toEqual([...ascending].sort((a, b) => a.localeCompare(b, "es")));
 
-    await table.getByRole("link", { name: "Nombre" }).click();
-    await expect(page).toHaveURL(/sort=name&dir=desc/);
+    await table.getByRole("button", { name: "Nombre" }).click();
+    await expect(table.getByRole("columnheader", { name: "Nombre" })).toHaveAttribute("aria-sort", "descending");
     expect(await names()).toEqual([...ascending].reverse());
 
     const row = table.getByRole("row", { name: /Student Two/ });
@@ -89,11 +88,11 @@ test.describe("modales y acciones con iconos", () => {
 
   test("las acciones de fila de docentes y recursos son solo iconos", async ({ page }) => {
     await page.goto("/es/admin/teachers");
-    const suspend = page.getByRole("row", { name: /Teacher Local/ }).getByRole("button", { name: /Suspender/ });
+    const suspend = page.getByRole("row", { name: /Teacher Local/ }).getByRole("button", { name: "Deshabilitar" });
     expect(await suspend.innerText()).toBe("");
 
     await page.goto("/es/admin/resources");
-    const row = page.getByRole("listitem").filter({ hasText: "Video para alumnos (local)" });
+    const row = page.getByRole("row").filter({ hasText: "Video para alumnos (local)" });
     for (const name of ["Editar", "Eliminar recurso"]) {
       const control = row.getByRole(name === "Editar" ? "link" : "button", { name });
       expect(await control.innerText(), name).toBe("");
@@ -111,7 +110,7 @@ test.describe("modales y acciones con iconos", () => {
     const nav = page.getByRole("navigation", { name: "Navegación principal" });
     const links = (await nav.getByRole("link").allInnerTexts()).map((text) => text.replace(/\s+/g, " ").trim());
     expect(links.some((text) => text.includes("En desarrollo"))).toBe(false);
-    expect(links.slice(0, 4)).toEqual(["Panel", "Calendario", "Grupos", "Matrículas"]);
+    expect(links.slice(0, 4)).toEqual(["Panel", "Lecciones", "Contenido", "Tests"]);
     expect(links).toContain("Alumnos");
     expect(links).toContain("Docentes");
   });

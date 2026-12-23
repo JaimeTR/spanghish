@@ -71,7 +71,7 @@ export default async function LessonsPage({
     { id: "actions", header: t("columns.actions"), align: "right" },
   ];
 
-  const rows: DataRow[] = lessons.map((lesson) => {
+  const rows: DataRow[] = lessons.map((lesson, position) => {
     const siblings = group(lesson);
     const index = siblings.findIndex((x) => x.id === lesson.id);
     const badge = (
@@ -97,6 +97,8 @@ export default async function LessonsPage({
     return {
       id: lesson.id,
       values: {
+        // Categoría, nivel y posición manual: así subir/bajar se nota en la tabla.
+        order: `${lesson.category}-${lesson.levelCode ?? ""}-${String(position).padStart(5, "0")}`,
         title: titleOf(lesson),
         category: lesson.category,
         level: lesson.levelCode ?? "none",
@@ -158,7 +160,7 @@ export default async function LessonsPage({
       {lessons.length === 0 ? (
         <p className="mt-8 text-text-muted">{t("empty")}</p>
       ) : (
-        <DataTable caption={t("pageTitle")} columns={columns} rows={rows} searchLabel={t("search")} defaultSort={{ id: "category" }} />
+        <DataTable caption={t("pageTitle")} columns={columns} rows={rows} searchLabel={t("search")} defaultSort={{ id: "order" }} />
       )}
     </>
   );

@@ -22,7 +22,7 @@ function anonClient() {
 
 async function resourceRow(page: Page, title: string) {
   await page.goto("/es/admin/resources");
-  return page.getByRole("listitem").filter({ hasText: title });
+  return page.getByRole("row").filter({ hasText: title });
 }
 
 test.afterAll(async () => {

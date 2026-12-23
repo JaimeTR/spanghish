@@ -21,17 +21,33 @@ async function fillPair(page: Page, legend: string, es: string, en: string) {
   await group.getByLabel("English").fill(en);
 }
 
+const accounts: string[] = [];
+
+/** La ficha nace de una cuenta de docente sin ficha: se crea una temporal y se abre su fila. */
 async function fillNewProfile(page: Page, slug: string, name: string) {
-  await page.goto("/es/admin/teachers/profiles/new");
-  await page.getByLabel("Identificador URL").fill(slug);
-  await page.getByLabel("Nombre", { exact: true }).fill(name);
+  const email = `e2e-ficha-${Date.now()}@spanglish.test`;
+  const created = await adminClient().auth.admin.createUser({
+    email,
+    email_confirm: true,
+    app_metadata: { initial_role: "teacher" },
+    user_metadata: { full_name: `Cuenta ${slug}` },
+  });
+  expect(created.error).toBeNull();
+  accounts.push(created.data.user!.id);
+  await page.goto("/es/admin/teachers");
+  await page.getByRole("row").filter({ hasText: email }).getByRole("button", { name: "Crear ficha pública" }).click();
+  const form = page.getByRole("dialog", { name: "Crear ficha pública" });
+  await form.getByLabel("Identificador URL").fill(slug);
+  await form.getByLabel("Nombre", { exact: true }).fill(name);
   for (const legend of REQUIRED_PAIRS) await fillPair(page, legend, `${legend} ${slug}`, `EN ${legend} ${slug}`);
+  return email;
 }
 
 async function createProfile(page: Page, slug: string, name = `E2E Docente ${slug}`) {
-  await fillNewProfile(page, slug, name);
+  const email = await fillNewProfile(page, slug, name);
   await page.getByRole("button", { name: "Crear perfil" }).click();
   await expect(page).toHaveURL(/\/es\/admin\/teachers\/profiles\/[0-9a-f-]+\?saved=1/);
+  return email;
 }
 
 test.afterEach(async () => {
@@ -39,15 +55,14 @@ test.afterEach(async () => {
   const { data } = await db.from("teacher_profiles").select("id,photo_path").like("slug", "e2e-%");
   for (const row of data ?? []) if (row.photo_path) await db.storage.from("content-media").remove([row.photo_path]);
   if (data?.length) await db.from("teacher_profiles").delete().in("id", data.map((r) => r.id));
+  for (const id of accounts.splice(0)) await db.auth.admin.deleteUser(id);
 });
 
-test("admin creates a bilingual teacher profile and sees it as a draft in the list", async ({ page }) => {
-  const slug = `e2e-${Date.now()}`;
+test("admin creates a bilingual teacher profile and sees it hidden from the web in the list", async ({ page }) => {
   await loginAdmin(page);
-  await createProfile(page, slug);
-  await page.goto("/es/admin/teachers/profiles");
-  const row = page.getByRole("listitem").filter({ hasText: `E2E Docente ${slug}` });
-  await expect(row).toContainText("Borrador");
+  const email = await createProfile(page, `e2e-${Date.now()}`);
+  await page.goto("/es/admin/teachers");
+  await expect(page.getByRole("row").filter({ hasText: email })).toContainText("Oculta");
 });
 
 test("a duplicate slug shows the error on the slug field", async ({ page }) => {
@@ -58,37 +73,18 @@ test("a duplicate slug shows the error on the slug field", async ({ page }) => {
   await page.getByRole("button", { name: "Crear perfil" }).click();
   const field = page.getByLabel("Identificador URL");
   await expect(field).toHaveAttribute("aria-invalid", "true");
-  await expect(page).toHaveURL(/profiles\?new=1/);
+  await expect(page).toHaveURL(/\/es\/admin\/teachers$/);
 });
 
-test("publishes and unpublishes a teacher profile", async ({ page }) => {
-  const slug = `e2e-${Date.now()}`;
+test("shows and hides a teacher profile on the web", async ({ page }) => {
   await loginAdmin(page);
-  await createProfile(page, slug);
-  await page.goto("/es/admin/teachers/profiles");
-  const row = page.getByRole("listitem").filter({ hasText: slug });
-  await row.getByRole("button", { name: "Publicar" }).click();
-  await expect(row).toContainText("Publicado");
-  await row.getByRole("button", { name: "Despublicar" }).click();
-  await expect(row).toContainText("Borrador");
-});
-
-test("moving a profile down changes its order", async ({ page }) => {
-  const suffix = Date.now();
-  await loginAdmin(page);
-  await createProfile(page, `e2e-${suffix}-a`, `E2E Primera ${suffix}`);
-  await createProfile(page, `e2e-${suffix}-b`, `E2E Segunda ${suffix}`);
-  await page.goto("/es/admin/teachers/profiles");
-  const first = page.getByRole("listitem").filter({ hasText: `E2E Primera ${suffix}` });
-  await Promise.all([
-    page.waitForResponse((r) => r.request().method() === "POST"),
-    first.getByRole("button", { name: /^Bajar / }).click(),
-  ]);
-  await page.reload();
-  const texts = await page.getByRole("listitem").allTextContents();
-  const own = texts.filter((t) => t.includes(`E2E Primera ${suffix}`) || t.includes(`E2E Segunda ${suffix}`));
-  expect(own).toHaveLength(2);
-  expect(own[0]).toContain(`E2E Segunda ${suffix}`);
+  const email = await createProfile(page, `e2e-${Date.now()}`);
+  await page.goto("/es/admin/teachers");
+  const row = page.getByRole("row").filter({ hasText: email });
+  await row.getByRole("button", { name: "Mostrar en la web" }).click();
+  await expect(row).toContainText("Visible en la web");
+  await row.getByRole("button", { name: "Ocultar de la web" }).click();
+  await expect(row).toContainText("Oculta");
 });
 
 test("uploads a PNG teacher photo", async ({ page }) => {
@@ -113,11 +109,12 @@ test("a teacher cannot open the public profile admin", async ({ page }) => {
 
 test("profile pages have no axe violations (desktop and 375px)", async ({ page }) => {
   await loginAdmin(page);
-  for (const path of ["/es/admin/teachers/profiles", "/es/admin/teachers/profiles/new"]) {
+  await createProfile(page, `e2e-${Date.now()}`);
+  const profile = new URL(page.url()).pathname;
+  for (const path of ["/es/admin/teachers", profile]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
-    // El alta abre un modal tras hidratar: se espera a que esté a la vista antes de analizar.
-    if (path.endsWith("/new")) await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expectNoAxeViolations(page);
     await page.setViewportSize({ width: 375, height: 812 });
     await expectNoAxeViolations(page);
