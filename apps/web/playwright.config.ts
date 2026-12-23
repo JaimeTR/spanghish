@@ -24,7 +24,9 @@ export default defineConfig({
     // (ver src/lib/leads.ts). Nunca definir LEADS_LOG_ONLY en un despliegue real.
     // Las dos de Supabase vacías: aunque haya un .env.local, esta e2e prueba la web
     // con su respaldo estático (la web contra la plataforma tiene su propia suite).
-    env: { LEADS_LOG_ONLY: "1", NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_ANON_KEY: "" },
+    env: { LEADS_LOG_ONLY: "1", NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
+      // Fijas para que un .env.local no cambie el resultado.
+      NEXT_PUBLIC_APP_URL: "https://app.spanglish.com.au", STRIPE_SECRET_KEY: "", NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: "" },
     timeout: 300_000,
   },
 });

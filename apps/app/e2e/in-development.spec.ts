@@ -5,7 +5,7 @@ const MAIN_NAV = "Navegación principal";
 
 // Con todos los módulos hechos, ninguna área del portal tiene módulos "en desarrollo" (lib/nav.ts).
 const AREAS = [
-  { who: "admin", home: "/es/admin", dev: 0, total: 18 },
+  { who: "admin", home: "/es/admin", dev: 0, total: 19 },
   { who: "teacher", home: "/es/teacher", dev: 0, total: 7 },
   { who: "student", home: "/es/student", dev: 0, total: 10 },
   { who: "guardian", home: "/es/guardian", dev: 0, total: 5 },

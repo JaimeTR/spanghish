@@ -67,7 +67,7 @@ export default async function ResourcesPage({
     { id: "actions", header: t("columns.actions"), align: "right" },
   ];
 
-  const tableRows: DataRow[] = rows.map((row) => {
+  const tableRows: DataRow[] = rows.map((row, position) => {
     const siblings = group(row);
     const index = siblings.findIndex((x) => x.id === row.id);
     const badge = (
@@ -92,6 +92,8 @@ export default async function ResourcesPage({
     return {
       id: row.id,
       values: {
+        // Orden que ve el alumnado (nivel de acceso y posición): así subir/bajar se nota en la tabla.
+        order: String(position).padStart(5, "0"),
         title: titleOf(row),
         kind: row.kind,
         level: row.levelCode ?? "",
@@ -154,7 +156,7 @@ export default async function ResourcesPage({
       {rows.length === 0 ? (
         <p className="mt-8 text-text-muted">{t("empty")}</p>
       ) : (
-        <DataTable caption={t("title")} columns={columns} rows={tableRows} searchLabel={t("search")} defaultSort={{ id: "title" }} />
+        <DataTable caption={t("title")} columns={columns} rows={tableRows} searchLabel={t("search")} defaultSort={{ id: "order" }} />
       )}
     </>
   );

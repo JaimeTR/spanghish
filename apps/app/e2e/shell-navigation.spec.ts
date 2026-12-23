@@ -6,7 +6,7 @@ test.describe("shell: menú lateral y menú de cuenta", () => {
     await login(page, USERS.admin);
     await expectPath(page, "/es/admin");
     const nav = page.getByRole("navigation", { name: "Navegación principal" });
-    for (const group of ["Operación", "Personas", "Contenido", "Gestión"]) {
+    for (const group of ["Contenido", "Tienda", "Personas", "Operación", "Configuración"]) {
       await expect(nav.getByRole("listitem").filter({ hasText: group }).first()).toBeVisible();
     }
   });

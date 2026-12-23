@@ -4,6 +4,8 @@ import { Check, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState, type ReactNode } from "react";
 import { parseGameItems, type FillItem, type GameType, type MatchItem, type OrderItem, type TrueFalseItem } from "@spanglish/content";
+import { useReportScore } from "@/components/exercises/ExerciseScores";
+import { ScoreMessage } from "@/components/exercises/ScoreMessage";
 
 /** Barajado determinista (misma disposición en servidor y cliente, sin errores de hidratación). */
 function seededShuffle<T>(items: readonly T[], seed: string): T[] {
@@ -44,22 +46,26 @@ function Frame({ title, hint, children }: { title: string; hint: string; childre
 }
 
 // ---------------------------------------------------------------- Parejas
-function Match({ items, seed }: { items: MatchItem[]; seed: string }) {
+function Match({ items, seed, report }: { items: MatchItem[]; seed: string; report: Report }) {
   const t = useTranslations("content.games");
   const right = useMemo(() => seededShuffle(items.map((_, i) => i), seed), [items, seed]);
   const [pick, setPick] = useState<number | null>(null);
   const [done, setDone] = useState<Set<number>>(new Set());
   const [wrong, setWrong] = useState<number | null>(null);
   const [tries, setTries] = useState(0);
+  const [missed, setMissed] = useState<Set<number>>(new Set());
   const finished = done.size === items.length;
 
   const choose = (rightIndex: number) => {
     if (pick === null || done.has(rightIndex)) return;
     setTries((n) => n + 1);
     if (pick === rightIndex) {
-      setDone(new Set(done).add(rightIndex));
+      const next = new Set(done).add(rightIndex);
+      setDone(next);
       setWrong(null);
+      if (next.size === items.length) report(items.length - missed.size);
     } else {
+      setMissed(new Set(missed).add(pick));
       setWrong(rightIndex);
     }
     setPick(null);
@@ -69,6 +75,7 @@ function Match({ items, seed }: { items: MatchItem[]; seed: string }) {
     setPick(null);
     setWrong(null);
     setTries(0);
+    setMissed(new Set());
   };
 
   return (
@@ -109,6 +116,7 @@ function Match({ items, seed }: { items: MatchItem[]; seed: string }) {
       </div>
       <p role="status" className="mt-4 font-semibold text-text">
         {finished ? t("matchDone", { tries }) : t("matchProgress", { done: done.size, total: items.length })}
+        {finished ? <ScoreMessage score={items.length - missed.size} total={items.length} /> : null}
       </p>
       {finished ? (
         <button type="button" onClick={reset} className={`${ghostBtn} mt-2`}>
@@ -120,7 +128,7 @@ function Match({ items, seed }: { items: MatchItem[]; seed: string }) {
 }
 
 // -------------------------------------------------------------- Completar
-function Fill({ items, seed }: { items: FillItem[]; seed: string }) {
+function Fill({ items, seed, report }: { items: FillItem[]; seed: string; report: Report }) {
   const t = useTranslations("content.games");
   const [answers, setAnswers] = useState<(string | null)[]>(() => items.map(() => null));
   const [checked, setChecked] = useState(false);
@@ -180,12 +188,13 @@ function Fill({ items, seed }: { items: FillItem[]; seed: string }) {
             <RotateCcw aria-hidden="true" className="size-4" /> {t("again")}
           </button>
         ) : (
-          <button type="button" disabled={answers.some((a) => a === null)} onClick={() => setChecked(true)} className={actionBtn}>
+          <button type="button" disabled={answers.some((a) => a === null)} onClick={() => { setChecked(true); report(score); }} className={actionBtn}>
             <Check aria-hidden="true" className="size-4" /> {t("check")}
           </button>
         )}
         <p role="status" className="font-semibold text-text">
           {checked ? t("score", { score, total: items.length }) : ""}
+          {checked ? <ScoreMessage score={score} total={items.length} /> : null}
         </p>
       </div>
     </div>
@@ -193,7 +202,7 @@ function Fill({ items, seed }: { items: FillItem[]; seed: string }) {
 }
 
 // ---------------------------------------------------------------- Ordenar
-function OrderOne({ item, seed }: { item: OrderItem; seed: string }) {
+function OrderOne({ item, seed, onCheck }: { item: OrderItem; seed: string; onCheck: (correct: boolean) => void }) {
   const t = useTranslations("content.games");
   const words = useMemo(() => item.sentence.split(/\s+/), [item.sentence]);
   const bank = useMemo(() => seededShuffle(words.map((_, i) => i), seed), [words, seed]);
@@ -243,7 +252,7 @@ function OrderOne({ item, seed }: { item: OrderItem; seed: string }) {
         ))}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="button" disabled={placed.length !== words.length} onClick={() => setChecked(true)} className={actionBtn}>
+        <button type="button" disabled={placed.length !== words.length} onClick={() => { setChecked(true); onCheck(correct); }} className={actionBtn}>
           <Check aria-hidden="true" className="size-4" /> {t("check")}
         </button>
         <button
@@ -264,12 +273,21 @@ function OrderOne({ item, seed }: { item: OrderItem; seed: string }) {
   );
 }
 
-function Order({ items, seed }: { items: OrderItem[]; seed: string }) {
+function Order({ items, seed, report }: { items: OrderItem[]; seed: string; report: Report }) {
+  const [solved, setSolved] = useState<Set<number>>(new Set());
+  const [tried, setTried] = useState(false);
+  const check = (index: number, correct: boolean) => {
+    const next = correct ? new Set(solved).add(index) : solved;
+    setSolved(next);
+    setTried(true);
+    report(next.size);
+  };
   return (
     <div className="space-y-4">
       {items.map((item, i) => (
-        <OrderOne key={i} item={item} seed={`${seed}-${i}`} />
+        <OrderOne key={i} item={item} seed={`${seed}-${i}`} onCheck={(correct) => check(i, correct)} />
       ))}
+      <p role="status">{tried ? <ScoreMessage score={solved.size} total={items.length} /> : null}</p>
     </div>
   );
 }
@@ -311,7 +329,7 @@ function Flashcards({ items }: { items: MatchItem[] }) {
 }
 
 // -------------------------------------------------------- Verdadero / falso
-function TrueFalse({ items }: { items: TrueFalseItem[] }) {
+function TrueFalse({ items, report }: { items: TrueFalseItem[]; report: Report }) {
   const t = useTranslations("content.games");
   const [answers, setAnswers] = useState<(boolean | null)[]>(() => items.map(() => null));
   const answered = answers.filter((a) => a !== null).length;
@@ -333,7 +351,11 @@ function TrueFalse({ items }: { items: TrueFalseItem[] }) {
                       key={String(value)}
                       type="button"
                       disabled={given !== null}
-                      onClick={() => setAnswers(answers.map((a, k) => (k === i ? value : a)))}
+                      onClick={() => {
+                        const next = answers.map((a, k) => (k === i ? value : a));
+                        setAnswers(next);
+                        if (next.every((a) => a !== null)) report(next.filter((a, k) => a === items[k]!.answer).length);
+                      }}
                       className={state}
                     >
                       {value ? <Check aria-hidden="true" className="mr-1 inline size-4" /> : <X aria-hidden="true" className="mr-1 inline size-4" />}
@@ -354,6 +376,7 @@ function TrueFalse({ items }: { items: TrueFalseItem[] }) {
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <p role="status" className="font-semibold text-text">
           {answered === items.length ? t("score", { score, total: items.length }) : ""}
+          {answered === items.length ? <ScoreMessage score={score} total={items.length} /> : null}
         </p>
         {answered > 0 ? (
           <button type="button" onClick={() => setAnswers(items.map(() => null))} className={ghostBtn}>
@@ -364,6 +387,8 @@ function TrueFalse({ items }: { items: TrueFalseItem[] }) {
     </div>
   );
 }
+
+type Report = (score: number) => void;
 
 /** Un juego de lección: elige el componente por tipo y valida los datos antes de pintarlos. */
 export function GameBlock({
@@ -378,20 +403,21 @@ export function GameBlock({
   title: string;
 }) {
   const t = useTranslations("content.games");
+  const report = useReportScore(blockId);
   const data = parseGameItems(gameType, items);
   if (!data) return null;
   const body = (() => {
     switch (data.gameType) {
       case "match":
-        return <Match items={data.items} seed={blockId} />;
+        return <Match items={data.items} seed={blockId} report={report} />;
       case "fill":
-        return <Fill items={data.items} seed={blockId} />;
+        return <Fill items={data.items} seed={blockId} report={report} />;
       case "order":
-        return <Order items={data.items} seed={blockId} />;
+        return <Order items={data.items} seed={blockId} report={report} />;
       case "flashcards":
         return <Flashcards items={data.items} />;
       case "truefalse":
-        return <TrueFalse items={data.items} />;
+        return <TrueFalse items={data.items} report={report} />;
     }
   })();
   return (

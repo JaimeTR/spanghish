@@ -4,8 +4,8 @@ import { expectNoAxeViolations } from "./helpers";
 /** Navegación con subpáginas, portal de alumnos y páginas nuevas (Recursos, Conversación online). */
 
 const L = {
-  es: { nav: "Navegación principal", lessons: "Clases", toggle: "Mostrar clases", menu: "Menú", login: "Entrar al portal de alumnos" },
-  en: { nav: "Main navigation", lessons: "Lessons", toggle: "Show lessons", menu: "Menu", login: "Sign in to the student portal" },
+  es: { nav: "Navegación principal", lessons: "Clases", toggle: "Mostrar clases", menu: "Menú", login: "Portal (Portal de alumnos)" },
+  en: { nav: "Main navigation", lessons: "Lessons", toggle: "Show lessons", menu: "Menu", login: "Portal (Student portal)" },
 } as const;
 
 const desktopNav = (page: Page, locale: "es" | "en" = "es") =>
@@ -120,11 +120,12 @@ test.describe("mobile menu: lessons group", () => {
 
   test("Clases expands into indented sub-links and reaches the online page", async ({ page }) => {
     await page.goto("/es");
-    await page.getByRole("button", { name: "Menú" }).click();
+    await page.getByRole("button", { name: "Menú", exact: true }).click();
     const nav = page.getByRole("navigation", { name: "Navegación principal" });
     const group = nav.getByRole("button", { name: "Clases" });
     await expect(group).toHaveAttribute("aria-expanded", "false");
     await expect(nav.getByRole("link", { name: "Conversación online" })).toBeHidden();
+    await group.focus();
     await page.keyboard.press("Enter");
     await expect(group).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Tab");
@@ -135,7 +136,7 @@ test.describe("mobile menu: lessons group", () => {
 
   test("on a sub-page the group starts open with the page marked", async ({ page }) => {
     await page.goto("/en/mature-lessons");
-    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
     const nav = page.getByRole("navigation", { name: "Main navigation" });
     await expect(nav.getByRole("button", { name: "Lessons" })).toHaveAttribute("aria-expanded", "true");
     await expect(nav.getByRole("link", { name: "Mature adults (65+)" })).toHaveAttribute("aria-current", "page");
@@ -144,7 +145,7 @@ test.describe("mobile menu: lessons group", () => {
   for (const locale of ["es", "en"] as const) {
     test(`axe: no violations with the menu and the group open (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}`);
-      await page.getByRole("button", { name: L[locale].menu }).click();
+      await page.getByRole("button", { name: L[locale].menu, exact: true }).click();
       await page.getByRole("navigation", { name: L[locale].nav }).getByRole("button", { name: L[locale].lessons }).click();
       await expectNoAxeViolations(page);
     });
@@ -165,37 +166,32 @@ test.describe("student portal sign-in", () => {
     test(`the mobile menu links to the ${locale} portal login`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(`/${locale}`);
-      await page.getByRole("button", { name: L[locale].menu }).click();
-      const login = page.locator("header").getByRole("link", { name: L[locale].login });
+      await page.getByRole("button", { name: L[locale].menu, exact: true }).click();
+      const login = page.getByRole("dialog").getByRole("link", { name: L[locale].login });
       await expect(login).toBeVisible();
       await expect(login).toHaveAttribute("href", new RegExp(`^https://[^/]+/${locale}/login$`));
     });
   }
 
-  test("the sign-in link is an icon to the right of the free-lesson button, on the same line", async ({ page }) => {
+  test("the portal button is to the right of the free-lesson button, on the same line", async ({ page }) => {
     for (const width of [1024, 1280]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/es");
       const header = page.locator("header");
       const login = (await header.getByRole("link", { name: L.es.login }).boundingBox())!;
       const cta = (await header.getByRole("link", { name: "Clase gratis" }).boundingBox())!;
-      expect(login.width).toBeLessThan(50);
       expect(login.x).toBeGreaterThanOrEqual(cta.x + cta.width);
       expect(login.x + login.width).toBeLessThanOrEqual(width);
       expect(Math.abs(login.y + login.height / 2 - (cta.y + cta.height / 2))).toBeLessThan(4);
     }
   });
 
-  test("pages without account content do not link to the portal in the header", async ({ page }) => {
+  test("every page links to the portal in the header", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
     for (const path of ["/es/prices", "/es/faq", "/es/teachers", "/es/contact-us"]) {
-      await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(path);
-      await expect(page.locator("header").getByRole("link", { name: L.es.login })).toHaveCount(0);
+      await expect(page.locator("header").getByRole("link", { name: L.es.login })).toBeVisible();
     }
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/es/prices");
-    await page.getByRole("button", { name: L.es.menu }).click();
-    await expect(page.locator("header").getByRole("link", { name: L.es.login })).toHaveCount(0);
   });
 });
 

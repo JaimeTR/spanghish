@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { AssignmentStateBadge } from "@/components/assignments/AssignmentStateBadge";
 import { SubmissionForm } from "@/components/assignments/SubmissionForm";
+import { ScoreMessage } from "@/components/exercises/ScoreMessage";
 import { PageContainer } from "@/components/layout/page-parts";
 import { isLocale } from "@/i18n/routing";
 import { assignmentState, formatGrade } from "@/lib/assignments/files";
@@ -44,6 +45,7 @@ export default async function StudentAssignmentPage({ params }: { params: Promis
             {t("student.result")}
           </h2>
           <p className="mt-1 text-2xl font-extrabold text-text">{submission.grade !== null ? formatGrade(submission.grade, a.max_grade, locale) : "—"}</p>
+          {submission.grade !== null ? <ScoreMessage score={submission.grade} total={a.max_grade} className="mt-1 text-lg" /> : null}
           {submission.feedback ? <p className="mt-2 whitespace-pre-line text-text">{submission.feedback}</p> : null}
         </section>
       ) : null}

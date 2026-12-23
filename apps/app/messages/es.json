@@ -1890,6 +1890,12 @@
     }
   },
   "progress": {
+    "exercises": "Puntos de ejercicios",
+    "noExercises": "Todavía no has resuelto ejercicios.",
+    "course": "Curso completo",
+    "foundations": "Fundamentos",
+    "points": "{score} de {total} puntos · {done} de {exercises} ejercicios hechos",
+    "notStarted": "Sin empezar",
     "eyebrow": "Mi aprendizaje",
     "title": "Progreso",
     "lead": "Tu nivel, tu asistencia y lo que llevas hecho.",
@@ -2023,5 +2029,17 @@
     "unread": "Sin leer",
     "bell": "Avisos",
     "bellUnread": "Avisos, {count} sin leer"
+  },
+  "encouragement": {
+    "practice": "Practica más, tú puedes",
+    "good": "Lo estás haciendo bien",
+    "great": "¡Eres genial!",
+    "champion": "¡Eres el campeón!"
+  },
+  "exercises": {
+    "title": "Tus puntos en esta lección",
+    "notStarted": "Resuelve los {exercises} ejercicios para ver tus puntos.",
+    "line": "{score} de {total} puntos · {done} de {exercises} ejercicios hechos",
+    "saveFailed": "No pudimos guardar tu último resultado. Revisa tu conexión y vuelve a intentarlo."
   }
 }

@@ -127,7 +127,8 @@ test.describe("faq and prices", () => {
     expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(questions);
     expect(questions.length).toBeGreaterThan(15);
     await expect(page.getByRole("navigation", { name: "Topics" }).getByRole("link")).toHaveCount(6);
-    const text = await page.locator("main").innerText();
+    // textContent: las respuestas del acordeón están en la página aunque estén plegadas.
+    const text = (await page.locator("main").textContent()) ?? "";
     expect(text).not.toMatch(/[{}]/);
     expect(text).toContain("$245");
   });
@@ -161,12 +162,12 @@ test.describe("header fit", () => {
       expect(new Set(tops).size).toBe(1);
       const cta = await page.locator("header").getByRole("link", { name: "Clase gratis" }).boundingBox();
       expect(cta && cta.x + cta.width).toBeLessThanOrEqual(width);
-      // En páginas sin contenido con cuenta (como Preguntas) la cabecera no enlaza al portal.
-      await expect(page.locator("header").getByRole("link", { name: /^Entrar al portal de alumnos$/ })).toHaveCount(0);
+      // El botón del portal está en todas las páginas.
+      await expect(page.locator("header").getByRole("link", { name: /^Portal/ })).toBeVisible();
       // El carrito, en la misma línea y con su nombre accesible.
       const cartButton = page.locator("header").getByRole("button", { name: "Carrito, 1 artículo" });
       // El botón entra con una animación de escala: se mide cuando ya terminó.
-      await cartButton.evaluate((el) => Promise.all(el.getAnimations().map((animation) => animation.finished)));
+      await expect.poll(async () => (await cartButton.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(44);
       const cart = await cartButton.boundingBox();
       expect(cart).not.toBeNull();
       expect(Math.abs(cart!.y + cart!.height / 2 - (cta!.y + cta!.height / 2))).toBeLessThan(4);

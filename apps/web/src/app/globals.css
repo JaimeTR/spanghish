@@ -3,6 +3,8 @@
 
 /* Tipografías de la web pública (next/font las sirve desde el propio sitio). */
 @theme inline {
+  /* El tema compartido borra la paleta de Tailwind; la web sí usa text-white, bg-white y border-white. */
+  --color-white: #ffffff;
   --font-display: var(--font-lilita), "Arial Rounded MT Bold", system-ui, sans-serif;
   --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
 }

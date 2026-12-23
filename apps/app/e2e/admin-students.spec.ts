@@ -116,14 +116,13 @@ test("admin registers an adult and grants portal access", async ({ page }) => {
 test("search by name filters the list", async ({ page }) => {
   await loginAdmin(page);
   await page.goto("/es/admin/students");
-  await page.getByLabel("Nombre").fill("Kid Local");
-  await page.getByRole("button", { name: "Filtrar" }).click();
-  await expectPath(page, "/es/admin/students?search=Kid+Local&audience=&status=");
+  await page.getByRole("searchbox", { name: /Buscar/ }).fill("Kid Local");
   const results = page.getByRole("table");
   await expect(results.getByRole("link", { name: "Kid Local" })).toBeVisible();
   await expect(results.getByRole("link", { name: "Student Two" })).toHaveCount(0);
 
-  await page.goto("/es/admin/students?audience=adults");
+  await page.getByRole("button", { name: "Limpiar" }).click();
+  await page.getByRole("combobox", { name: "Filtrar por Segmento" }).selectOption("adults");
   await expect(page.getByRole("table").getByRole("link", { name: "Student Two" })).toBeVisible();
   await expect(page.getByRole("table").getByRole("link", { name: "Kid Local" })).toHaveCount(0);
 });
